@@ -65,3 +65,14 @@ After access is granted:
 ## Current evidence boundary
 
 The repository contains the adapter, metric implementation, access scripts and test fixtures. It does not yet contain the FUNSD or DocILE datasets, and no real-dataset metric is claimed in this commit. FUNSD download requires explicit acceptance of its terms; DocILE download requires an approved token.
+
+## DocILE OCR field-text coverage diagnostic
+
+`docile_ocr_coverage.py` loads the official DocILE split through the official `docile-benchmark` package and checks whether each annotated KILE field's normalized text is present in the precomputed OCR text on the same page.
+
+```bash
+python -m pip install -r requirements-docile.txt
+python docile_ocr_coverage.py --dataset-root data/private/docile --split val --limit 100
+```
+
+This is an OCR text-availability diagnostic only. It does **not** measure KILE extraction accuracy, field localization AP, line-item recognition or operational truth. Use the official DocILE evaluation implementation for model/leaderboard comparisons. Start with a bounded validation sample, then reproduce the complete official split once the environment and compute budget are understood.
