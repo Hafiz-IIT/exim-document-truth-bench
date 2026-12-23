@@ -1,0 +1,28 @@
+name: Live public data smoke test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  public-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch public source snapshots
+        run: python public_trade_context.py --smoke
+      - name: Upload source snapshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-trade-context-snapshots
+          path: data/public_context/*.json
+          if-no-files-found: error
+          retention-days: 30

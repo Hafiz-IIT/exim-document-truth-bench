@@ -11,4 +11,4 @@ license={text="MIT"}
 authors=[{name="Syed Hafiz Ali"}]
 
 [tool.setuptools]
-py-modules=["exim_document_truth_bench"]
+py-modules=["exim_document_truth_bench", "public_trade_context"]
