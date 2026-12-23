@@ -95,7 +95,7 @@ def fetch_comtrade_preview(
         raise ValueError("reporter_code must be a positive integer")
     if isinstance(period, bool) or not 1900 <= period <= 2100:
         raise ValueError("period must be a four-digit year between 1900 and 2100")
-    if flow_code not in {"X", "M", " re-export", "re-import"}:
+    if flow_code not in {"X", "M"}:
         raise ValueError("flow_code must be X or M")
     if isinstance(partner_code, bool) or partner_code < 0:
         raise ValueError("partner_code must be a non-negative integer")
