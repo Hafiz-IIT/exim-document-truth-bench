@@ -61,6 +61,12 @@ The reproducible scenario suite includes:
 - deterministic benchmark scenarios
 - CI
 
+## Relationship to the flagship research
+
+This repository is a focused synthetic benchmark companion to [EXIM AI — Evidence-Gated Autonomy](https://github.com/Hafiz-IIT/EXIM-AI-Evidence-Gated-Autonomy). It preserves the document-truth scenario generator and its narrower regression cases. The flagship repository is the primary home for the broader research question, action-policy comparisons, provenance/attestation experiments, manuscript claim ledger and cross-experiment interpretation.
+
+Treat this repository as a supporting benchmark component, not a separate production product or an independent claim of agent safety.
+
 ## Why EXIM?
 
 The project comes from sustained exposure to export-import documentation and logistics workflows. The engineering contribution here is not a claim to automate customs law; it is a testable framework for **evidence quality before operational action**.
