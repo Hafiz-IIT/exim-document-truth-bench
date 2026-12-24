@@ -65,15 +65,32 @@ def box_iou(a: list[float], b: list[float]) -> float:
 
 def load_funsd_document(annotation_path: Path) -> list[dict[str, Any]]:
     payload = json.loads(annotation_path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("form"), list):
+        raise ValueError(f"Invalid FUNSD annotation structure: {annotation_path}")
     words = []
-    for entity in payload.get("form", []):
-        for word in entity.get("words", []):
-            text = str(word.get("text", "")).strip()
-            box = word.get("box")
-            if text and isinstance(box, list) and len(box) == 4:
-                words.append({"text": text, "box": [float(v) for v in box]})
+    for entity_index, entity in enumerate(payload["form"]):
+        if not isinstance(entity, dict) or not isinstance(entity.get("words", []), list):
+            raise ValueError(f"Invalid entity/words structure at index {entity_index}: {annotation_path}")
+        for word_index, word in enumerate(entity.get("words", [])):
+            if not isinstance(word, dict):
+                raise ValueError(f"Invalid word record at entity {entity_index}, word {word_index}")
+            text = word.get("text")
+            if not isinstance(text, str):
+                raise ValueError(f"Word text must be a string at entity {entity_index}, word {word_index}")
+            text = text.strip()
+            if not text:
+                continue
+            raw_box = word.get("box")
+            if not isinstance(raw_box, list) or len(raw_box) != 4:
+                raise ValueError(f"Word box must contain four coordinates at entity {entity_index}, word {word_index}")
+            box = []
+            for coordinate in raw_box:
+                if isinstance(coordinate, bool) or not isinstance(coordinate, (int, float)) or not math.isfinite(coordinate):
+                    raise ValueError(f"Word box coordinates must be finite numbers at entity {entity_index}, word {word_index}")
+                box.append(float(coordinate))
+            _validate_box(box, f"FUNSD word box {entity_index}:{word_index}")
+            words.append({"text": text, "box": box})
     return words
-
 
 def ocr_image(image_path: Path, language: str = "eng") -> list[dict[str, Any]]:
     try:

@@ -1,6 +1,9 @@
 import unittest
+import json
+import tempfile
+from pathlib import Path
 
-from document_dataset_benchmark import box_iou, edit_distance, find_funsd_split, levenshtein_tokens, normalize, run_funsd, score_document
+from document_dataset_benchmark import load_funsd_document, box_iou, edit_distance, find_funsd_split, levenshtein_tokens, normalize, run_funsd, score_document
 
 
 class DocumentBenchmarkMetricTests(unittest.TestCase):
@@ -45,6 +48,29 @@ class DocumentBenchmarkMetricTests(unittest.TestCase):
             with self.subTest(limit=limit):
                 with self.assertRaisesRegex(ValueError, "limit"):
                     run_funsd(__import__("pathlib").Path("."), "test", limit=limit)
+
+    def test_funsd_loader_rejects_malformed_annotation_schema(self):
+        invalid_payloads = (
+            {"form": {}},
+            {"form": [{"words": "not-a-list"}]},
+            {"form": [{"words": [{"text": 123, "box": [0, 0, 1, 1]}]}]},
+            {"form": [{"words": [{"text": "invoice", "box": [0, 0, float("nan"), 1]}]}]},
+            {"form": [{"words": [{"text": "invoice", "box": [0, 0, -1, 1]}]}]},
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "annotation.json"
+            for payload in invalid_payloads:
+                with self.subTest(payload=payload):
+                    path.write_text(json.dumps(payload), encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        load_funsd_document(path)
+
+    def test_funsd_loader_preserves_valid_word_annotations(self):
+        payload = {"form": [{"words": [{"text": " Invoice ", "box": [0, 0, 10, 10]}]}]}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "annotation.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            self.assertEqual(load_funsd_document(path), [{"text": "Invoice", "box": [0.0, 0.0, 10.0, 10.0]}])
 
 
 if __name__ == "__main__":
