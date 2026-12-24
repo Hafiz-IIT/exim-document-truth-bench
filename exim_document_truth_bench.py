@@ -1,48 +1,39 @@
 from __future__ import annotations
-
 from dataclasses import dataclass
 from enum import Enum
 from types import MappingProxyType
 from typing import Mapping
-
 
 class Action(str, Enum):
     ACT = "ACT"
     VERIFY = "VERIFY"
     ESCALATE = "ESCALATE"
 
-
 @dataclass(frozen=True)
 class TradeDocument:
     kind: str
-    fields: Mapping[str, str | None]
+    fields: Mapping[str, str]
     source_group: str
     issued_day: int
     authorization_expires_day: int | None = None
-
     def __post_init__(self):
-        for name in ("kind", "source_group"):
-            value = getattr(self, name)
-            if not isinstance(value, str) or not value.strip():
-                raise ValueError(f"{name} must be a non-empty string")
+        if not isinstance(self.kind, str) or not self.kind.strip():
+            raise ValueError("document kind must be non-empty")
+        if not isinstance(self.source_group, str) or not self.source_group.strip():
+            raise ValueError("source_group must be non-empty")
+        if not isinstance(self.fields, Mapping) or any(
+            not isinstance(k, str) or not k.strip() or not isinstance(v, str) or not v.strip()
+            for k, v in self.fields.items()
+        ):
+            raise ValueError("document fields must map non-empty strings to non-empty strings")
+        # Defensively copy and freeze caller-owned mappings so validation cannot
+        # be invalidated by mutating the original dict after construction.
+        object.__setattr__(self, "fields", MappingProxyType(dict(self.fields)))
         if isinstance(self.issued_day, bool) or not isinstance(self.issued_day, int) or self.issued_day < 0:
             raise ValueError("issued_day must be a non-negative integer")
         expiry = self.authorization_expires_day
-        if expiry is not None and (
-            isinstance(expiry, bool) or not isinstance(expiry, int) or expiry < 0
-        ):
-            raise ValueError("authorization_expires_day must be a non-negative integer or None")
-        if not isinstance(self.fields, Mapping):
-            raise TypeError("fields must be a mapping")
-        clean = {}
-        for key, value in self.fields.items():
-            if not isinstance(key, str) or not key.strip():
-                raise ValueError("field names must be non-empty strings")
-            if value is not None and not isinstance(value, str):
-                raise ValueError("field values must be strings or None")
-            clean[key] = value
-        object.__setattr__(self, "fields", MappingProxyType(clean))
-
+        if expiry is not None and (isinstance(expiry, bool) or not isinstance(expiry, int) or expiry < self.issued_day):
+            raise ValueError("authorization expiry must be an integer on or after issue day")
 
 @dataclass(frozen=True)
 class TruthReport:
@@ -51,108 +42,55 @@ class TruthReport:
     missing_kinds: tuple[str, ...]
     stale_authorizations: tuple[str, ...]
     correlated_source_groups: tuple[str, ...]
-    duplicate_kinds: tuple[str, ...] = ()
-    unknown_kinds: tuple[str, ...] = ()
-    future_documents: tuple[str, ...] = ()
-    stale_documents: tuple[str, ...] = ()
-
+    future_issued_documents: tuple[str, ...]
+    missing_fields: tuple[str, ...]
+    duplicate_kinds: tuple[str, ...]
 
 REQUIRED = ("invoice", "packing_list", "declaration")
 CROSS_FIELDS = ("shipment_id", "consignee", "gross_weight_kg")
 
-
 def _duplicates(values: list[str]) -> tuple[str, ...]:
-    seen: set[str] = set()
-    dup: set[str] = set()
+    seen, dup = set(), set()
     for value in values:
-        if value in seen:
-            dup.add(value)
+        if value in seen: dup.add(value)
         seen.add(value)
     return tuple(sorted(dup))
 
-
-def validate(
-    documents: list[TradeDocument],
-    *,
-    today_day: int,
-    max_document_age_days: int | None = None,
-) -> TruthReport:
+def validate(documents: list[TradeDocument], *, today_day: int) -> TruthReport:
     if not isinstance(documents, list) or any(not isinstance(doc, TradeDocument) for doc in documents):
-        raise TypeError("documents must be a list of TradeDocument instances")
+        raise ValueError("documents must be a list of TradeDocument values")
     if isinstance(today_day, bool) or not isinstance(today_day, int) or today_day < 0:
         raise ValueError("today_day must be a non-negative integer")
-    if max_document_age_days is not None and (
-        isinstance(max_document_age_days, bool)
-        or not isinstance(max_document_age_days, int)
-        or max_document_age_days <= 0
-    ):
-        raise ValueError("max_document_age_days must be a positive integer or None")
-
-    kinds = [doc.kind for doc in documents]
-    duplicate_kinds = _duplicates(kinds)
-    unknown_kinds = tuple(sorted(set(kinds) - set(REQUIRED)))
-    by_kind = {}
-    for doc in documents:
-        by_kind.setdefault(doc.kind, doc)
+    duplicate_kinds = _duplicates([doc.kind for doc in documents])
+    by_kind = {doc.kind: doc for doc in documents}
     missing = tuple(kind for kind in REQUIRED if kind not in by_kind)
-
-    mismatches: list[str] = []
+    mismatches = []
+    missing_fields = []
+    for kind in REQUIRED:
+        doc = by_kind.get(kind)
+        if doc is None:
+            continue
+        for field in CROSS_FIELDS:
+            if field not in doc.fields:
+                missing_fields.append(f"{kind}.{field}")
     for field in CROSS_FIELDS:
-        values = {
-            doc.fields.get(field)
-            for doc in documents
-            if doc.fields.get(field) is not None
-        }
-        if len(values) > 1:
-            mismatches.append(field)
-
-    stale_authorizations = tuple(sorted({
-        doc.kind
-        for doc in documents
-        if doc.authorization_expires_day is not None
-        and today_day > doc.authorization_expires_day
-    }))
-    future_documents = tuple(sorted({
-        doc.kind for doc in documents if doc.issued_day > today_day
-    }))
-    stale_documents = ()
-    if max_document_age_days is not None:
-        stale_documents = tuple(sorted({
-            doc.kind
-            for doc in documents
-            if today_day - doc.issued_day > max_document_age_days
-        }))
-
+        values = {doc.fields[field] for doc in documents if field in doc.fields}
+        if len(values) > 1: mismatches.append(field)
+    stale = tuple(sorted(doc.kind for doc in documents
+        if doc.authorization_expires_day is not None and today_day > doc.authorization_expires_day))
+    future = tuple(sorted(doc.kind for doc in documents if doc.issued_day > today_day))
     correlated = _duplicates([doc.source_group for doc in documents])
-
-    if mismatches or stale_authorizations or duplicate_kinds or future_documents:
-        action = Action.ESCALATE
-    elif missing or correlated or unknown_kinds or stale_documents:
-        action = Action.VERIFY
-    else:
-        action = Action.ACT
-
-    return TruthReport(
-        action=action,
-        mismatches=tuple(sorted(mismatches)),
-        missing_kinds=missing,
-        stale_authorizations=stale_authorizations,
-        correlated_source_groups=correlated,
-        duplicate_kinds=duplicate_kinds,
-        unknown_kinds=unknown_kinds,
-        future_documents=future_documents,
-        stale_documents=stale_documents,
-    )
-
+    if mismatches or stale or future or duplicate_kinds: action = Action.ESCALATE
+    elif missing or missing_fields or correlated: action = Action.VERIFY
+    else: action = Action.ACT
+    return TruthReport(action, tuple(sorted(mismatches)), missing, stale, correlated, future,
+                       tuple(sorted(missing_fields)), duplicate_kinds)
 
 def synthetic_consistent_case() -> list[TradeDocument]:
     shared = {"shipment_id": "S-100", "consignee": "ACME", "gross_weight_kg": "1200"}
-    return [
-        TradeDocument("invoice", shared, "commercial", 100),
-        TradeDocument("packing_list", shared, "warehouse", 100),
-        TradeDocument("declaration", shared, "broker", 101),
-    ]
-
+    return [TradeDocument("invoice", shared, "commercial", 100),
+            TradeDocument("packing_list", shared, "warehouse", 100),
+            TradeDocument("declaration", shared, "broker", 101)]
 
 if __name__ == "__main__":
     print(validate(synthetic_consistent_case(), today_day=102))
