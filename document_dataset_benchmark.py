@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import statistics
 import subprocess
@@ -38,7 +39,19 @@ def levenshtein_tokens(reference: list[str], hypothesis: list[str]) -> int:
     return previous[-1]
 
 
+def _validate_box(box: list[float], field: str) -> None:
+    if not isinstance(box, list) or len(box) != 4:
+        raise ValueError(f"{field} must contain four coordinates")
+    if any(isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) for value in box):
+        raise ValueError(f"{field} coordinates must be finite numbers")
+    x1, y1, x2, y2 = box
+    if x2 < x1 or y2 < y1:
+        raise ValueError(f"{field} coordinates must be ordered as x1 <= x2 and y1 <= y2")
+
+
 def box_iou(a: list[float], b: list[float]) -> float:
+    _validate_box(a, "box a")
+    _validate_box(b, "box b")
     ax1, ay1, ax2, ay2 = a
     bx1, by1, bx2, by2 = b
     iw = max(0.0, min(ax2, bx2) - max(ax1, bx1))
@@ -125,6 +138,8 @@ def score_document(reference: list[dict[str, Any]], predicted: list[dict[str, An
 
 
 def find_funsd_split(root: Path, split: str) -> tuple[Path, Path]:
+    if split not in {"train", "test"}:
+        raise ValueError("split must be train or test")
     candidates = [
         (root / f"{split}_data" / "images", root / f"{split}_data" / "annotations"),
         (root / "dataset" / f"{split}_data" / "images", root / "dataset" / f"{split}_data" / "annotations"),
@@ -138,6 +153,10 @@ def find_funsd_split(root: Path, split: str) -> tuple[Path, Path]:
 
 
 def run_funsd(root: Path, split: str, limit: int | None = None, language: str = "eng") -> dict[str, Any]:
+    if limit is not None and (isinstance(limit, bool) or not isinstance(limit, int) or limit <= 0):
+        raise ValueError("limit must be a positive integer or None")
+    if not isinstance(language, str) or not language.strip():
+        raise ValueError("language must be a non-empty Tesseract language code")
     images_dir, annotations_dir = find_funsd_split(root, split)
     annotations = sorted(annotations_dir.glob("*.json"))
     if limit is not None:
