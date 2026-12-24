@@ -18,6 +18,21 @@ class DocumentBenchmarkMetricTests(unittest.TestCase):
         self.assertAlmostEqual(box_iou([0, 0, 10, 10], [5, 5, 15, 15]), 25 / 175)
         self.assertEqual(box_iou([0, 0, 10, 10], [20, 20, 30, 30]), 0.0)
 
+    def test_score_document_rejects_malformed_word_records(self):
+        invalid_pairs = (
+            (None, []),
+            ([{"text": 123, "box": [0, 0, 1, 1]}], []),
+            ([{"text": "invoice"}], []),
+            ([], [{"text": "invoice", "box": [0, 0, float("nan"), 1]}]),
+        )
+        for reference, predicted in invalid_pairs:
+            with self.subTest(reference=reference, predicted=predicted), self.assertRaises(ValueError):
+                score_document(reference, predicted)
+
+    def test_normalize_rejects_non_string_input(self):
+        with self.assertRaises(ValueError):
+            normalize(123)
+
     def test_exact_token_spatial_metrics(self):
         reference = [{"text": "Invoice", "box": [0, 0, 10, 10]}, {"text": "Total", "box": [20, 0, 30, 10]}]
         predicted = [{"text": "invoice", "box": [0, 0, 10, 10]}, {"text": "totai", "box": [20, 0, 30, 10]}]
