@@ -1,6 +1,6 @@
 import unittest
 
-from document_dataset_benchmark import box_iou, edit_distance, levenshtein_tokens, normalize, score_document
+from document_dataset_benchmark import box_iou, edit_distance, find_funsd_split, levenshtein_tokens, normalize, run_funsd, score_document
 
 
 class DocumentBenchmarkMetricTests(unittest.TestCase):
@@ -23,6 +23,28 @@ class DocumentBenchmarkMetricTests(unittest.TestCase):
         self.assertEqual(result["word_recall"], 0.5)
         self.assertEqual(result["mean_iou_for_exact_token_matches"], 1.0)
         self.assertEqual(result["exact_token_box_iou_at_0_5"], 1.0)
+
+
+    def test_invalid_geometry_is_rejected(self):
+        invalid_boxes = (
+            [0, 0, float("nan"), 10],
+            [0, 0, float("inf"), 10],
+            [0, 0, -1, 10],
+            [0, 0, 10],
+            [False, 0, 10, 10],
+        )
+        for box in invalid_boxes:
+            with self.subTest(box=box):
+                with self.assertRaises(ValueError):
+                    box_iou(box, [0, 0, 10, 10])
+
+    def test_funsd_runner_rejects_invalid_split_and_limit_before_io(self):
+        with self.assertRaisesRegex(ValueError, "split"):
+            find_funsd_split(__import__("pathlib").Path("."), "validation")
+        for limit in (0, -1, True, 1.5):
+            with self.subTest(limit=limit):
+                with self.assertRaisesRegex(ValueError, "limit"):
+                    run_funsd(__import__("pathlib").Path("."), "test", limit=limit)
 
 
 if __name__ == "__main__":
