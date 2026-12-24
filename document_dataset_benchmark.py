@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 import re
+import random
 import statistics
 import subprocess
 from collections import Counter
@@ -184,6 +185,37 @@ def find_funsd_split(root: Path, split: str) -> tuple[Path, Path]:
     )
 
 
+
+def bootstrap_mean_ci(
+    values: list[float],
+    *,
+    samples: int = 2000,
+    seed: int = 0,
+    confidence: float = 0.95,
+) -> list[float]:
+    """Deterministic percentile-bootstrap CI over document-level metric values."""
+    if not isinstance(values, list) or not values:
+        raise ValueError("values must be a non-empty list")
+    if any(isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) for value in values):
+        raise ValueError("values must contain finite numbers")
+    if isinstance(samples, bool) or not isinstance(samples, int) or samples < 100:
+        raise ValueError("samples must be an integer of at least 100")
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise ValueError("seed must be an integer")
+    if isinstance(confidence, bool) or not isinstance(confidence, (int, float)) or not math.isfinite(confidence) or not 0.0 < confidence < 1.0:
+        raise ValueError("confidence must be between zero and one")
+    rng = random.Random(seed)
+    n = len(values)
+    means = sorted(
+        statistics.mean(rng.choices(values, k=n))
+        for _ in range(samples)
+    )
+    alpha = 1.0 - float(confidence)
+    lower = max(0, math.floor((alpha / 2.0) * samples))
+    upper = min(samples - 1, math.ceil((1.0 - alpha / 2.0) * samples) - 1)
+    return [float(means[lower]), float(means[upper])]
+
+
 def run_funsd(root: Path, split: str, limit: int | None = None, language: str = "eng") -> dict[str, Any]:
     if limit is not None and (isinstance(limit, bool) or not isinstance(limit, int) or limit <= 0):
         raise ValueError("limit must be a positive integer or None")
@@ -217,6 +249,11 @@ def run_funsd(root: Path, split: str, limit: int | None = None, language: str = 
         "language": language,
         "aggregation": "macro-average across documents",
         "metrics": {name: statistics.mean(row[name] for row in rows) for name in metric_names},
+        "confidence_intervals_95": {
+            name: bootstrap_mean_ci([float(row[name]) for row in rows], samples=2000, seed=0)
+            for name in metric_names
+        },
+        "uncertainty_method": "deterministic percentile bootstrap over documents (2000 resamples, seed 0); interpret cautiously for small benchmark samples",
         "documents": rows,
         "limitations": [
             "This evaluates Tesseract OCR against FUNSD word annotations; it is not a learned KIE model.",

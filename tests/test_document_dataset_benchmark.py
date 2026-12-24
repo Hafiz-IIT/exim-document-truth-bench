@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from document_dataset_benchmark import load_funsd_document, box_iou, edit_distance, find_funsd_split, levenshtein_tokens, normalize, run_funsd, score_document
+from document_dataset_benchmark import bootstrap_mean_ci, load_funsd_document, box_iou, edit_distance, find_funsd_split, levenshtein_tokens, normalize, run_funsd, score_document
 
 
 class DocumentBenchmarkMetricTests(unittest.TestCase):
@@ -86,6 +86,26 @@ class DocumentBenchmarkMetricTests(unittest.TestCase):
             path = Path(directory) / "annotation.json"
             path.write_text(json.dumps(payload), encoding="utf-8")
             self.assertEqual(load_funsd_document(path), [{"text": "Invoice", "box": [0.0, 0.0, 10.0, 10.0]}])
+
+
+    def test_bootstrap_interval_is_deterministic_and_contains_mean(self):
+        values = [0.1, 0.2, 0.3, 0.4, 0.5]
+        first = bootstrap_mean_ci(values, samples=500, seed=42)
+        second = bootstrap_mean_ci(values, samples=500, seed=42)
+        self.assertEqual(first, second)
+        mean = sum(values) / len(values)
+        self.assertLessEqual(first[0], mean)
+        self.assertGreaterEqual(first[1], mean)
+
+    def test_bootstrap_interval_rejects_invalid_inputs(self):
+        invalid_values = ([], [0.1, float("nan")], [True, 0.5])
+        for values in invalid_values:
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                bootstrap_mean_ci(values)
+        with self.assertRaisesRegex(ValueError, "samples"):
+            bootstrap_mean_ci([0.1], samples=10)
+        with self.assertRaisesRegex(ValueError, "confidence"):
+            bootstrap_mean_ci([0.1], confidence=1.0)
 
 
 if __name__ == "__main__":
