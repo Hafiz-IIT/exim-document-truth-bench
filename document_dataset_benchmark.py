@@ -14,6 +14,8 @@ NORMALIZE_RE = re.compile(r"[^a-z0-9]+")
 
 
 def normalize(text: str) -> str:
+    if not isinstance(text, str):
+        raise ValueError("text must be a string")
     return NORMALIZE_RE.sub("", text.lower())
 
 
@@ -115,7 +117,20 @@ def ocr_image(image_path: Path, language: str = "eng") -> list[dict[str, Any]]:
     return output
 
 
+def _validate_word_records(records: list[dict[str, Any]], field: str) -> None:
+    if not isinstance(records, list):
+        raise ValueError(f"{field} must be a list of word records")
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            raise ValueError(f"{field}[{index}] must be a mapping")
+        if not isinstance(record.get("text"), str):
+            raise ValueError(f"{field}[{index}].text must be a string")
+        _validate_box(record.get("box"), f"{field}[{index}].box")
+
+
 def score_document(reference: list[dict[str, Any]], predicted: list[dict[str, Any]]) -> dict[str, Any]:
+    _validate_word_records(reference, "reference")
+    _validate_word_records(predicted, "predicted")
     ref_tokens = [normalize(x["text"]) for x in reference if normalize(x["text"])]
     pred_tokens = [normalize(x["text"]) for x in predicted if normalize(x["text"])]
     ref_text = " ".join(ref_tokens)
