@@ -23,6 +23,19 @@ class OperationalPDFProbeTests(unittest.TestCase):
         fields = extract_fields("Bhomra LC Station\nBank Branch 00002661")
         self.assertNotIn("lc_number", fields)
 
+    def test_total_pieces_excludes_per_bale_count(self):
+        fields = extract_fields(
+            "84 BALES=33,600 PCS\n400 PCS PER BALE"
+        )
+        self.assertEqual(fields["quantity_pcs"]["value"], "33600")
+
+    def test_split_line_weight_tolerance_clause_is_preserved(self):
+        fields = extract_fields(
+            "WEIGHT OF GOODS MAY VERY +10%\n-7.5% AS PER MOISTURE CONTENT"
+        )
+        self.assertIn("+10%", fields["weight_tolerance_note"]["value"])
+        self.assertIn("-7.5%", fields["weight_tolerance_note"]["value"])
+
     def test_grouped_invoice_ids_export_refs_and_tolerance_clauses(self):
         text = """TRUCK CHALLAN
 Invoice No: 111 222 333 23 DT: 01.02.2023
