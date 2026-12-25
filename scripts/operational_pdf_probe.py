@@ -62,9 +62,9 @@ def _number(raw: str) -> str:
 
 def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, Any]]:
     patterns = {
-        "invoice_number": r"\b(?:INVOICE\s*NO\.?|INV\s*(?:NO\.?\s*)?)\s*(?:&\s*DATE)?\s*[:#]?\s*([A-Z0-9][A-Z0-9 /-]{3,30}?)(?=\s+(?:DATED?|DATE|DT)\b|$)",
+        "invoice_number": r"\b(?:INVOICE\s*NO\.?|INV\s*(?:NO\.?\s*)?)\s*(?:&\s*DATE)?\s*[:#]?\s*([A-Z0-9][A-Z0-9 /-]{3,30}?)(?=\s+(?:DATED?|DATE|DT)\b|[ \t]*(?:\n|$))",
         "invoice_date": r"\b(?:INVOICE|INV)\s*(?:NO\.?)?[^\n]{0,100}?(?:DATED?|DATE|DT\.?)\s*[:#]?\s*(\d{2}[./-]\d{2}[./-]\d{4})",
-        "export_reference": r"(?:EXP(?:ORT)?\s*(?:REF(?:ERENCE)?|NO\.?))\s*[:#]?\s*([A-Z0-9][A-Z0-9/-]{3,30})",
+        "export_reference": r"(?:EXPORT\s+REFERENCES?\s+NO\.?|EXP\s+NO\.?)\s*[:#]?\s*([A-Z0-9][A-Z0-9/-]{3,30})",
         "crf_exp_number": r"CRF\s*/?\s*EXP\s*NO\.?\s*[:#]?\s*([A-Z0-9/-]{3,30})",
         "truck_receipt_number": r"(?:TRUCK\s*(?:RECEIPT|CHALLAN)\s*NO\.?|CONSIGNMENT\s*NOTE\s*NO\.?)\s*[:=]?\s*([A-Z0-9][A-Z0-9/-]{3,30})",
         "import_permit_number": r"IMPORT\s*PERMIT\s*NO\.?\s*[:=]?\s*([A-Z0-9/-]{6,30})",
