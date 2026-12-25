@@ -37,9 +37,9 @@ jobs:
           cat /tmp/ollama.log
           exit 1
       - name: Pull small open-weight model
-        run: ollama pull qwen2.5:0.5b
+        run: ollama pull qwen2.5:1.5b
       - name: Run grounded extraction smoke
-        run: python run_llm_extraction_smoke.py --model qwen2.5:0.5b
+        run: python run_llm_extraction_smoke.py --model qwen2.5:1.5b
       - name: Record runtime metadata
         run: |
           ollama list > results/ollama-models.txt
