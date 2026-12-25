@@ -43,6 +43,29 @@ class DocumentBenchmarkMetricTests(unittest.TestCase):
         self.assertEqual(result["exact_token_box_iou_at_0_5"], 1.0)
 
 
+
+    def test_spatial_precision_and_recall_penalize_unmatched_boxes(self):
+        reference = [
+            {"text": "Invoice", "box": [0, 0, 10, 10]},
+            {"text": "Total", "box": [20, 0, 30, 10]},
+        ]
+        predicted = [
+            {"text": "Invoice", "box": [0, 0, 10, 10]},
+            {"text": "Total", "box": [200, 200, 210, 210]},
+            {"text": "EXTRA", "box": [40, 0, 50, 10]},
+        ]
+        result = score_document(reference, predicted)
+        self.assertEqual(result["exact_token_box_iou_at_0_5"], 0.5)
+        self.assertAlmostEqual(result["word_box_precision_at_0_5"], 1 / 3)
+        self.assertEqual(result["word_box_recall_at_0_5"], 0.5)
+        self.assertEqual(result["box_iou_threshold"], 0.5)
+
+    def test_spatial_metrics_handle_empty_predictions(self):
+        reference = [{"text": "Invoice", "box": [0, 0, 10, 10]}]
+        result = score_document(reference, [])
+        self.assertEqual(result["word_box_precision_at_0_5"], 0.0)
+        self.assertEqual(result["word_box_recall_at_0_5"], 0.0)
+
     def test_invalid_geometry_is_rejected(self):
         invalid_boxes = (
             [0, 0, float("nan"), 10],
