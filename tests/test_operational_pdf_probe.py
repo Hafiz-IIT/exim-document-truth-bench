@@ -4,6 +4,49 @@ from scripts.operational_pdf_probe import classify_document, extract_fields, rec
 
 
 class OperationalPDFProbeTests(unittest.TestCase):
+    def test_grouped_invoice_ids_export_refs_and_tolerance_clauses(self):
+        text = """TRUCK CHALLAN
+Invoice No: 111 222 333 23 DT: 01.02.2023
+Export Ref: 1234/005678/23
+L/C No: EXP/XY/0179/23
+HS CODE: 63051000
+Truck Challan No: ABC/DEF/123/23
+84 BALES
+Net Weight: 12000.00 Kgs
+Gross Weight: 12200.00 Kgs
+10,000 PCS
+Weight of goods may vary +/-10% due to moisture"""
+        fields = extract_fields(text, page_number=2)
+        self.assertEqual(fields["invoice_number"]["value"], "111 222 333 23")
+        self.assertEqual(fields["export_reference"]["value"], "1234/005678/23")
+        self.assertEqual(fields["lc_number"]["value"], "EXP/XY/0179/23")
+        self.assertEqual(fields["truck_receipt_number"]["value"], "ABC/DEF/123/23")
+        self.assertEqual(fields["package_count"]["value"], "84")
+        self.assertEqual(fields["quantity_pcs"]["value"], "10000")
+        self.assertIn("+/-10%", fields["weight_tolerance_note"]["value"])
+        self.assertEqual(fields["invoice_number"]["page"], 2)
+
+    def test_additional_document_types_are_classified(self):
+        self.assertEqual(classify_document("TRUCK CHALLAN\nTruck Challan No. ABC/123"), "truck_receipt")
+        self.assertEqual(classify_document("BILL OF EXPORT\nExport Ref 123/456"), "export_declaration")
+        self.assertEqual(classify_document("SAFTA CERTIFICATE OF ORIGIN\nExporter"), "safta_certificate")
+
+    def test_multi_page_reconciliation_keeps_page_and_source_provenance(self):
+        result = reconcile([{
+            "source_sha256": "a" * 64,
+            "document_type": "mixed_document_pdf",
+            "page_fields": [
+                {"page": 1, "document_type": "commercial_invoice",
+                 "fields": {"hs_code": {"value": "63051000", "page": 1, "evidence": "HS CODE 63051000"}}},
+                {"page": 2, "document_type": "packing_list",
+                 "fields": {"hs_code": {"value": "63051000", "page": 2, "evidence": "HS CODE 63051000"}}},
+            ],
+        }])
+        comparison = result["field_comparisons"]["hs_code"]
+        self.assertEqual(comparison["status"], "AGREES")
+        self.assertEqual([item["page"] for item in comparison["observations"]], [1, 2])
+        self.assertTrue(all(item["source_sha256"] == "a" * 64 for item in comparison["observations"]))
+
     def test_invoice_fields_retain_evidence_spans(self):
         text = """COMMERCIAL INVOICE
 Invoice No. TOGE/003/2026-27
