@@ -156,6 +156,9 @@ def score_document(reference: list[dict[str, Any]], predicted: list[dict[str, An
             used_pred.add(pi)
             matched_ious.append(iou)
 
+    # Conditional IoU describes localization only among exact-token matches.
+    # These thresholded precision/recall metrics expose missed and spurious boxes too.
+    spatial_matches_at_0_5 = sum(iou >= 0.5 for iou in matched_ious)
     return {
         "reference_words": len(ref_tokens),
         "predicted_words": len(pred_tokens),
@@ -166,7 +169,10 @@ def score_document(reference: list[dict[str, Any]], predicted: list[dict[str, An
         "word_error_rate": levenshtein_tokens(ref_tokens, pred_tokens) / wer_denominator,
         "exact_token_matched_box_count": len(matched_ious),
         "mean_iou_for_exact_token_matches": statistics.mean(matched_ious) if matched_ious else 0.0,
-        "exact_token_box_iou_at_0_5": sum(x >= 0.5 for x in matched_ious) / max(1, len(matched_ious)),
+        "exact_token_box_iou_at_0_5": spatial_matches_at_0_5 / max(1, len(matched_ious)),
+        "word_box_precision_at_0_5": spatial_matches_at_0_5 / max(1, len(pred_tokens)),
+        "word_box_recall_at_0_5": spatial_matches_at_0_5 / max(1, len(ref_tokens)),
+        "box_iou_threshold": 0.5,
     }
 
 
@@ -240,6 +246,7 @@ def run_funsd(root: Path, split: str, limit: int | None = None, language: str = 
     metric_names = [
         "word_precision", "word_recall", "character_error_rate", "word_error_rate",
         "mean_iou_for_exact_token_matches", "exact_token_box_iou_at_0_5",
+        "word_box_precision_at_0_5", "word_box_recall_at_0_5",
     ]
     return {
         "dataset": "FUNSD",
