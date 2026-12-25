@@ -16,6 +16,8 @@ from typing import Any
 def classify_document(text: str) -> str:
     upper = text.upper()
     heading = next((line.strip() for line in upper.splitlines() if line.strip()), "")
+    if "SAFTA" in upper and "CERTIFICATE OF ORIGIN" in upper:
+        return "safta_certificate"
     markers = (
         ("COMMERCIAL INVOICE", "commercial_invoice"),
         ("SHIPPING INVOICE", "commercial_invoice"),
@@ -28,6 +30,7 @@ def classify_document(text: str) -> str:
         ("SAFTA", "safta_certificate"),
         ("BILL OF LADING", "bill_of_lading"),
         ("BILL OF ENTRY", "export_declaration"),
+        ("BILL OF EXPORT", "export_declaration"),
         ("EXPORT DECLARATION", "export_declaration"),
         ("OIL CONTENT TEST", "oil_test_report"),
         ("OIL TEST REPORT", "oil_test_report"),
@@ -46,7 +49,7 @@ def classify_document(text: str) -> str:
         "certificate_of_origin": sum(x in upper for x in ("CERTIFICATE OF ORIGIN", "ORIGIN CRITERIA")),
         "safta_certificate": sum(x in upper for x in ("SAFTA", "CERTIFICATE OF ORIGIN")),
         "bill_of_lading": sum(x in upper for x in ("BILL OF LADING", "SHIPPED ON BOARD", "PORT OF LOADING")),
-        "export_declaration": sum(x in upper for x in ("BILL OF ENTRY", "EXPORT DECLARATION", "EXPORT REF")),
+        "export_declaration": sum(x in upper for x in ("BILL OF ENTRY", "BILL OF EXPORT", "EXPORT DECLARATION", "EXPORT REF")),
         "oil_test_report": sum(x in upper for x in ("OIL CONTENT TEST", "OIL TEST REPORT", "OIL CONTENT")),
     }
     winner = max(scores, key=scores.get)
