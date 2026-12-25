@@ -1,0 +1,181 @@
+"""Offline OCR and cross-document reconciliation for authorized EXIM PDFs.
+
+No document is uploaded. Raw OCR text is kept in memory and omitted from output.
+Requires PyMuPDF, Pillow, pytesseract, and a local Tesseract executable.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+
+def classify_document(text: str) -> str:
+    upper = text.upper()
+    heading = next((line.strip() for line in upper.splitlines() if line.strip()), "")
+    for marker, kind in (
+        ("COMMERCIAL INVOICE", "commercial_invoice"),
+        ("PACKING LIST", "packing_list"),
+        ("TRUCK RECEIPT", "truck_receipt"),
+        ("PROFORMA INVOICE", "proforma_invoice"),
+    ):
+        if heading.startswith(marker):
+            return kind
+    scores = {
+        "commercial_invoice": sum(x in upper for x in ("COMMERCIAL INVOICE", "AMOUNT CHARGEABLE", "INVOICE NO")),
+        "packing_list": sum(x in upper for x in ("PACKING LIST", "NET WEIGHT", "GROSS WEIGHT")),
+        "truck_receipt": sum(x in upper for x in ("TRUCK RECEIPT", "GOODS RECEIVED", "VEHICLE NO")),
+        "letter_of_credit": sum(x in upper for x in ("DOCUMENTARY CREDIT", "IRREVOCABLE", "BENEFICIARY")),
+        "proforma_invoice": sum(x in upper for x in ("PROFORMA INVOICE", "PROFORMA INV", "PI NO")),
+    }
+    winner = max(scores, key=scores.get)
+    return winner if scores[winner] else "unknown"
+
+
+def _number(raw: str) -> str:
+    return str(round(float(raw.replace(",", "")), 3))
+
+
+def extract_fields(text: str) -> dict[str, dict[str, str]]:
+    patterns = {
+        "invoice_number": r"\b([A-Z]{2,8}/\d{2,5}/\d{4}-\d{2})\b",
+        "lc_number": r"(?:L/?C\s*(?:NO\.?|NUMBER)?|DOCUMENTARY CREDIT NO\.?)\s*[:#.-]*\s*(\d{10,16})",
+        "hs_code": r"(?:H\.?S\.?\s*(?:CODE\s*)?NO\.?|HS CODE)\s*[:#.-]*\s*(\d{4}\.\d{2}\.\d{2})",
+        "net_weight_kg": r"TOTAL\s*NET\s+WEIGHT\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
+        "gross_weight_kg": r"TOTAL\s*GROSS\s+WEIGHT\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
+        "quantity_kg": r"QUANTITY\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
+    }
+    fields: dict[str, dict[str, str]] = {}
+    for name, pattern in patterns.items():
+        match = re.search(pattern, text, re.IGNORECASE)
+        if match:
+            raw = match.group(1)
+            value = _number(raw) if name.endswith("_kg") else raw.upper()
+            evidence = next((line.strip() for line in text.splitlines() if raw.lower() in line.lower()), raw)
+            fields[name] = {"value": value, "evidence": evidence[:240]}
+    if "hs_code" not in fields:
+        codes = re.findall(r"\b(\d{4}\.\d{2}\.\d{2})\b", text)
+        if codes:
+            fields["hs_code"] = {
+                "value": max(sorted(set(codes)), key=codes.count),
+                "evidence": "OCR-detected HS-code pattern; verify against source",
+            }
+    commodity = re.search(r"\b(CHICK\s+PEA\s+BRAN|WHEAT\s+BRAN|RICE\s+BRAN)\b", text, re.I)
+    if commodity:
+        fields["commodity"] = {"value": " ".join(commodity.group(1).upper().split()), "evidence": commodity.group(0)}
+    return fields
+
+
+def ocr_pdf(path: Path, dpi: int = 220) -> dict[str, Any]:
+    if isinstance(dpi, bool) or not isinstance(dpi, int) or not 100 <= dpi <= 400:
+        raise ValueError("dpi must be an integer between 100 and 400")
+    if not path.is_file() or path.suffix.lower() != ".pdf":
+        raise ValueError(f"not a PDF file: {path}")
+    try:
+        import fitz
+        import pytesseract
+        from PIL import Image
+    except ImportError as exc:
+        raise RuntimeError("Install requirements-operational-probe.txt and the Tesseract executable") from exc
+
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    pages: list[str] = []
+    confidences: list[float] = []
+    with fitz.open(path) as pdf:
+        page_count = len(pdf)
+        for page in pdf:
+            pix = page.get_pixmap(dpi=dpi, alpha=False)
+            image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+            data = pytesseract.image_to_data(image, output_type=pytesseract.Output.DICT, config="--psm 6")
+            lines: dict[tuple[int, int, int], list[str]] = {}
+            for i, token in enumerate(data.get("text", [])):
+                token = token.strip()
+                if not token:
+                    continue
+                key = (int(data["block_num"][i]), int(data["par_num"][i]), int(data["line_num"][i]))
+                lines.setdefault(key, []).append(token)
+                try:
+                    score = float(data["conf"][i])
+                    if score >= 0:
+                        confidences.append(score / 100.0)
+                except (TypeError, ValueError):
+                    pass
+            pages.append("\n".join(" ".join(words) for words in lines.values()))
+    text = "\n".join(pages)
+    return {
+        "source_sha256": digest,
+        "page_count": page_count,
+        "document_type": classify_document(text),
+        "ocr_word_count": len(text.split()),
+        "mean_word_confidence": round(sum(confidences) / len(confidences), 4) if confidences else None,
+        "fields": extract_fields(text),
+    }
+
+
+def reconcile(documents: list[dict[str, Any]]) -> dict[str, Any]:
+    if not isinstance(documents, list) or any(not isinstance(doc, dict) for doc in documents):
+        raise ValueError("documents must be a list of document result objects")
+    for doc in documents:
+        fields = doc.get("fields", {})
+        if not isinstance(fields, dict):
+            raise ValueError("each document fields value must be an object")
+        for name, item in fields.items():
+            if not isinstance(item, dict) or not isinstance(item.get("value"), str):
+                raise ValueError(f"field {name!r} must contain a string value")
+    names = sorted({name for doc in documents for name in doc.get("fields", {})})
+    comparisons = {}
+    for name in names:
+        observations = [
+            {"document_type": doc.get("document_type", "unknown"), "value": doc["fields"][name]["value"]}
+            for doc in documents if name in doc.get("fields", {})
+        ]
+        distinct = sorted({item["value"] for item in observations})
+        status = "AGREES" if len(distinct) == 1 and len(observations) > 1 else (
+            "CONFLICT" if len(distinct) > 1 else "INSUFFICIENT_COVERAGE"
+        )
+        comparisons[name] = {
+            "status": status, "document_count": len(observations),
+            "distinct_values": distinct, "observations": observations,
+        }
+    conflicts = sum(item["status"] == "CONFLICT" for item in comparisons.values())
+    return {
+        "document_count": len(documents), "field_comparisons": comparisons,
+        "fields_with_conflicts": conflicts,
+        "fields_agreeing": sum(item["status"] == "AGREES" for item in comparisons.values()),
+        "overall_status": "CONFLICT" if conflicts else "REVIEW_REQUIRED",
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pdf", nargs="+", type=Path)
+    parser.add_argument("--dpi", type=int, default=220)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if not 100 <= args.dpi <= 400:
+        parser.error("--dpi must be between 100 and 400")
+    documents = [ocr_pdf(path, args.dpi) for path in args.pdf]
+    result = {
+        "schema": "exim-operational-pdf-probe-v1",
+        "documents": documents,
+        "reconciliation": reconcile(documents),
+        "limitations": [
+            "OCR confidence is not field-level correctness",
+            "regex extraction is a candidate generator, not verified extraction",
+            "one operational case is not a benchmark or generalization claim",
+            "human review is required before any consequential use",
+            "raw OCR text is not stored",
+        ],
+    }
+    output = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+    if args.output:
+        args.output.write_text(output, encoding="utf-8")
+    else:
+        print(output)
+
+
+if __name__ == "__main__":
+    main()
