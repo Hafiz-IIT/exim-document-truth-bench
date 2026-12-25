@@ -4,6 +4,25 @@ from scripts.operational_pdf_probe import classify_document, extract_fields, rec
 
 
 class OperationalPDFProbeTests(unittest.TestCase):
+    def test_customs_form_field_number_is_not_package_count(self):
+        fields = extract_fields(
+            "31 Packages and description of goods\nNber of Pkgs 84.00\n"
+            "Description of goods: sacks and bags"
+        )
+        self.assertEqual(fields["package_count"]["value"], "84")
+
+    def test_export_reference_serial_matches_distinct_document_formats(self):
+        bl = extract_fields("EXPORT REFERENCES NO.\nEXP NO: 2661/008897/23")
+        safta = extract_fields("EXP NO. 02661/008897/2023")
+        customs = extract_fields("CRF/EXP No 008897")
+        self.assertEqual(bl["export_reference_serial"]["value"], "008897")
+        self.assertEqual(safta["export_reference_serial"]["value"], "008897")
+        self.assertEqual(customs["export_reference_serial"]["value"], "008897")
+
+    def test_lc_station_label_is_not_misread_as_lc_number(self):
+        fields = extract_fields("Bhomra LC Station\nBank Branch 00002661")
+        self.assertNotIn("lc_number", fields)
+
     def test_grouped_invoice_ids_export_refs_and_tolerance_clauses(self):
         text = """TRUCK CHALLAN
 Invoice No: 111 222 333 23 DT: 01.02.2023
