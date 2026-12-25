@@ -57,38 +57,61 @@ def _number(raw: str) -> str:
     return str(round(float(raw.replace(",", "")), 3))
 
 
-def extract_fields(text: str) -> dict[str, dict[str, str]]:
+def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, Any]]:
     patterns = {
-        "invoice_number": r"\b([A-Z]{2,8}/\d{2,5}/\d{4}-\d{2})\b",
-        "invoice_date": r"INVOICE\s*NO\.?\s*(?:&|AND)?\s*DATE\s*[:#]?\s*[^\n]*?DATED\s+(\d{2}\.\d{2}\.\d{4})",
-        "truck_receipt_number": r"TRUCK\s*RECEIPT\s*NO\.?\s*[:=]?\s*(\d{4,10})",
-        "import_permit_number": r"IMPORT\s*PERMIT\s*NO\.?\s*[:=]?\s*([A-Z0-9-]{6,24})",
+        "invoice_number": r"(?:INVOICE\s*NO\.?|INV\s*NO\.?)\s*(?:&\s*DATE)?\s*[:#]?\s*([A-Z0-9][A-Z0-9 /-]{3,30}?)(?=\s+(?:DATED?|DATE|DT)\b|$)",
+        "invoice_date": r"(?:INVOICE|INV)\s*NO\.?(?:\s*&\s*DATE)?[^\n]*?(?:DATED?|DATE|DT\.?)\s*[:#]?\s*(\d{2}[./-]\d{2}[./-]\d{4})",
+        "export_reference": r"(?:EXP(?:ORT)?\s*(?:REF(?:ERENCE)?|NO\.?))\s*[:#]?\s*([A-Z0-9][A-Z0-9/-]{3,30})",
+        "truck_receipt_number": r"(?:TRUCK\s*(?:RECEIPT|CHALLAN)\s*NO\.?|CONSIGNMENT\s*NOTE\s*NO\.?)\s*[:=]?\s*([A-Z0-9][A-Z0-9/-]{3,30})",
+        "import_permit_number": r"IMPORT\s*PERMIT\s*NO\.?\s*[:=]?\s*([A-Z0-9/-]{6,30})",
         "iec_code": r"IE\s*CODE\s*NO\.?\s*[:=]?\s*([A-Z0-9]{8,15})",
         "package_count": r"\b(\d{1,6})\s*(BAGS?|BALES|CARTONS?|PACKAGES?)\b",
-        "lc_number": r"(?:L/?C\s*(?:NO\.?|NUMBER)?|DOCUMENTARY CREDIT NO\.?)\s*[:#.-]*\s*(\d{10,16})",
+        "lc_number": r"(?:L/?C\s*(?:NO\.?|NUMBER)?|DOCUMENTARY CREDIT NO\.?)\s*[:#.-]*\s*([A-Z0-9][A-Z0-9/-]{5,30})",
         "hs_code": r"(?:H\.?S\.?\s*(?:CODE\s*)?NO\.?|HS\s*CODE)\s*[:#.-]*\s*(\d{4,8}(?:\.\d{2}(?:\.\d{2})?)?)",
         "net_weight_kg": r"(?:TOTAL\s*)?(?:NETT?\s*(?:WEIGHT|WT\.?)|NETTWT_?)\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
         "gross_weight_kg": r"(?:TOTAL\s*)?GROSS\s*(?:WEIGHT|WT\.?)\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
         "quantity_kg": r"QUANTITY\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
+        "quantity_pcs": r"\b([\d,]+)\s*(?:PCS|PIECES)\b",
+        "weight_tolerance_note": r"((?:WEIGHT\s+(?:OF\s+GOODS\s+)?MAY\s+VARY|WEIGHT\s+TOLERANCE)[^\n]{0,160})",
     }
-    fields: dict[str, dict[str, str]] = {}
+    fields: dict[str, dict[str, Any]] = {}
     for name, pattern in patterns.items():
         match = re.search(pattern, text, re.IGNORECASE)
         if match:
-            raw = match.group(1)
-            value = _number(raw) if name.endswith("_kg") else raw.upper()
-            evidence = next((line.strip() for line in text.splitlines() if raw.lower() in line.lower()), raw)
-            fields[name] = {"value": value, "evidence": evidence[:240]}
+            raw = match.group(1).strip()
+            if name.endswith("_kg"):
+                value = _number(raw)
+            elif name in {"package_count", "quantity_pcs"}:
+                value = raw.replace(",", "").upper()
+            else:
+                value = " ".join(raw.upper().split())
+            evidence = next(
+                (line.strip() for line in text.splitlines() if raw.casefold() in line.casefold()),
+                raw,
+            )
+            fields[name] = {
+                "value": value,
+                "evidence": evidence[:240],
+                "page": page_number,
+                "extraction_method": "regex_candidate",
+            }
     if "hs_code" not in fields:
         codes = re.findall(r"\b(\d{4,8}(?:\.\d{2}(?:\.\d{2})?)?)\b", text)
         if codes:
             fields["hs_code"] = {
                 "value": max(sorted(set(codes)), key=codes.count),
                 "evidence": "OCR-detected HS-code pattern; verify against source",
+                "page": page_number,
+                "extraction_method": "frequency_fallback_requires_review",
             }
-    commodity = re.search(r"\b(CHICK\s+PEA\s+BRAN|WHEAT\s+BRAN|RICE\s+BRAN)\b", text, re.I)
+    commodity = re.search(r"\b(CHICK\s+PEA\s+BRAN|WHEAT\s+BRAN|RICE\s+BRAN|JUTE\s+SACKS?)\b", text, re.I)
     if commodity:
-        fields["commodity"] = {"value": " ".join(commodity.group(1).upper().split()), "evidence": commodity.group(0)}
+        fields["commodity"] = {
+            "value": " ".join(commodity.group(1).upper().split()),
+            "evidence": commodity.group(0),
+            "page": page_number,
+            "extraction_method": "regex_candidate",
+        }
     return fields
 
 
