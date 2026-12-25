@@ -7,7 +7,8 @@ from llm_field_extractor import FIELD_NAMES, parse_grounded_extraction
 def payload_for(value, span, confidence=0.9):
     return {
         name: (
-            {"value": value, "evidence_span": span, "confidence": confidence}
+            ({"value": value, "evidence_span": span, "confidence": confidence}
+             if value is not None else {"value": None, "evidence_span": None, "confidence": None})
             if name == "invoice_number"
             else {"value": None, "evidence_span": None, "confidence": None}
         )
