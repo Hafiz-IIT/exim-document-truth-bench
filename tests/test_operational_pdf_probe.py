@@ -29,6 +29,20 @@ CHICK PEA BRAN"""
         self.assertEqual(classify_document("PACKING LIST\nProforma Invoice No. XYZ"), "packing_list")
         self.assertEqual(classify_document("COMMERCIAL INVOICE\nAMOUNT CHARGEABLE"), "commercial_invoice")
 
+    def test_jute_packing_list_ocr_variants_extract_weights_and_compact_hs(self):
+        text = """PACKING LIST
+        HS CODE: 63051000
+        NETTWT_ : 26040.00 KGS
+        GROSS WT: 26623.00 KGS"""
+        fields = extract_fields(text)
+        self.assertEqual(fields["hs_code"]["value"], "63051000")
+        self.assertEqual(fields["net_weight_kg"]["value"], "26040.0")
+        self.assertEqual(fields["gross_weight_kg"]["value"], "26623.0")
+
+    def test_origin_certificate_and_bill_of_lading_document_types(self):
+        self.assertEqual(classify_document("CERTIFICATE OF ORIGIN\nExporter: Example"), "certificate_of_origin")
+        self.assertEqual(classify_document("BILL OF LADING\nShipped on board"), "bill_of_lading")
+
     def test_reconciliation_detects_conflicts(self):
         docs = [
             {"document_type": "commercial_invoice", "fields": {"net_weight_kg": {"value": "60000.0"}}},
