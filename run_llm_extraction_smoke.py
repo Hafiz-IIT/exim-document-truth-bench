@@ -41,10 +41,11 @@ def run_smoke(model: str, base_url: str, fixture: Path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", default="qwen2.5:0.5b")
-    parser.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
+    parser.add_argument("--model", default="qwen2.5:1.5b")
+    parser.add_argument("--base-url", default="http://127.0.0.1:11434")
     parser.add_argument("--fixture", type=Path, default=Path("examples/synthetic_invoice_ocr.txt"))
     parser.add_argument("--output", type=Path, default=Path("results/llm_extraction_smoke.json"))
+    parser.add_argument("--min-fields", type=int, default=1)
     args = parser.parse_args()
     result = run_smoke(args.model, args.base_url, args.fixture)
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -53,7 +54,10 @@ def main():
         "model": result["model"],
         "accepted_field_count": result["accepted_field_count"],
         "grounding_error": result["grounding_error"],
-    }, indent=2))
+        "raw_response_preview": result["raw_response"][:500],
+    }, indent=2, ensure_ascii=False))
+    if result["accepted_field_count"] < args.min_fields:
+        raise SystemExit("minimum grounded field count was not met")
 
 
 if __name__ == "__main__":
