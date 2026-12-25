@@ -98,21 +98,22 @@ def _derive_line_span(field_name: str, value: str, ocr_text: str) -> tuple[str, 
         normalized_line = _normalized(line).casefold()
         if not any(anchor in normalized_line for anchor in anchors):
             continue
-        normalized_value = _normalized(value)
-        if normalized_value and normalized_value.casefold() in normalized_line:
-            return line.strip(), value.strip()
         if numeric:
             try:
                 expected = Decimal(value.replace(",", "").strip())
             except InvalidOperation:
-                continue
-            for token in re.findall(r"(?<!\w)[+-]?\d[\d,]*(?:\.\d+)?(?!\w)", line):
-                try:
-                    observed = Decimal(token.replace(",", ""))
-                except InvalidOperation:
-                    continue
-                if observed == expected:
-                    return line.strip(), token
+                expected = None
+            if expected is not None:
+                for token in re.findall(r"(?<!\w)[+-]?\d[\d,]*(?:\.\d+)?(?!\w)", line):
+                    try:
+                        observed = Decimal(token.replace(",", ""))
+                    except InvalidOperation:
+                        continue
+                    if observed == expected:
+                        return line.strip(), token
+        normalized_value = _normalized(value)
+        if normalized_value and normalized_value.casefold() in normalized_line:
+            return line.strip(), value.strip()
     return None
 
 
