@@ -1,0 +1,53 @@
+name: Local LLM Extraction Smoke
+
+on:
+  push:
+    paths:
+      - "llm_field_extractor.py"
+      - "run_llm_extraction_smoke.py"
+      - "examples/synthetic_invoice_ocr.txt"
+      - "tests/test_llm_field_extractor.py"
+      - ".github/workflows/local-llm-extraction-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ollama-extraction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for attempt in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/ollama.log
+          exit 1
+      - name: Pull small open-weight model
+        run: ollama pull qwen2.5:0.5b
+      - name: Run grounded extraction smoke
+        run: python run_llm_extraction_smoke.py --model qwen2.5:0.5b
+      - name: Record runtime metadata
+        run: |
+          ollama list > results/ollama-models.txt
+          curl -fsS http://127.0.0.1:11434/api/version > results/ollama-version.json
+      - name: Upload extraction output
+        uses: actions/upload-artifact@v4
+        with:
+          name: exim-grounded-llm-extraction-smoke
+          path: results/
+          if-no-files-found: error
+          retention-days: 90
