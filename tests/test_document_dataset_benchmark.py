@@ -66,6 +66,46 @@ class DocumentBenchmarkMetricTests(unittest.TestCase):
         self.assertEqual(result["word_box_precision_at_0_5"], 0.0)
         self.assertEqual(result["word_box_recall_at_0_5"], 0.0)
 
+
+    def test_spatial_precision_and_recall_penalize_mislocalized_and_spurious_words(self):
+        reference = [
+            {"text": "Invoice", "box": [0, 0, 10, 10]},
+            {"text": "Total", "box": [20, 0, 30, 10]},
+        ]
+        predicted = [
+            {"text": "Invoice", "box": [0, 0, 10, 10]},
+            {"text": "Total", "box": [200, 200, 210, 210]},
+            {"text": "EXTRA", "box": [40, 0, 50, 10]},
+        ]
+        result = score_document(reference, predicted)
+        self.assertEqual(result["exact_token_box_iou_at_0_5"], 0.5)
+        self.assertAlmostEqual(result["word_box_precision_at_0_5"], 1 / 3)
+        self.assertEqual(result["word_box_recall_at_0_5"], 0.5)
+        self.assertEqual(result["box_iou_threshold"], 0.5)
+
+    def test_spatial_metrics_are_included_in_macro_averages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            images = root / "test_data" / "images"
+            annotations = root / "test_data" / "annotations"
+            images.mkdir(parents=True)
+            annotations.mkdir(parents=True)
+            (annotations / "doc-1.json").write_text(
+                json.dumps({"form": [{"words": [{"text": "Invoice", "box": [0, 0, 10, 10]}]}]}),
+                encoding="utf-8",
+            )
+            # Patch OCR at the module boundary to keep this a deterministic metric test.
+            from unittest.mock import patch
+            with patch("document_dataset_benchmark.ocr_image", return_value=[
+                {"text": "Invoice", "box": [0, 0, 10, 10]},
+                {"text": "EXTRA", "box": [20, 0, 30, 10]},
+            ]):
+                (images / "doc-1.png").write_bytes(b"fixture")
+                result = run_funsd(root, "test")
+            self.assertEqual(result["metrics"]["word_box_precision_at_0_5"], 0.5)
+            self.assertEqual(result["metrics"]["word_box_recall_at_0_5"], 1.0)
+            self.assertIn("word_box_precision_at_0_5", result["confidence_intervals_95"])
+
     def test_invalid_geometry_is_rejected(self):
         invalid_boxes = (
             [0, 0, float("nan"), 10],
