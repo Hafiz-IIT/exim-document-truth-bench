@@ -62,14 +62,15 @@ def _number(raw: str) -> str:
 
 def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, Any]]:
     patterns = {
-        "invoice_number": r"(?:INVOICE\s*NO\.?|INV\s*NO\.?)\s*(?:&\s*DATE)?\s*[:#]?\s*([A-Z0-9][A-Z0-9 /-]{3,30}?)(?=\s+(?:DATED?|DATE|DT)\b|$)",
-        "invoice_date": r"(?:INVOICE|INV)\s*NO\.?(?:\s*&\s*DATE)?[^\n]*?(?:DATED?|DATE|DT\.?)\s*[:#]?\s*(\d{2}[./-]\d{2}[./-]\d{4})",
+        "invoice_number": r"\b(?:INVOICE\s*NO\.?|INV\s*(?:NO\.?\s*)?)\s*(?:&\s*DATE)?\s*[:#]?\s*([A-Z0-9][A-Z0-9 /-]{3,30}?)(?=\s+(?:DATED?|DATE|DT)\b|$)",
+        "invoice_date": r"\b(?:INVOICE|INV)\s*(?:NO\.?)?[^\n]{0,100}?(?:DATED?|DATE|DT\.?)\s*[:#]?\s*(\d{2}[./-]\d{2}[./-]\d{4})",
         "export_reference": r"(?:EXP(?:ORT)?\s*(?:REF(?:ERENCE)?|NO\.?))\s*[:#]?\s*([A-Z0-9][A-Z0-9/-]{3,30})",
+        "crf_exp_number": r"CRF\s*/?\s*EXP\s*NO\.?\s*[:#]?\s*([A-Z0-9/-]{3,30})",
         "truck_receipt_number": r"(?:TRUCK\s*(?:RECEIPT|CHALLAN)\s*NO\.?|CONSIGNMENT\s*NOTE\s*NO\.?)\s*[:=]?\s*([A-Z0-9][A-Z0-9/-]{3,30})",
         "import_permit_number": r"IMPORT\s*PERMIT\s*NO\.?\s*[:=]?\s*([A-Z0-9/-]{6,30})",
         "iec_code": r"IE\s*CODE\s*NO\.?\s*[:=]?\s*([A-Z0-9]{8,15})",
-        "package_count": r"\b(\d{1,6})\s*(BAGS?|BALES|CARTONS?|PACKAGES?)\b",
-        "lc_number": r"(?:L/?C\s*(?:NO\.?|NUMBER)?|DOCUMENTARY CREDIT NO\.?)\s*[:#.-]*\s*([A-Z0-9][A-Z0-9/-]{5,30})",
+        "package_count": r"(?:N(?:UMBER|BER)\s+OF\s+PKGS?|NUMBER\s+OF\s+PACKAGES)\s*[:=]?\s*([\d,]+)(?:\.\d+)?|(?<!\d)(\d{1,6})\s*(BAGS?|BALES|CARTONS?|PACKAGES?)\b",
+        "lc_number": r"(?:L/?C\s*(?:NO\.?|NUMBER)|DOCUMENTARY CREDIT NO\.?)\s*[:#.-]*\s*([A-Z0-9][A-Z0-9/-]{5,30})",
         "hs_code": r"(?:H\.?S\.?\s*(?:CODE\s*)?NO\.?|HS\s*CODE)\s*[:#.-]*\s*(\d{4,8}(?:\.\d{2}(?:\.\d{2})?)?)",
         "net_weight_kg": r"(?:TOTAL\s*)?(?:NETT?\s*(?:WEIGHT|WT\.?)|NETTWT_?)\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
         "gross_weight_kg": r"(?:TOTAL\s*)?GROSS\s*(?:WEIGHT|WT\.?)\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
@@ -81,7 +82,7 @@ def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, An
     for name, pattern in patterns.items():
         match = re.search(pattern, text, re.IGNORECASE)
         if match:
-            raw = match.group(1).strip()
+            raw = next(group for group in match.groups() if group is not None).strip()
             if name.endswith("_kg"):
                 value = _number(raw)
             elif name in {"package_count", "quantity_pcs"}:
@@ -98,6 +99,24 @@ def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, An
                 "page": page_number,
                 "extraction_method": "regex_candidate",
             }
+    export_reference = fields.get("export_reference", {}).get("value")
+    crf_exp_number = fields.get("crf_exp_number", {}).get("value")
+    if export_reference:
+        parts = export_reference.split("/")
+        serial = parts[-2] if len(parts) >= 3 else parts[-1]
+        fields["export_reference_serial"] = {
+            "value": serial,
+            "evidence": fields["export_reference"]["evidence"],
+            "page": page_number,
+            "extraction_method": "derived_reference_component_requires_review",
+        }
+    elif crf_exp_number:
+        fields["export_reference_serial"] = {
+            "value": crf_exp_number,
+            "evidence": fields["crf_exp_number"]["evidence"],
+            "page": page_number,
+            "extraction_method": "derived_reference_component_requires_review",
+        }
     if "hs_code" not in fields:
         codes = re.findall(r"\b(\d{4,8}(?:\.\d{2}(?:\.\d{2})?)?)\b", text)
         if codes:
