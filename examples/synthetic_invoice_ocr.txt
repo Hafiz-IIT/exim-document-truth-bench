@@ -1,0 +1,10 @@
+COMMERCIAL INVOICE
+Invoice No: ABC/123/2026-27
+LC No: 012345678901
+HS Code: 2302.50.00
+Net Weight: 60000.00 Kgs
+Gross Weight: 60240.00 Kgs
+Quantity: 60000 Kgs
+2400 Bags
+Truck Receipt No: 123456
+Import Permit No: IMP-2026-001234
