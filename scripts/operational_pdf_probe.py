@@ -162,10 +162,6 @@ def ocr_pdf(path: Path, dpi: int = 220) -> dict[str, Any]:
                     if page_confidences else None,
                 "fields": extract_fields(page_text, page_number=page_number),
             })
-    all_text = "\n".join(
-        "\n".join(" ".join(words) for words in [])
-        for _ in []
-    )
     # Reconstruct a text-only view from page evidence for document-level
     # classification without retaining raw OCR in the returned object.
     page_types = {item["document_type"] for item in page_results if item["document_type"] != "unknown"}
@@ -193,20 +189,34 @@ def ocr_pdf(path: Path, dpi: int = 220) -> dict[str, Any]:
 def reconcile(documents: list[dict[str, Any]]) -> dict[str, Any]:
     if not isinstance(documents, list) or any(not isinstance(doc, dict) for doc in documents):
         raise ValueError("documents must be a list of document result objects")
+    observations_by_field: dict[str, list[dict[str, Any]]] = {}
     for doc in documents:
-        fields = doc.get("fields", {})
-        if not isinstance(fields, dict):
-            raise ValueError("each document fields value must be an object")
-        for name, item in fields.items():
-            if not isinstance(item, dict) or not isinstance(item.get("value"), str):
-                raise ValueError(f"field {name!r} must contain a string value")
-    names = sorted({name for doc in documents for name in doc.get("fields", {})})
+        source_hash = doc.get("source_sha256")
+        page_records = doc.get("page_fields")
+        if isinstance(page_records, list):
+            sources = [
+                (page.get("document_type", doc.get("document_type", "unknown")),
+                 page.get("page"), page.get("fields", {}))
+                for page in page_records
+            ]
+        else:
+            sources = [(doc.get("document_type", "unknown"), None, doc.get("fields", {}))]
+        for document_type, page_number, fields in sources:
+            if not isinstance(fields, dict):
+                raise ValueError("each page fields value must be an object")
+            for name, item in fields.items():
+                if not isinstance(item, dict) or not isinstance(item.get("value"), str):
+                    raise ValueError(f"field {name!r} must contain a string value")
+                observations_by_field.setdefault(name, []).append({
+                    "document_type": document_type,
+                    "source_sha256": source_hash,
+                    "page": item.get("page", page_number),
+                    "value": item["value"],
+                    "evidence": item.get("evidence"),
+                    "extraction_method": item.get("extraction_method", "unknown"),
+                })
     comparisons = {}
-    for name in names:
-        observations = [
-            {"document_type": doc.get("document_type", "unknown"), "value": doc["fields"][name]["value"]}
-            for doc in documents if name in doc.get("fields", {})
-        ]
+    for name, observations in sorted(observations_by_field.items()):
         distinct = sorted({item["value"] for item in observations})
         status = "AGREES" if len(distinct) == 1 and len(observations) > 1 else (
             "CONFLICT" if len(distinct) > 1 else "INSUFFICIENT_COVERAGE"
@@ -217,10 +227,15 @@ def reconcile(documents: list[dict[str, Any]]) -> dict[str, Any]:
         }
     conflicts = sum(item["status"] == "CONFLICT" for item in comparisons.values())
     return {
-        "document_count": len(documents), "field_comparisons": comparisons,
+        "document_count": len(documents),
+        "field_comparisons": comparisons,
         "fields_with_conflicts": conflicts,
         "fields_agreeing": sum(item["status"] == "AGREES" for item in comparisons.values()),
+        "fields_with_insufficient_coverage": sum(
+            item["status"] == "INSUFFICIENT_COVERAGE" for item in comparisons.values()
+        ),
         "overall_status": "CONFLICT" if conflicts else "REVIEW_REQUIRED",
+        "interpretation": "Candidate OCR reconciliation only; human review required.",
     }
 
 
