@@ -69,7 +69,7 @@ def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, An
         "truck_receipt_number": r"(?:TRUCK\s*(?:RECEIPT|CHALLAN)\s*NO\.?|CONSIGNMENT\s*NOTE\s*NO\.?)\s*[:=]?\s*([A-Z0-9][A-Z0-9/-]{3,30})",
         "import_permit_number": r"IMPORT\s*PERMIT\s*NO\.?\s*[:=]?\s*([A-Z0-9/-]{6,30})",
         "iec_code": r"IE\s*CODE\s*NO\.?\s*[:=]?\s*([A-Z0-9]{8,15})",
-        "package_count": r"(?:N(?:UMBER|BER)\s+OF\s+PKGS?|NUMBER\s+OF\s+PACKAGES)\s*[:=]?\s*([\d,]+)(?:\.\d+)?|(?<!\d)(\d{1,6})\s*(BAGS?|BALES|CARTONS?|PACKAGES?)\b(?!\s+AND\s+DESCRIPTION)",
+        "package_count": r"(?:N(?:UMBER|BER)\s*OF\s*PKGS?|NUMBER\s*OF\s*PACKAGES)\s*[:=]?\s*([\d,]+)(?:\.\d+)?|(?<!\d)(\d{1,6})\s*(BAGS?|BALES|CARTONS?)\b|(?<!\d)(\d{1,6})\s*PACKAGES?\b(?!\s*(?:\||MARKS|AND\s+DESCRIPTION))",
         "lc_number": r"(?:L/?C\s*(?:NO\.?|NUMBER)|DOCUMENTARY CREDIT NO\.?)\s*[:#.-]*\s*([A-Z0-9][A-Z0-9/-]{5,30})",
         "hs_code": r"(?:H\.?S\.?\s*(?:CODE\s*)?NO\.?|HS\s*CODE)\s*[:#.-]*\s*(\d{4,8}(?:\.\d{2}(?:\.\d{2})?)?)",
         "net_weight_kg": r"(?:TOTAL\s*)?(?:NETT?\s*(?:WEIGHT|WT\.?)|NETTWT_?)\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
