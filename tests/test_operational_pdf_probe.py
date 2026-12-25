@@ -39,6 +39,24 @@ CHICK PEA BRAN"""
         self.assertEqual(fields["net_weight_kg"]["value"], "26040.0")
         self.assertEqual(fields["gross_weight_kg"]["value"], "26623.0")
 
+    def test_invoice_and_transport_receipt_operational_fields(self):
+        invoice = """COMMERCIAL INVOICE
+Invoice No. & Date : ABCD/003/2026-27 DATED 26.11.2026
+IE Code No. 0213012901
+2400 Bags
+Truck Receipt No. : 123456 DATED 26.11.2026
+Import Permit No. 2026-27-11098425 DATED 22.11.2026"""
+        fields = extract_fields(invoice)
+        self.assertEqual(fields["invoice_number"]["value"], "ABCD/003/2026-27")
+        self.assertEqual(fields["invoice_date"]["value"], "26.11.2026")
+        self.assertEqual(fields["iec_code"]["value"], "0213012901")
+        self.assertEqual(fields["package_count"]["value"], "2400")
+        self.assertEqual(fields["truck_receipt_number"]["value"], "123456")
+        self.assertEqual(fields["import_permit_number"]["value"], "2026-27-11098425")
+
+    def test_consign­ment_note_is_classified_as_truck_receipt(self):
+        self.assertEqual(classify_document("CONSIGNMENT NOTE\nTruck Receipt No. 123456"), "truck_receipt")
+
     def test_origin_certificate_and_bill_of_lading_document_types(self):
         self.assertEqual(classify_document("CERTIFICATE OF ORIGIN\nExporter: Example"), "certificate_of_origin")
         self.assertEqual(classify_document("BILL OF LADING\nShipped on board"), "bill_of_lading")
