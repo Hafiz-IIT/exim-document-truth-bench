@@ -6,7 +6,7 @@ from scripts.operational_pdf_probe import classify_document, extract_fields, rec
 class OperationalPDFProbeTests(unittest.TestCase):
     def test_customs_form_field_number_is_not_package_count(self):
         fields = extract_fields(
-            "31 Packages and description of goods\nNber of Pkgs 84.00\n"
+            "31 Packages | Marks and numbers\nNberofPkgs 84.00\n"
             "Description of goods: sacks and bags"
         )
         self.assertEqual(fields["package_count"]["value"], "84")
