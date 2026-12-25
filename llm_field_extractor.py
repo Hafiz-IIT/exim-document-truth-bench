@@ -51,7 +51,6 @@ class OllamaChatClient:
     def complete(self, ocr_text: str) -> str:
         body = json.dumps({
             "model": self.model, "temperature": 0, "max_tokens": 900,
-            "response_format": {"type": "json_object"},
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": json.dumps({
