@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from llm_field_extractor import OllamaChatClient, extract_grounded_fields
+from llm_field_extractor import OllamaChatClient, parse_grounded_extraction
 
 
 def run_smoke(model: str, base_url: str, fixture: Path):
@@ -23,10 +23,11 @@ def run_smoke(model: str, base_url: str, fixture: Path):
         "grounding_error": None,
     }
     try:
-        fields = extract_grounded_fields(
-            client, text, source_sha256=source_hash,
+        fields = parse_grounded_extraction(
+            raw, ocr_text=text, source_sha256=source_hash,
             document_id="synthetic-invoice-001",
             document_type="commercial_invoice", page=1,
+            extractor=f"ollama:{model}",
         )
         result["accepted_fields"] = fields
     except (ValueError, RuntimeError) as exc:
