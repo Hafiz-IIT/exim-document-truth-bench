@@ -21,6 +21,8 @@ def classify_document(text: str) -> str:
         ("PACKING LIST", "packing_list"),
         ("TRUCK RECEIPT", "truck_receipt"),
         ("PROFORMA INVOICE", "proforma_invoice"),
+        ("CERTIFICATE OF ORIGIN", "certificate_of_origin"),
+        ("BILL OF LADING", "bill_of_lading"),
     ):
         if heading.startswith(marker):
             return kind
@@ -30,6 +32,8 @@ def classify_document(text: str) -> str:
         "truck_receipt": sum(x in upper for x in ("TRUCK RECEIPT", "GOODS RECEIVED", "VEHICLE NO")),
         "letter_of_credit": sum(x in upper for x in ("DOCUMENTARY CREDIT", "IRREVOCABLE", "BENEFICIARY")),
         "proforma_invoice": sum(x in upper for x in ("PROFORMA INVOICE", "PROFORMA INV", "PI NO")),
+        "certificate_of_origin": sum(x in upper for x in ("CERTIFICATE OF ORIGIN", "ORIGIN CRITERIA")),
+        "bill_of_lading": sum(x in upper for x in ("BILL OF LADING", "SHIPPED ON BOARD", "PORT OF LOADING")),
     }
     winner = max(scores, key=scores.get)
     return winner if scores[winner] else "unknown"
@@ -43,9 +47,9 @@ def extract_fields(text: str) -> dict[str, dict[str, str]]:
     patterns = {
         "invoice_number": r"\b([A-Z]{2,8}/\d{2,5}/\d{4}-\d{2})\b",
         "lc_number": r"(?:L/?C\s*(?:NO\.?|NUMBER)?|DOCUMENTARY CREDIT NO\.?)\s*[:#.-]*\s*(\d{10,16})",
-        "hs_code": r"(?:H\.?S\.?\s*(?:CODE\s*)?NO\.?|HS CODE)\s*[:#.-]*\s*(\d{4}\.\d{2}\.\d{2})",
-        "net_weight_kg": r"TOTAL\s*NET\s+WEIGHT\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
-        "gross_weight_kg": r"TOTAL\s*GROSS\s+WEIGHT\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
+        "hs_code": r"(?:H\.?S\.?\s*(?:CODE\s*)?NO\.?|HS\s*CODE)\s*[:#.-]*\s*(\d{4,8}(?:\.\d{2}(?:\.\d{2})?)?)",
+        "net_weight_kg": r"(?:TOTAL\s*)?(?:NETT?\s*(?:WEIGHT|WT\.?)|NETTWT_?)\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
+        "gross_weight_kg": r"(?:TOTAL\s*)?GROSS\s*(?:WEIGHT|WT\.?)\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
         "quantity_kg": r"QUANTITY\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
     }
     fields: dict[str, dict[str, str]] = {}
@@ -57,7 +61,7 @@ def extract_fields(text: str) -> dict[str, dict[str, str]]:
             evidence = next((line.strip() for line in text.splitlines() if raw.lower() in line.lower()), raw)
             fields[name] = {"value": value, "evidence": evidence[:240]}
     if "hs_code" not in fields:
-        codes = re.findall(r"\b(\d{4}\.\d{2}\.\d{2})\b", text)
+        codes = re.findall(r"\b(\d{4,8}(?:\.\d{2}(?:\.\d{2})?)?)\b", text)
         if codes:
             fields["hs_code"] = {
                 "value": max(sorted(set(codes)), key=codes.count),
