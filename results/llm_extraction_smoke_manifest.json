@@ -1,0 +1,18 @@
+{
+  "experiment": "qwen_1_5b_grounded_extraction_smoke_v1",
+  "status": "completed_pipeline_smoke_only",
+  "workflow_run": "https://github.com/Hafiz-IIT/exim-document-truth-bench/actions/runs/51776122288",
+  "artifact_url": "https://github.com/Hafiz-IIT/exim-document-truth-bench/actions/runs/51776122288/artifacts/17844836692",
+  "model": "qwen2.5:1.5b",
+  "fixture": "examples/synthetic_invoice_ocr.txt",
+  "candidate_fields": 9,
+  "accepted_grounded_fields": 9,
+  "grounding_error": null,
+  "confidence_returned": false,
+  "limitations": [
+    "one synthetic invoice fixture",
+    "not a field-accuracy estimate",
+    "no real operational documents",
+    "no adversarial OCR validation"
+  ]
+}
