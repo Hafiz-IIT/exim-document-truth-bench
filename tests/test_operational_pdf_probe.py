@@ -54,7 +54,7 @@ Import Permit No. 2026-27-11098425 DATED 22.11.2026"""
         self.assertEqual(fields["truck_receipt_number"]["value"], "123456")
         self.assertEqual(fields["import_permit_number"]["value"], "2026-27-11098425")
 
-    def test_consign­ment_note_is_classified_as_truck_receipt(self):
+    def test_consignment_note_is_classified_as_truck_receipt(self):
         self.assertEqual(classify_document("CONSIGNMENT NOTE\nTruck Receipt No. 123456"), "truck_receipt")
 
     def test_origin_certificate_and_bill_of_lading_document_types(self):
