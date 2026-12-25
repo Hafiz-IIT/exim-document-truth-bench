@@ -16,25 +16,38 @@ from typing import Any
 def classify_document(text: str) -> str:
     upper = text.upper()
     heading = next((line.strip() for line in upper.splitlines() if line.strip()), "")
-    for marker, kind in (
+    markers = (
         ("COMMERCIAL INVOICE", "commercial_invoice"),
+        ("SHIPPING INVOICE", "commercial_invoice"),
         ("PACKING LIST", "packing_list"),
         ("TRUCK RECEIPT", "truck_receipt"),
+        ("TRUCK CHALLAN", "truck_receipt"),
         ("CONSIGNMENT NOTE", "truck_receipt"),
         ("PROFORMA INVOICE", "proforma_invoice"),
         ("CERTIFICATE OF ORIGIN", "certificate_of_origin"),
+        ("SAFTA", "safta_certificate"),
         ("BILL OF LADING", "bill_of_lading"),
-    ):
+        ("BILL OF ENTRY", "export_declaration"),
+        ("EXPORT DECLARATION", "export_declaration"),
+        ("OIL CONTENT TEST", "oil_test_report"),
+        ("OIL TEST REPORT", "oil_test_report"),
+    )
+    if "SHIPPING INVOICE" in upper and "PACKING LIST" in upper:
+        return "mixed_invoice_packing_list"
+    for marker, kind in markers:
         if heading.startswith(marker):
             return kind
     scores = {
-        "commercial_invoice": sum(x in upper for x in ("COMMERCIAL INVOICE", "AMOUNT CHARGEABLE", "INVOICE NO")),
+        "commercial_invoice": sum(x in upper for x in ("COMMERCIAL INVOICE", "SHIPPING INVOICE", "AMOUNT CHARGEABLE", "INVOICE NO")),
         "packing_list": sum(x in upper for x in ("PACKING LIST", "NET WEIGHT", "GROSS WEIGHT")),
-        "truck_receipt": sum(x in upper for x in ("TRUCK RECEIPT", "TRUCK RECEIPT NO", "GOODS RECEIVED", "VEHICLE NO", "CONSIGNMENT NOTE")),
+        "truck_receipt": sum(x in upper for x in ("TRUCK RECEIPT", "TRUCK CHALLAN", "GOODS RECEIVED", "VEHICLE NO", "CONSIGNMENT NOTE")),
         "letter_of_credit": sum(x in upper for x in ("DOCUMENTARY CREDIT", "IRREVOCABLE", "BENEFICIARY")),
         "proforma_invoice": sum(x in upper for x in ("PROFORMA INVOICE", "PROFORMA INV", "PI NO")),
         "certificate_of_origin": sum(x in upper for x in ("CERTIFICATE OF ORIGIN", "ORIGIN CRITERIA")),
+        "safta_certificate": sum(x in upper for x in ("SAFTA", "CERTIFICATE OF ORIGIN")),
         "bill_of_lading": sum(x in upper for x in ("BILL OF LADING", "SHIPPED ON BOARD", "PORT OF LOADING")),
+        "export_declaration": sum(x in upper for x in ("BILL OF ENTRY", "EXPORT DECLARATION", "EXPORT REF")),
+        "oil_test_report": sum(x in upper for x in ("OIL CONTENT TEST", "OIL TEST REPORT", "OIL CONTENT")),
     }
     winner = max(scores, key=scores.get)
     return winner if scores[winner] else "unknown"
