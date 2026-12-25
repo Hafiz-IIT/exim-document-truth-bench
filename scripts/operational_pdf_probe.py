@@ -20,6 +20,7 @@ def classify_document(text: str) -> str:
         ("COMMERCIAL INVOICE", "commercial_invoice"),
         ("PACKING LIST", "packing_list"),
         ("TRUCK RECEIPT", "truck_receipt"),
+        ("CONSIGNMENT NOTE", "truck_receipt"),
         ("PROFORMA INVOICE", "proforma_invoice"),
         ("CERTIFICATE OF ORIGIN", "certificate_of_origin"),
         ("BILL OF LADING", "bill_of_lading"),
@@ -29,7 +30,7 @@ def classify_document(text: str) -> str:
     scores = {
         "commercial_invoice": sum(x in upper for x in ("COMMERCIAL INVOICE", "AMOUNT CHARGEABLE", "INVOICE NO")),
         "packing_list": sum(x in upper for x in ("PACKING LIST", "NET WEIGHT", "GROSS WEIGHT")),
-        "truck_receipt": sum(x in upper for x in ("TRUCK RECEIPT", "GOODS RECEIVED", "VEHICLE NO")),
+        "truck_receipt": sum(x in upper for x in ("TRUCK RECEIPT", "TRUCK RECEIPT NO", "GOODS RECEIVED", "VEHICLE NO", "CONSIGNMENT NOTE")),
         "letter_of_credit": sum(x in upper for x in ("DOCUMENTARY CREDIT", "IRREVOCABLE", "BENEFICIARY")),
         "proforma_invoice": sum(x in upper for x in ("PROFORMA INVOICE", "PROFORMA INV", "PI NO")),
         "certificate_of_origin": sum(x in upper for x in ("CERTIFICATE OF ORIGIN", "ORIGIN CRITERIA")),
@@ -46,6 +47,11 @@ def _number(raw: str) -> str:
 def extract_fields(text: str) -> dict[str, dict[str, str]]:
     patterns = {
         "invoice_number": r"\b([A-Z]{2,8}/\d{2,5}/\d{4}-\d{2})\b",
+        "invoice_date": r"INVOICE\s*NO\.?\s*(?:&|AND)?\s*DATE\s*[:#]?\s*[^\n]*?DATED\s+(\d{2}\.\d{2}\.\d{4})",
+        "truck_receipt_number": r"TRUCK\s*RECEIPT\s*NO\.?\s*[:=]?\s*(\d{4,10})",
+        "import_permit_number": r"IMPORT\s*PERMIT\s*NO\.?\s*[:=]?\s*([A-Z0-9-]{6,24})",
+        "iec_code": r"IE\s*CODE\s*NO\.?\s*[:=]?\s*([A-Z0-9]{8,15})",
+        "package_count": r"\b(\d{1,6})\s*(BAGS?|BALES|CARTONS?|PACKAGES?)\b",
         "lc_number": r"(?:L/?C\s*(?:NO\.?|NUMBER)?|DOCUMENTARY CREDIT NO\.?)\s*[:#.-]*\s*(\d{10,16})",
         "hs_code": r"(?:H\.?S\.?\s*(?:CODE\s*)?NO\.?|HS\s*CODE)\s*[:#.-]*\s*(\d{4,8}(?:\.\d{2}(?:\.\d{2})?)?)",
         "net_weight_kg": r"(?:TOTAL\s*)?(?:NETT?\s*(?:WEIGHT|WT\.?)|NETTWT_?)\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
