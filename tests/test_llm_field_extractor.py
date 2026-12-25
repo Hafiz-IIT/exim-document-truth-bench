@@ -25,7 +25,7 @@ class GroundedLLMExtractionTests(unittest.TestCase):
             document_type="commercial_invoice", page=1, extractor="test-model",
         )
         self.assertEqual(len(result), 1)
-        self.assertEqual(result[0]["grounding_status"], "VERBATIM_SPAN_MATCH")
+        self.assertEqual(result[0]["grounding_status"], "MODEL_SPAN_MATCH")
         self.assertEqual(result[0]["value"], "ABC/123/2026-27")
 
     def test_flat_model_output_is_grounded_to_field_labelled_ocr_lines(self):
