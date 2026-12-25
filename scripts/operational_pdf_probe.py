@@ -49,7 +49,7 @@ def classify_document(text: str) -> str:
         "certificate_of_origin": sum(x in upper for x in ("CERTIFICATE OF ORIGIN", "ORIGIN CRITERIA")),
         "safta_certificate": sum(x in upper for x in ("SAFTA", "CERTIFICATE OF ORIGIN")),
         "bill_of_lading": sum(x in upper for x in ("BILL OF LADING", "SHIPPED ON BOARD", "PORT OF LOADING")),
-        "export_declaration": sum(x in upper for x in ("BILL OF ENTRY", "BILL OF EXPORT", "EXPORT DECLARATION", "EXPORT REF")),
+        "export_declaration": sum(x in upper for x in ("BILL OF ENTRY", "BILL OF EXPORT", "EXPORT DECLARATION", "EXPORT REF", "CRF/EXP")),
         "oil_test_report": sum(x in upper for x in ("OIL CONTENT TEST", "OIL TEST REPORT", "OIL CONTENT")),
     }
     winner = max(scores, key=scores.get)
@@ -76,7 +76,7 @@ def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, An
         "gross_weight_kg": r"(?:TOTAL\s*)?GROSS\s*(?:WEIGHT|WT\.?)\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
         "quantity_kg": r"QUANTITY\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
         "quantity_pcs": r"\b([\d,]+)\s*(?:PCS|PIECES)\b",
-        "weight_tolerance_note": r"((?:WEIGHT\s+(?:OF\s+GOODS\s+)?MAY\s+VARY|WEIGHT\s+TOLERANCE)[^\n]{0,160})",
+        "weight_tolerance_note": r"((?:WEIGHT\s+(?:OF\s+GOODS\s+)?MAY\s+VARY|WEIGHT\s+TOLERANCE)[\s\S]{0,120}?(?:MOISTURE(?:\s+CONTENT)?|$))",
     }
     fields: dict[str, dict[str, Any]] = {}
     for name, pattern in patterns.items():
