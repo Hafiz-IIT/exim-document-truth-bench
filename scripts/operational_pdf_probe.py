@@ -128,15 +128,18 @@ def ocr_pdf(path: Path, dpi: int = 220) -> dict[str, Any]:
         raise RuntimeError("Install requirements-operational-probe.txt and the Tesseract executable") from exc
 
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    pages: list[str] = []
+    page_results: list[dict[str, Any]] = []
     confidences: list[float] = []
     with fitz.open(path) as pdf:
         page_count = len(pdf)
-        for page in pdf:
+        for page_number, page in enumerate(pdf, start=1):
             pix = page.get_pixmap(dpi=dpi, alpha=False)
             image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-            data = pytesseract.image_to_data(image, output_type=pytesseract.Output.DICT, config="--psm 6")
+            data = pytesseract.image_to_data(
+                image, output_type=pytesseract.Output.DICT, config="--psm 6"
+            )
             lines: dict[tuple[int, int, int], list[str]] = {}
+            page_confidences: list[float] = []
             for i, token in enumerate(data.get("text", [])):
                 token = token.strip()
                 if not token:
@@ -146,18 +149,44 @@ def ocr_pdf(path: Path, dpi: int = 220) -> dict[str, Any]:
                 try:
                     score = float(data["conf"][i])
                     if score >= 0:
+                        page_confidences.append(score / 100.0)
                         confidences.append(score / 100.0)
                 except (TypeError, ValueError):
                     pass
-            pages.append("\n".join(" ".join(words) for words in lines.values()))
-    text = "\n".join(pages)
+            page_text = "\n".join(" ".join(words) for words in lines.values())
+            page_results.append({
+                "page": page_number,
+                "document_type": classify_document(page_text),
+                "ocr_word_count": len(page_text.split()),
+                "mean_word_confidence": round(sum(page_confidences) / len(page_confidences), 4)
+                    if page_confidences else None,
+                "fields": extract_fields(page_text, page_number=page_number),
+            })
+    all_text = "\n".join(
+        "\n".join(" ".join(words) for words in [])
+        for _ in []
+    )
+    # Reconstruct a text-only view from page evidence for document-level
+    # classification without retaining raw OCR in the returned object.
+    page_types = {item["document_type"] for item in page_results if item["document_type"] != "unknown"}
+    if len(page_types) > 1:
+        document_type = "mixed_document_pdf"
+    elif page_types:
+        document_type = next(iter(page_types))
+    else:
+        document_type = "unknown"
+    merged_fields = {}
+    for page_result in page_results:
+        for name, value in page_result["fields"].items():
+            merged_fields.setdefault(name, value)
     return {
         "source_sha256": digest,
         "page_count": page_count,
-        "document_type": classify_document(text),
-        "ocr_word_count": len(text.split()),
+        "document_type": document_type,
+        "ocr_word_count": sum(item["ocr_word_count"] for item in page_results),
         "mean_word_confidence": round(sum(confidences) / len(confidences), 4) if confidences else None,
-        "fields": extract_fields(text),
+        "fields": merged_fields,
+        "page_fields": page_results,
     }
 
 
