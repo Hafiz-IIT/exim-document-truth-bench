@@ -75,8 +75,7 @@ def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, An
         "net_weight_kg": r"(?:TOTAL\s*)?(?:NETT?\s*(?:WEIGHT|WT\.?)|NETTWT_?)\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
         "gross_weight_kg": r"(?:TOTAL\s*)?GROSS\s*(?:WEIGHT|WT\.?)\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
         "quantity_kg": r"QUANTITY\s*[:=]?\s*([\d,]+(?:\.\d+)?)\s*KGS?\b",
-        "quantity_pcs": r"\b([\d,]+)\s*(?:PCS|PIECES)\b",
-        "weight_tolerance_note": r"((?:WEIGHT\s+(?:OF\s+GOODS\s+)?MAY\s+VARY|WEIGHT\s+TOLERANCE)[\s\S]{0,120}?(?:MOISTURE(?:\s+CONTENT)?|$))",
+        "quantity_pcs": r"\b([\d,]+)\s*(?:PCS|PIECES)\b(?!\s+PER\s+BALE)",
     }
     fields: dict[str, dict[str, Any]] = {}
     for name, pattern in patterns.items():
@@ -117,6 +116,21 @@ def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, An
             "page": page_number,
             "extraction_method": "derived_reference_component_requires_review",
         }
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if re.search(r"WEIGHT\s+(?:OF\s+GOODS\s+)?MAY\s+VAR[YE]|WEIGHT\s+TOLERANCE", line, re.IGNORECASE):
+            clause = line.strip()
+            if not re.search(r"MOISTURE", clause, re.IGNORECASE) and index + 1 < len(lines):
+                next_line = lines[index + 1].strip()
+                if re.search(r"(?:MOISTURE|%|[+-]\s*\d)", next_line, re.IGNORECASE):
+                    clause = f"{clause} {next_line}"
+            fields["weight_tolerance_note"] = {
+                "value": " ".join(clause.upper().split()),
+                "evidence": clause[:240],
+                "page": page_number,
+                "extraction_method": "multi_line_regex_candidate",
+            }
+            break
     if "hs_code" not in fields:
         codes = re.findall(r"\b(\d{4,8}(?:\.\d{2}(?:\.\d{2})?)?)\b", text)
         if codes:
