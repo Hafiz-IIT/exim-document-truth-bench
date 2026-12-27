@@ -1,9 +1,14 @@
 import unittest
 
-from scripts.operational_pdf_probe import classify_document, extract_fields, reconcile
+from scripts.operational_pdf_probe import classify_document, extract_fields, reconcile, rotation_from_osd
 
 
 class OperationalPDFProbeTests(unittest.TestCase):
+    def test_tesseract_orientation_output_is_parsed_as_clockwise_correction(self):
+        self.assertEqual(rotation_from_osd("Orientation in degrees: 270\nRotate: 90\nScript: Latin"), 90)
+        self.assertEqual(rotation_from_osd("Orientation in degrees: 0\nRotate: 0\nScript: Latin"), 0)
+        self.assertEqual(rotation_from_osd("no orientation data"), 0)
+
     def test_customs_form_field_number_is_not_package_count(self):
         fields = extract_fields(
             "31 Packages | Marks and numbers\nNberofPkgs 84.00\n"
