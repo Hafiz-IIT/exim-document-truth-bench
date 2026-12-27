@@ -60,6 +60,18 @@ class FieldExtractionEvaluationTests(unittest.TestCase):
         self.assertEqual(result["micro"]["normalized"]["recall"], 0.0)
         self.assertEqual(result["counts"]["ungrounded_predictions"], 1)
 
+    def test_rejects_boolean_and_nonfinite_values(self):
+        with self.assertRaisesRegex(ValueError, "invalid scalar"):
+            evaluate(
+                [{"document_id": "d1", "field_name": "invoice_number", "value": True}],
+                [],
+            )
+        with self.assertRaisesRegex(ValueError, "invalid scalar"):
+            evaluate(
+                [{"document_id": "d1", "field_name": "invoice_number", "value": float("nan")}],
+                [],
+            )
+
     def test_rejects_duplicate_or_out_of_scope_keys(self):
         gold = [{"document_id": "d1", "field_name": "invoice_number", "value": "INV-1"}]
         with self.assertRaisesRegex(ValueError, "duplicate"):
