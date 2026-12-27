@@ -64,6 +64,12 @@ class ReconciliationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "page"):
             reconcile_candidates([candidate])
 
+    def test_rejects_invalid_source_digest(self):
+        candidate = row("INV-001")
+        candidate["source_sha256"] = "not-a-digest"
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            reconcile_candidates([candidate])
+
 
 if __name__ == "__main__":
     unittest.main()
