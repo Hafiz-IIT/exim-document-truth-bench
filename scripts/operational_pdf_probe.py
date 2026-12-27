@@ -64,7 +64,7 @@ def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, An
     patterns = {
         "invoice_number": r"(?im)^\s*(?:INVOICE\s*NO\.?|INV\b\s*NO\.?)\s*(?:&\s*DATE)?[ \t]*[:#]?[ \t]*([A-Z0-9][A-Z0-9 ./-]{3,40}?)(?=[ \t]+(?:DATED?|DATE|DT)\b|[ \t]*$)",
         "invoice_date": r"\b(?:INVOICE|INV)\s*(?:NO\.?)?[^\n]{0,100}?(?:DATED?|DATE|DT\.?)\s*[:#]?\s*(\d{2}[./-]\d{2}[./-]\d{4})",
-        "export_reference": r"(?im)^\s*EXP\s+NO\.?[ \t]*[:#]?[ \t]*([A-Z0-9][A-Z0-9/-]{3,30})",
+        "export_reference": r"(?im)^\\s*(?:EXP\\s+NO\\.?|EXPORT\\s+REF(?:ERENCE)?\\b)[ \\t]*[:#]?[ \\t]*([A-Z0-9][A-Z0-9/-]{3,30})",
         "crf_exp_number": r"CRF\s*/?\s*EXP\s*NO\.?\s*[:#]?\s*([A-Z0-9/-]{3,30})",
         "truck_receipt_number": r"(?:TRUCK\s*(?:RECEIPT|CHALLAN)\s*NO\.?|CONSIGNMENT\s*NOTE\s*NO\.?)\s*[:=]?\s*([A-Z0-9][A-Z0-9/-]{3,30})",
         "import_permit_number": r"IMPORT\s*PERMIT\s*NO\.?\s*[:=]?\s*([A-Z0-9/-]{6,30})",
@@ -118,7 +118,7 @@ def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, An
         }
     lines = text.splitlines()
     for index, line in enumerate(lines):
-        if re.search(r"WEIGHT\s+(?:OF\s+GOODS\s+)?MAY\s+VAR[YE]|WEIGHT\s+TOLERANCE", line, re.IGNORECASE):
+        if re.search(r"WEIGHT\\s+(?:OF\\s+GOODS\\s+)?MAY\\s+V(?:AR|ER)Y|WEIGHT\\s+TOLERANCE", line, re.IGNORECASE):
             clause = line.strip()
             if not re.search(r"MOISTURE", clause, re.IGNORECASE) and index + 1 < len(lines):
                 next_line = lines[index + 1].strip()
