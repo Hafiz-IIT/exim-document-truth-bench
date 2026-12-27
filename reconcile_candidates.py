@@ -50,6 +50,9 @@ def reconcile_candidates(candidates: list[dict], *, expected_fields: tuple[str, 
             "source_sha256", "evidence_span", "grounding_status"
         )):
             raise ValueError(f"candidate {index} contains an empty or non-string required field")
+        digest = item["source_sha256"]
+        if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+            raise ValueError(f"candidate {index} has an invalid lowercase SHA-256 source digest")
         if isinstance(item["page"], bool) or not isinstance(item["page"], int) or item["page"] < 1:
             raise ValueError(f"candidate {index} has an invalid page")
         grouped[item["field_name"]].append(dict(item))
