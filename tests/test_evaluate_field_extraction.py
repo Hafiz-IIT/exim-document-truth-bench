@@ -17,11 +17,19 @@ class FieldExtractionEvaluationTests(unittest.TestCase):
             {"document_id": "d1", "field_name": "net_weight_kg", "value": "60,000.00"},
         ]
         predictions = [
-            pred("d1", "invoice_number", "inv/001"),
+            pred("d1", "invoice_number", "INV/001"),
             pred("d1", "net_weight_kg", "60000"),
         ]
         result = evaluate(gold, predictions)
         self.assertEqual(result["micro"]["exact"]["recall"], 0.5)
+        self.assertEqual(result["micro"]["normalized"]["recall"], 1.0)
+
+    def test_identifier_casefolding_is_normalized_but_exact_metric_is_strict(self):
+        result = evaluate(
+            [{"document_id": "d1", "field_name": "invoice_number", "value": "INV/001"}],
+            [pred("d1", "invoice_number", "inv/001")],
+        )
+        self.assertEqual(result["micro"]["exact"]["recall"], 0.0)
         self.assertEqual(result["micro"]["normalized"]["recall"], 1.0)
 
     def test_leading_zero_identifier_is_not_numeric_normalized(self):
