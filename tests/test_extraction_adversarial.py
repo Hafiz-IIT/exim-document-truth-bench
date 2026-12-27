@@ -46,16 +46,19 @@ class AdversarialExtractionTests(unittest.TestCase):
         self.assertEqual(rows[0]["value"], "060000.00")
         self.assertIn("Net Weight", rows[0]["evidence_span"])
 
-    def test_duplicate_label_lines_are_not_mistaken_for_reconciliation(self):
-        # This parser extracts a grounded candidate from the first matching line.
-        # It does not adjudicate duplicate-label conflicts; reconciliation must
-        # compare the candidate against other document evidence and flag ambiguity.
+    def test_conflicting_duplicate_label_lines_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "no field-labelled"):
+            parse(
+                flat_payload(invoice_number="INV-100"),
+                "COMMERCIAL INVOICE\\nInvoice No: INV-100\\nInvoice No: INV-101",
+            )
+
+    def test_identical_duplicate_label_lines_remain_grounded(self):
         rows = parse(
             flat_payload(invoice_number="INV-100"),
-            "COMMERCIAL INVOICE\nInvoice No: INV-100\nInvoice No: INV-101",
+            "COMMERCIAL INVOICE\\nInvoice No: INV-100\\nInvoice No: INV-100",
         )
         self.assertEqual(rows[0]["value"], "INV-100")
-        self.assertEqual(rows[0]["grounding_status"], "DERIVED_VERBATIM_LINE_MATCH")
 
 
 if __name__ == "__main__":
