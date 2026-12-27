@@ -94,8 +94,10 @@ class OllamaChatClient:
 
 
 def _derive_line_span(field_name: str, value: str, ocr_text: str) -> tuple[str, str] | None:
+    """Return a unique field-labelled match; refuse conflicting duplicate labels."""
     anchors = FIELD_ANCHORS[field_name]
     numeric = field_name in {"net_weight_kg", "gross_weight_kg", "quantity", "package_count"}
+    matches = []
     for line in ocr_text.splitlines():
         normalized_line = _normalized(line).casefold()
         if not any(anchor in normalized_line for anchor in anchors):
@@ -106,18 +108,20 @@ def _derive_line_span(field_name: str, value: str, ocr_text: str) -> tuple[str, 
             except InvalidOperation:
                 expected = None
             if expected is not None:
-                for token in re.findall(r"(?<!\w)[+-]?\d[\d,]*(?:\.\d+)?(?!\w)", line):
+                for token in re.findall(r"(?<!\\w)[+-]?\\d[\\d,]*(?:\\.\\d+)?(?!\\w)", line):
                     try:
                         observed = Decimal(token.replace(",", ""))
                     except InvalidOperation:
                         continue
                     if observed == expected:
-                        return line.strip(), token
+                        matches.append((line.strip(), token))
+                        break
+                continue
         normalized_value = _normalized(value)
         if normalized_value and normalized_value.casefold() in normalized_line:
-            return line.strip(), value.strip()
-    return None
-
+            matches.append((line.strip(), value.strip()))
+    distinct = {(span, token) for span, token in matches}
+    return next(iter(distinct)) if len(distinct) == 1 else None
 
 def parse_grounded_extraction(
     raw_response: str,
