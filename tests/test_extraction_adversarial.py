@@ -46,10 +46,10 @@ class AdversarialExtractionTests(unittest.TestCase):
         self.assertEqual(rows[0]["value"], "060000.00")
         self.assertIn("Net Weight", rows[0]["evidence_span"])
 
-    def test_conflicting_duplicate_anchor_lines_remain_ambiguous(self):
-        # The current parser must not silently choose a value across conflicting
-        # duplicate labelled lines. A single verbatim line is acceptable; the
-        # independent document reconciliation stage must resolve duplicates.
+    def test_duplicate_label_lines_are_not_mistaken_for_reconciliation(self):
+        # This parser extracts a grounded candidate from the first matching line.
+        # It does not adjudicate duplicate-label conflicts; reconciliation must
+        # compare the candidate against other document evidence and flag ambiguity.
         rows = parse(
             flat_payload(invoice_number="INV-100"),
             "COMMERCIAL INVOICE\nInvoice No: INV-100\nInvoice No: INV-101",
