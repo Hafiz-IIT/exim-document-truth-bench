@@ -88,3 +88,16 @@ The project comes from sustained exposure to export-import documentation and log
 Synthetic data only. No claim of customs/regulatory approval, production deployment or real scanner integration.
 
 Related work: [EXIM Copilot Core](https://github.com/Hafiz-IIT/exim-copilot-core) · [Secure Document RAG Agent](https://github.com/Hafiz-IIT/secure-doc-rag-agent) · [Cargo Scan Consistency Lab](https://github.com/Hafiz-IIT/cargo-scan-consistency-lab)
+
+
+## Gold-label evaluation harness
+
+Once an independent reviewer has adjudicated the field values, evaluate extraction output without mixing it with synthetic benchmark results:
+
+```bash
+python evaluate_field_extraction.py --gold gold_labels.json --predictions predictions.json --output evaluation.json
+```
+
+Both inputs are JSON arrays with `document_id`, `field_name` and `value`; prediction rows may also include `evidence_span` and `grounding_status` from the grounded extractor. The evaluator reports per-field and micro/macro exact and normalized precision/recall/F1, plus evidence-grounding coverage. It rejects predictions outside the gold-label scope. Numeric normalization is restricted to declared measurement/count fields; identifiers preserve leading zeros and punctuation.
+
+**Do not interpret these metrics until the gold labels have been independently reviewed.** Grounding coverage is not semantic correctness, OCR correctness, source authenticity or confidence calibration.
