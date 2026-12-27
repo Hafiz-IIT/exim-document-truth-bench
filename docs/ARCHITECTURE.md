@@ -42,3 +42,8 @@ results = reconcile_candidates(
 ## Boundary
 
 Adapters for OCR, government systems, sensors, databases or LLMs must preserve provenance and explicit failure states. The current reconciler is deterministic software with unit tests; it is not yet a validated production pipeline and has not been measured on an independently gold-labelled real shipment corpus.
+
+
+## Gold-label evaluation
+
+`evaluate_field_extraction.py` compares field-level predictions with independently adjudicated labels. It reports exact and field-specific normalized metrics, with grounding coverage kept separate from correctness. It rejects duplicate document/field keys and predictions outside the gold scope. This evaluator is infrastructure only; it does not create gold labels or validate a shipment.
