@@ -151,6 +151,12 @@ def extract_fields(text: str, *, page_number: int = 1) -> dict[str, dict[str, An
     return fields
 
 
+def rotation_from_osd(osd_text: str) -> int:
+    """Return Tesseract's clockwise correction in degrees, or zero if absent."""
+    match = re.search(r"(?m)^Rotate:\s*(\d+)\s*$", osd_text)
+    return int(match.group(1)) % 360 if match else 0
+
+
 def ocr_pdf(path: Path, dpi: int = 220) -> dict[str, Any]:
     if isinstance(dpi, bool) or not isinstance(dpi, int) or not 100 <= dpi <= 400:
         raise ValueError("dpi must be an integer between 100 and 400")
@@ -171,6 +177,14 @@ def ocr_pdf(path: Path, dpi: int = 220) -> dict[str, Any]:
         for page_number, page in enumerate(pdf, start=1):
             pix = page.get_pixmap(dpi=dpi, alpha=False)
             image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+            rotation = 0
+            try:
+                rotation = rotation_from_osd(pytesseract.image_to_osd(image))
+            except Exception:
+                # OSD can fail on sparse scans; preserve the original orientation.
+                rotation = 0
+            if rotation:
+                image = image.rotate(-rotation, expand=True)
             data = pytesseract.image_to_data(
                 image, output_type=pytesseract.Output.DICT, config="--psm 6"
             )
@@ -192,6 +206,7 @@ def ocr_pdf(path: Path, dpi: int = 220) -> dict[str, Any]:
             page_text = "\n".join(" ".join(words) for words in lines.values())
             page_results.append({
                 "page": page_number,
+                "rotation_applied_degrees_clockwise": rotation,
                 "document_type": classify_document(page_text),
                 "ocr_word_count": len(page_text.split()),
                 "mean_word_confidence": round(sum(page_confidences) / len(page_confidences), 4)
