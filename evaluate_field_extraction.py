@@ -95,9 +95,7 @@ def evaluate(gold_rows: list[dict], prediction_rows: list[dict]) -> dict:
             gold_has, pred_has = _present(expected), _present(actual)
             gold_n += int(gold_has)
             predicted_n += int(pred_has)
-            if gold_has and pred_has:
-                exact_n += int(str(expected).strip() == str(actual).strip())
-                norm_n += int(_normalize(field, expected) == _normalize(field, actual))
+            if pred_has:
                 if (
                     isinstance(predicted_row.get("evidence_span"), str)
                     and predicted_row["evidence_span"].strip()
@@ -106,8 +104,9 @@ def evaluate(gold_rows: list[dict], prediction_rows: list[dict]) -> dict:
                     grounded_n += 1
                 else:
                     ungrounded_n += 1
-            elif pred_has:
-                ungrounded_n += 1
+            if gold_has and pred_has:
+                exact_n += int(str(expected).strip() == str(actual).strip())
+                norm_n += int(_normalize(field, expected) == _normalize(field, actual))
         exact_metrics = _metrics(exact_n, predicted_n, gold_n)
         normalized_metrics = _metrics(norm_n, predicted_n, gold_n)
         per_field[field] = {
