@@ -61,6 +61,18 @@ The reproducible scenario suite includes:
 - deterministic benchmark scenarios
 - CI
 
+## Offline operational PDF probe
+
+For authorized local documents, the optional OCR probe runs entirely on the machine where it is invoked; it does not upload source PDFs.
+
+```bash
+python -m pip install -r requirements-operational-probe.txt
+# Install the Tesseract executable separately for your operating system.
+python scripts/operational_pdf_probe.py invoice.pdf packing_list.pdf truck_receipt.pdf --output local-review.json
+```
+
+The output includes source SHA-256 hashes, page-level document classification, candidate fields with evidence snippets, OCR confidence, page references and cross-document comparisons. Tesseract orientation detection attempts to correct sideways scans and records the clockwise correction applied. OCR confidence is not field-level correctness; regex results remain candidates and require expert review. Do not commit raw customer documents or unredacted outputs.
+
 ## Relationship to the flagship research
 
 This repository is a focused synthetic benchmark companion to [EXIM AI — Evidence-Gated Autonomy](https://github.com/Hafiz-IIT/EXIM-AI-Evidence-Gated-Autonomy). It preserves the document-truth scenario generator and its narrower regression cases. The flagship repository is the primary home for the broader research question, action-policy comparisons, provenance/attestation experiments, manuscript claim ledger and cross-experiment interpretation.
