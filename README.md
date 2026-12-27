@@ -85,7 +85,7 @@ The project comes from sustained exposure to export-import documentation and log
 
 ## Research boundary
 
-Synthetic data only. No claim of customs/regulatory approval, production deployment or real scanner integration.
+Committed benchmark fixtures are synthetic. A private real-document packet has been inspected locally for OCR failure modes, but it is not included in the repository, not gold-labelled and not used to claim extraction accuracy. No claim of customs/regulatory approval, production deployment or real scanner integration.
 
 Related work: [EXIM Copilot Core](https://github.com/Hafiz-IIT/exim-copilot-core) · [Secure Document RAG Agent](https://github.com/Hafiz-IIT/secure-doc-rag-agent) · [Cargo Scan Consistency Lab](https://github.com/Hafiz-IIT/cargo-scan-consistency-lab)
 
