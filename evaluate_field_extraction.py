@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -48,6 +49,12 @@ def _index(rows: list[dict], label: str) -> dict:
             raise ValueError(f"{label}[{i}] has invalid field_name")
         if "value" not in row:
             raise ValueError(f"{label}[{i}] is missing value")
+        value = row["value"]
+        if value is not None and (
+            isinstance(value, bool) or not isinstance(value, (str, int, float))
+            or (isinstance(value, float) and not math.isfinite(value))
+        ):
+            raise ValueError(f"{label}[{i}] has an invalid scalar value")
         key = (row["document_id"].strip(), row["field_name"].strip())
         if key in indexed:
             raise ValueError(f"{label} contains duplicate document/field key: {key}")
