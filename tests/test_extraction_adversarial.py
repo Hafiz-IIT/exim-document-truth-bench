@@ -50,13 +50,13 @@ class AdversarialExtractionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no field-labelled"):
             parse(
                 flat_payload(invoice_number="INV-100"),
-                "COMMERCIAL INVOICE\\nInvoice No: INV-100\\nInvoice No: INV-101",
+                "COMMERCIAL INVOICE\nInvoice No: INV-100\nInvoice No: INV-101",
             )
 
     def test_identical_duplicate_label_lines_remain_grounded(self):
         rows = parse(
             flat_payload(invoice_number="INV-100"),
-            "COMMERCIAL INVOICE\\nInvoice No: INV-100\\nInvoice No: INV-100",
+            "COMMERCIAL INVOICE\nInvoice No: INV-100\nInvoice No: INV-100",
         )
         self.assertEqual(rows[0]["value"], "INV-100")
 
