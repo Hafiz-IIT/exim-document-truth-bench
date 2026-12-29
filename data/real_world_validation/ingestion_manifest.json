@@ -196,11 +196,32 @@
         "locate later EGM and RODTEP credit evidence",
         "locate Indian import Bills of Entry"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-010",
+      "period": "2023-12_to_2024-01",
+      "document_count": 7,
+      "document_types": [
+        "commercial_invoice_and_packing_list",
+        "truck_challan",
+        "government_jute_oil_test_report",
+        "Bagerhat_chamber_certificate_of_origin",
+        "SAFTA_certificate",
+        "Bangladesh_bill_of_export",
+        "Indian_customs_bill_of_entry"
+      ],
+      "status": "invoice_to_import_BOE_quantity_weight_and_value_reconciled; SAFTA_reference_number_conflict_and_customs_completion_open",
+      "public_case": "cases/rwd_exim_010_redacted.json",
+      "open_items": [
+        "retrieve eSANCHIT SAFTA original and compare 11731 vs 11734 reference",
+        "confirm tariff subheading 63051000 vs 63051040",
+        "obtain payment and final out-of-charge evidence"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 9,
-    "public_case_tests_added": 9,
+    "public_cases_created": 10,
+    "public_case_tests_added": 10,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -214,5 +235,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Nine packets are deeply inspected across 2021–2026; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
+  "status_note": "Ten packets are deeply inspected across 2021–2026; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
 }
