@@ -590,8 +590,8 @@
     "public_case_tests_added": 26,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "225 unit tests passed in GitHub Actions run 52605842652 after adding RWD-EXIM-027.",
-    "github_actions_for_new_commits": "RWD-EXIM-027 fixture, five regression tests, manifest, README and companion intake committed; latest benchmark CI passed.",
+    "full_repository_test_suite": "225 unit tests passed in GitHub Actions run 52607599521 after normalizing RWD-EXIM-027 transformed values and adding the six-invoice PI allocation analysis.",
+    "github_actions_for_new_commits": "RWD-EXIM-027 now covers 16 visually reviewed documents across six linked invoices; fixture, arithmetic/PI-allocation regression tests and companion retrieval coverage pass CI.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
