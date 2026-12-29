@@ -311,5 +311,9 @@
       "action": "OBTAIN_BANK_SWIFT_MT707_HISTORY_AND_FINAL_NEGOTIATION_STATEMENTS"
     }
   ],
-  "scope": "The review covers 14 distinct invoice email records for AYAZ wheat-bran shipments dated 14-Apr to 03-May-2025, three attached bank-issued MT700 records for LCs 086325010561, 086325010611 and 086325010674, and one attached FIN799 correction for LC 086325010561. Each invoice email body identifies an invoice number, date, quantity, invoice value, LC reference and attachment manifest. The three MT700 copies provide original LC amount, goods quantity, rate and PI sub-reference. The duplicate invoice-007 email is counted once. This is a mailbox-packet cross-reference review, not a full bank negotiation or amendment-history review. It does not establish over-shipment, LC discrepancy, fraud, or final bank acceptance."
+  "scope": "The review covers 14 distinct invoice email records for AYAZ wheat-bran shipments dated 14-Apr to 03-May-2025, three attached bank-issued MT700 records for LCs 086325010561, 086325010611 and 086325010674, and one attached FIN799 correction for LC 086325010561. Each invoice email body identifies an invoice number, date, quantity, invoice value, LC reference and attachment manifest. The three MT700 copies provide original LC amount, goods quantity, rate and PI sub-reference. The duplicate invoice-007 email is counted once. This is a mailbox-packet cross-reference review, not a full bank negotiation or amendment-history review. It does not establish over-shipment, LC discrepancy, fraud, or final bank acceptance.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_not_independently_adjudicated"
+  }
 }
