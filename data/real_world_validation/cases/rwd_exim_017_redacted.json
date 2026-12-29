@@ -163,5 +163,8 @@
       "remove or quarantine the unrelated PACKING LIST tab and repair #REF formulas",
       "verify authorization against original DGFT license and usage ledger"
     ]
-  }
+  },
+  "related_case_ids": [
+    "RWD-EXIM-018"
+  ]
 }
