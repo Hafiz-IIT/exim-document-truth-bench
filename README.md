@@ -85,7 +85,7 @@ The project comes from sustained exposure to export-import documentation and log
 
 ## Research boundary
 
-Committed benchmark fixtures are synthetic. A private real-document packet has been inspected locally for OCR failure modes, but it is not included in the repository, not gold-labelled and not used to claim extraction accuracy. No claim of customs/regulatory approval, production deployment or real scanner integration.
+Committed benchmark fixtures are synthetic. A private real-document packet has been inspected page-by-page. The original PDFs remain private; transformed, redacted case fixtures and provisional evidence-review findings are stored under `data/real_world_validation/`. They are not gold-labelled and are not used to claim extraction accuracy. The first fixture includes a truck-receipt form mismatch against the LC and an unverified health-certificate issuer; a separate original and full packet completeness remain unresolved. No claim of customs/regulatory approval, production deployment or real scanner integration.
 
 Related work: [EXIM Copilot Core](https://github.com/Hafiz-IIT/exim-copilot-core) · [Secure Document RAG Agent](https://github.com/Hafiz-IIT/secure-doc-rag-agent) · [Cargo Scan Consistency Lab](https://github.com/Hafiz-IIT/cargo-scan-consistency-lab)
 
