@@ -456,11 +456,31 @@
         "obtain LC and full negotiation set",
         "verify export authorization and usage ledger"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-022",
+      "period": "2023-03",
+      "document_count": 6,
+      "document_types": [
+        "commercial_invoice",
+        "packing_list",
+        "SWIFT_MT700",
+        "proforma_invoice",
+        "transport_receipt",
+        "email_cover_note"
+      ],
+      "status": "invoice, packing list, LC, PI and bilty reconcile on 2,700 bags, 99,900 kg net, USD 33,966 invoice value under USD 34,000 credit; LC partial shipments allowed; transport receipt is consignee copy",
+      "public_case": "cases/rwd_exim_022_redacted.json",
+      "open_items": [
+        "obtain final bank presentation set",
+        "verify receipt original/copy requirements against full LC",
+        "obtain LEO and competent-authority certificates"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 21,
-    "public_case_tests_added": 21,
+    "public_cases_created": 22,
+    "public_case_tests_added": 22,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -474,5 +494,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Twenty-one source-derived cases registered; includes real cross-document failures and successful reconciliations. These are not yet human-adjudicated gold labels and the mailbox-wide inventory remains in progress."
+  "status_note": "Twenty-two source-derived packets registered from 2021–2026. Mix includes positive reconciliations and adversarial mismatches. Cases remain provisional; not all Gmail attachments or complete final bank presentations have been reviewed."
 }
