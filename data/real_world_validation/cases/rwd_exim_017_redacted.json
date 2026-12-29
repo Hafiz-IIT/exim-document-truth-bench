@@ -166,5 +166,15 @@
   },
   "related_case_ids": [
     "RWD-EXIM-018"
+  ],
+  "cross_case_observations": [
+    {
+      "id": "X-1718-PI-VERSION",
+      "related_case_id": "RWD-EXIM-018",
+      "severity": "high",
+      "field": "shared_credit_number_different_PI_suffix",
+      "observation": "The invoice-120 workbook in RWD-EXIM-017 references PI MEC/P/013/24-25/9 dated 22-May-2024. The invoice-115 packet in RWD-EXIM-018 references PI MEC/P/013/24-25/7 dated 22-May-2024. Both packets state the same documentary-credit number 086324012162 dated 22-Dec-2024.",
+      "assessment": "The two invoice packets present different PI suffixes under the same stated credit reference. The original bank-issued MT700, original PI versions and any amendments were not available in the inspected packets, so the governing PI/version and any allocation cannot be determined. Treat this as a cross-case reference/version conflict, not proof of an LC breach or shipment overrun."
+    }
   ]
 }
