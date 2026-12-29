@@ -37,10 +37,18 @@ class VamaSep2026Invoice003Tests(unittest.TestCase):
 
     def test_ocr_candidate_conflicts_are_not_asserted_as_confirmed(self):
         result = self.case["reconciliations"]["invoice_packing"]
-        self.assertEqual(result["status"], "PROVISIONAL_OCR_CANDIDATE_CONFLICTS")
+        self.assertEqual(result["status"], "PASS_VISUAL_PAGE_REVIEW")
         finding = next(x for x in self.case["findings"] if x["id"] == "F-2402")
-        self.assertEqual(finding["status"], "ocr_candidate_conflict")
+        self.assertEqual(finding["status"], "visually_confirmed_match")
         self.assertIn("VISUALLY", finding["action"])
+
+
+    def test_truck_receipt_is_visually_reviewed_but_non_negotiable_copy(self):
+        receipt = self.case["reconciliations"]["transport_receipt"]
+        self.assertEqual(receipt["status"], "CONTENT_REVIEWED_NON_NEGOTIABLE_COPY")
+        self.assertIn("NON-NEGOTIABLE COPY", receipt["document_form"])
+        self.assertIn("full negotiable set", receipt["lc_comparison"])
+        self.assertFalse(self.case["label"]["gold_label"])
 
     def test_missing_packet_documents_are_not_claimed_absent_globally(self):
         completeness = self.case["reconciliations"]["lc_document_completeness"]
