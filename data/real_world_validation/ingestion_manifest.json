@@ -511,8 +511,8 @@
     "public_case_tests_added": 23,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "Previous full suite passed 196 tests; new RWD-EXIM-024 tests added and CI pending",
-    "github_actions_for_new_commits": "RWD-EXIM-024 fixture and regression tests committed; CI pending",
+    "full_repository_test_suite": "GitHub Actions passed 206 unit tests on run 52600096915",
+    "github_actions_for_new_commits": "EXIM Document Truth Bench: 206 unit tests passed on run 52600096915; Secure Document RAG: tests passed on run 52600076706; EXIM autonomy workflow for the latest evidence-register update remains in progress",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
