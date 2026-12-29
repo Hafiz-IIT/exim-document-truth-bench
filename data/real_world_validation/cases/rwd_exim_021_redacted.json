@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-021",
+  "source_class": "real_operational_2022_wheat_bran_invoice_LEO_and_multi_truck_allocation_cross_validation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2022-12",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "alias": "GTE-075-2022-23",
+      "date": "2022-12-29",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "shipping_bill_LEO",
+      "alias": "SB-6539102",
+      "date": "2022-12-29",
+      "review": "native_text_and_visual_page_review"
+    },
+    {
+      "kind": "multi_truck_export_checklist",
+      "alias": "TR-218851",
+      "date": "2022-12-29",
+      "review": "visual_page_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_vehicle_identifiers_and_document_identifiers_removed": true,
+    "weights_and_USD_amounts_scaled_consistently": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD amounts scaled by 0.5 and 0.1 respectively; implied unit rates scaled by 0.2. Package counts and truck-level allocation structure retained.",
+  "shipment": {
+    "invoice_alias": "GTE-075-2022-23",
+    "invoice_date": "2022-12-29",
+    "commodity": "Wheat bran",
+    "hs_code": "2302.30.00",
+    "packages": 3081,
+    "bag_net_kg": 18.5,
+    "net_weight_mt": 56.9985,
+    "gross_weight_mt": 57.3066,
+    "bag_tare_kg": 0.1,
+    "goods_rate_usd_per_mt": 61.2,
+    "freight_rate_usd_per_mt": 0.8,
+    "goods_value_usd": 3488.308,
+    "freight_usd": 45.599,
+    "invoice_total_usd": 3533.907,
+    "truck_receipt_alias": "TR-218851",
+    "truck_receipt_date": "2022-12-29",
+    "shipping_bill_alias": "SB-6539102",
+    "shipping_bill_date": "2022-12-29",
+    "shipping_bill_packages": 3081,
+    "shipping_bill_gross_weight_mt": 57.3066,
+    "truck_allocations": [
+      {
+        "truck_alias": "TRUCK-A",
+        "packages": 622,
+        "gross_weight_mt": 11.569
+      },
+      {
+        "truck_alias": "TRUCK-B",
+        "packages": 622,
+        "gross_weight_mt": 11.569
+      },
+      {
+        "truck_alias": "TRUCK-C",
+        "packages": 677,
+        "gross_weight_mt": 12.59
+      },
+      {
+        "truck_alias": "TRUCK-D",
+        "packages": 656,
+        "gross_weight_mt": 12.2036
+      },
+      {
+        "truck_alias": "TRUCK-E",
+        "packages": 504,
+        "gross_weight_mt": 9.375
+      }
+    ]
+  },
+  "reconciliations": {
+    "invoice_arithmetic": {
+      "net_weight": "3,081 × 18.5 kg = 56,998.5 kg",
+      "gross_weight": "56,998.5 kg + 3,081 × 0.1 kg = 57,306.6 kg",
+      "goods_plus_freight": "USD 3,488.308 + USD 45.599 = USD 3,533.907",
+      "status": "PASS"
+    },
+    "invoice_LEO": {
+      "package_count_match": true,
+      "gross_weight_match": true,
+      "shipping_bill_number_and_date_match": true,
+      "status": "PASS"
+    },
+    "invoice_truck_checklist": {
+      "package_count_sum": "622 + 622 + 677 + 656 + 504 = 3,081",
+      "gross_weight_sum": "23,138 + 23,138 + 25,180 + 24,407.2 + 18,750 = 114,613.2 kg original",
+      "allocation_matches_invoice_and_LEO": true,
+      "status": "PASS"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-2101",
+      "severity": "informational",
+      "category": "invoice_LEO_cross_validation",
+      "status": "match",
+      "claim": "Invoice GTE/075/2022-23 and LEO shipping bill 6539102 dated 29-Dec-2022 agree on 3,081 packages and 114,613.2 kg gross weight.",
+      "action": "RETAIN_AS_CROSS_SOURCE_MATCH"
+    },
+    {
+      "id": "F-2102",
+      "severity": "informational",
+      "category": "multi_truck_allocation",
+      "status": "match",
+      "claim": "Five-truck checklist package counts and gross weights sum exactly to the invoice and shipping-bill totals.",
+      "action": "RETAIN_AS_TRANSPORT_ALLOCATION_EVIDENCE"
+    },
+    {
+      "id": "F-2103",
+      "severity": "medium",
+      "category": "standalone_receipt_scope",
+      "status": "checklist_only",
+      "claim": "The retrieved email contains invoice and LEO PDFs; the transport checklist is embedded in the invoice PDF. It is not a separate signed truck receipt for each vehicle.",
+      "action": "LOCATE_INDIVIDUAL_TRUCK_RECEIPTS_IF_REQUIRED_BY_CREDIT"
+    }
+  ],
+  "scope": "The 31-Dec-2022 email INV-075 contains LEO INV-075.pdf and INV-075.pdf. The invoice and LEO show 3,081 packages, 113,997 kg net and 114,613.2 kg gross. The embedded export-report checklist allocates the consignment across five vehicles; counts and weights sum exactly. Individual truck receipts and full LC presentation were not attached to this email.",
+  "checks": {
+    "invoice_arithmetic": "PASS",
+    "invoice_vs_LEO": "PASS",
+    "truck_allocation_totals": "PASS",
+    "individual_truck_receipts": "NOT_OBSERVED",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_cross_source_and_multi_truck_reconciliation_case",
+    "adjudication_required": [
+      "obtain individual truck receipts",
+      "obtain MT700 and full negotiation set",
+      "verify export authorization and usage ledger"
+    ]
+  }
+}
