@@ -27,7 +27,7 @@ class RealWorld2022AuthorizationSequenceTests(unittest.TestCase):
         )
         self.assertAlmostEqual(
             seq["066"]["reported_used_mt"] - seq["064"]["reported_used_mt"],
-            seq["065"]["net_mt"],
+            seq["064"]["net_mt"] + seq["065"]["net_mt"],
         )
         self.assertAlmostEqual(
             seq["067"]["reported_used_mt"] - seq["066"]["reported_used_mt"],
