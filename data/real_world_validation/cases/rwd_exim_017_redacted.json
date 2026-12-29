@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-017",
+  "source_class": "real_operational_export_spreadsheet_with_embedded_LC_invoice_packing_and_transport_sheets",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-12",
+  "source_documents": [
+    {
+      "kind": "multi_sheet_export_workbook",
+      "filename_alias": "AYAZ-WHEAT-BRAN-INV120-2024-12-29",
+      "sheets": [
+        "LC",
+        "INVOICE",
+        "PACKING LIST.",
+        "PACKING LIST",
+        "T.R.1",
+        "TRUCK_RECEIPT",
+        "PHYTO",
+        "HEALTH",
+        "RADIATION",
+        "FUMIGATION",
+        "PACKING"
+      ],
+      "review": "all_sheet_cell_and_formula_review"
+    },
+    {
+      "kind": "truck_receipt_docx",
+      "filename_alias": "TR-MARGS-AYAZ-INV120-2162",
+      "review": "text_extraction_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_document_identifiers_removed": true,
+    "quantities_and_currency_values_scaled_consistently": true,
+    "transaction_identifiers_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Public quantities are scaled by 0.5 and USD values by 0.1; dates and document-reference conflict patterns are retained. All values are synthetic transformations, not source values.",
+  "workbook_summary": {
+    "invoice_alias": "INV-120-2024-25",
+    "invoice_date": "2024-12-29",
+    "commodity": "Wheat bran (feed grade)",
+    "hs_code": "2302.30.00",
+    "packages": 500,
+    "bag_net_kg": 25,
+    "net_weight_mt": 12.5,
+    "gross_weight_mt": 12.525,
+    "goods_rate_usd_per_kg": 0.375,
+    "freight_rate_usd_per_kg": 0.005,
+    "invoice_total_usd": 1900,
+    "invoice_declared_credit_alias": "LC-086324012204",
+    "lc_tab_credit_alias": "LC-086324012162",
+    "lc_tab_invoice_alias": "INV-120-2024-25",
+    "lc_tab_transport_receipt_alias": "TR-224178",
+    "lc_tab_quantity_mt": 25,
+    "lc_tab_goods_rate_usd_per_kg": 0.375,
+    "lc_tab_freight_rate_usd_per_kg": 0.005,
+    "lc_tab_total_usd": 1900,
+    "export_authorization_alias": "EA-0151008466",
+    "export_authorization_valid_to": "2025-05-04",
+    "export_authorization_total_mt": 2475,
+    "export_authorization_used_mt": 1477.7225,
+    "export_authorization_balance_mt": 997.2775
+  },
+  "observed_internal_conflicts": [
+    {
+      "id": "F-1701",
+      "severity": "critical",
+      "field": "letter_of_credit_reference",
+      "invoice_sheet": "LC-086324012204 dated 2024-12-29",
+      "LC_sheet": "LC-086324012162 dated 2024-12-22",
+      "assessment": "The invoice and LC worksheet point to different credits. The LC worksheet also references an older PI dated 2024-05-22. This must be resolved against the bank-issued SWIFT MT700 and any amendments before the packet is used."
+    },
+    {
+      "id": "F-1702",
+      "severity": "high",
+      "field": "truck_receipt_sheet_stale_references",
+      "invoice_sheet": "TR-224178 dated 2024-12-29",
+      "truck_receipt_sheet": "Old PI dated 2023-10-12; old LC dated 2024-03-31; old LC amount USD 97,500",
+      "assessment": "The embedded TRUCK_RECEIPT sheet contains stale transaction references inconsistent with the current invoice. The DOCX attachment text contains only receipt number 224178 and does not independently resolve the stale sheet content."
+    },
+    {
+      "id": "F-1703",
+      "severity": "high",
+      "field": "transport_receipt_template_mixed_entities",
+      "invoice_sheet": "AYAZ wheat-bran invoice and buyer",
+      "T_R_1_sheet": "Different carrier/notify-party and bank-branch details; formulas link to the current invoice but static labels remain from a separate transaction",
+      "assessment": "The T.R.1 sheet combines current linked fields with stale static party and branch data. It is not safe to treat as the final receipt without visual/manual review."
+    },
+    {
+      "id": "F-1704",
+      "severity": "high",
+      "field": "duplicate_packing_list_sheets",
+      "current_sheet": "PACKING LIST. has current invoice 120, AYAZ and 1,000 bags",
+      "other_sheet": "PACKING LIST contains IMPEXO VENTURES LLP and an unrelated transaction with broken #REF! formulas",
+      "assessment": "The workbook contains a second unrelated packing-list template, including broken references. A consumer selecting the wrong sheet could export the wrong party/LC details."
+    },
+    {
+      "id": "F-1705",
+      "severity": "medium",
+      "field": "authorization_validity",
+      "value": "EA-0151008466 valid through 2025-05-04",
+      "assessment": "The invoice is dated 2024-12-29, within the stated authorization validity. Quantity/value balance arithmetic is internally consistent in the invoice text but should be reconciled with the original authorization and usage ledger."
+    }
+  ],
+  "workbook_arithmetic": {
+    "invoice_quantity": "1,000 bags × 50 kg = 50,000 kg",
+    "invoice_gross": "50,000 kg + 1,000 × 0.1 kg tare = 50,100 kg",
+    "goods_value": "50,000 kg × USD 0.375/kg = USD 18,750",
+    "freight": "50,000 kg × USD 0.005/kg = USD 250",
+    "invoice_total": "USD 18,750 + USD 250 = USD 19,000",
+    "packing_list_current_sheet_matches_invoice": true
+  },
+  "provenance_scope": {
+    "email_thread": "2024-12-29 DOC",
+    "attached_workbook": "Inv_120_B_Ayaz_Wheat Bran_Inv_2204_Islami Bank.xlsx",
+    "separate_docx": "TR-MARGS-AYAZ-INV NO. 120-2162_Islami.docx",
+    "docx_extracted_text": "224178",
+    "note": "The workbook is formula-driven and contains both current and stale template sheets. Formula values are not equivalent to an independently issued bank/customs document."
+  },
+  "checks": {
+    "current_invoice_arithmetic": "PASS",
+    "current_packing_list_arithmetic": "PASS",
+    "invoice_vs_LC_reference": "FAIL_CONFLICT",
+    "current_vs_embedded_truck_receipt_references": "FAIL_STALE_TEMPLATE_CONTENT",
+    "T_R_1_static_party_fields": "FAIL_REVIEW_REQUIRED",
+    "duplicate_packing_list_sheet": "FAIL_STALE_UNRELATED_SHEET",
+    "export_authorization_validity_on_invoice_date": "PASS_AS_PRINTED",
+    "final_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_adversarial_template_integrity_case",
+    "adjudication_required": [
+      "obtain the bank-issued MT700 and amendment history for both LC references",
+      "inspect the actual signed/issued truck receipt 224178",
+      "confirm the correct truck receipt/carrier/notify party/bank branch",
+      "remove or quarantine unrelated stale worksheet tabs and repair all #REF! formulas",
+      "verify authorization against original DGFT licence and usage ledger"
+    ]
+  }
+}
