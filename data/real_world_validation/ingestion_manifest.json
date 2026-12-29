@@ -348,11 +348,29 @@
         "obtain original truck receipt plus three copies",
         "obtain CoO, insurance advice, phytosanitary, radiation, health, fumigation, take-back, contaminant/GMO, package marking, courier, customs and IBA transport evidence"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-017",
+      "period": "2024-12",
+      "document_count": 2,
+      "document_types": [
+        "multi_sheet_export_workbook",
+        "truck_receipt_docx"
+      ],
+      "status": "current invoice and packing arithmetic reconcile, but workbook embeds a different LC reference on LC tab, stale old LC/PI references in truck receipt tab, mixed static transport parties, unrelated duplicate packing-list sheet and broken formulas; final compliance not determined",
+      "public_case": "cases/rwd_exim_017_redacted.json",
+      "open_items": [
+        "obtain bank-issued MT700 and amendments for both LC references",
+        "inspect issued truck receipt",
+        "confirm carrier/notify party/bank branch",
+        "remove/quarantine stale tabs and repair broken formulas",
+        "verify original export authorization and usage ledger"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 16,
-    "public_case_tests_added": 16,
+    "public_cases_created": 17,
+    "public_case_tests_added": 17,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -366,5 +384,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Sixteen source-derived packets have been reviewed across 2021–2026. This is an incremental corpus, not a claim that all Gmail attachments have been exhausted."
+  "status_note": "Seventeen source-derived cases have been reviewed. This is not yet a complete Gmail attachment inventory; case 017 is an adversarial workbook-template integrity case, not a gold label."
 }
