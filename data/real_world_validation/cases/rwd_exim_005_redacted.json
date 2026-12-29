@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-005",
+  "source_class": "real_operational_export_packet_with_customs_edi_followups",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2022-11",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "packing_list",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "truck_receipt",
+      "format": "docx",
+      "pages": 1,
+      "review": "converted_to_pdf_and_visual_page_inspection"
+    },
+    {
+      "kind": "health_certificate",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "phytosanitary_certificate",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "radiation_certificate",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "certificate_of_origin",
+      "format": "pdf",
+      "pages": 1,
+      "review": "native_text_extraction_and_signature_panel_review"
+    },
+    {
+      "kind": "documentary_credit",
+      "format": "pdf",
+      "pages": 4,
+      "review": "native_text_extraction_and_clause_review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "customs_LEO_record",
+      "format": "pdf",
+      "pages": 7,
+      "review": "native_text_extraction_and_customs_event_review"
+    },
+    {
+      "kind": "related_invoice_064",
+      "format": "pdf",
+      "pages": 7,
+      "review": "invoice_page_visual_review"
+    },
+    {
+      "kind": "related_invoice_065",
+      "format": "pdf",
+      "pages": 7,
+      "review": "invoice_page_visual_review"
+    },
+    {
+      "kind": "related_invoice_066",
+      "format": "pdf",
+      "pages": 5,
+      "review": "invoice_page_visual_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_tax_ids_bank_ids_account_numbers_and_document_identifiers_removed": true,
+    "all_numeric_transaction_values_consistently_transformed": true,
+    "entity_names_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "All quantities, bag counts, monetary values, authorization totals and document identifiers are transformed or pseudonymized. The exact inequality wording, shared-issuer relationship, document roles and cumulative-ledger relationships are preserved.",
+  "shipment_063": {
+    "commodity": "wheat bran",
+    "hs_code": "2302.30.00",
+    "net_kg": 44950,
+    "packages": 899,
+    "package_weight_kg": 50,
+    "gross_kg": 45129.8,
+    "tare_kg_each": 0.2,
+    "goods_rate_usd_per_mt": 306,
+    "freight_rate_usd_per_mt": 4,
+    "goods_value_usd": 13754.7,
+    "freight_usd": 179.8,
+    "invoice_total_usd": 13934.5,
+    "lc_amount_usd": 31000,
+    "lc_quantity_mt": 100,
+    "lc_tolerance_percent": 10,
+    "partial_shipments": "allowed",
+    "lc_issue_relative_day": -15,
+    "invoice_and_shipment_document_relative_day": 0,
+    "latest_shipment_relative_day": 53,
+    "lc_expiry_relative_day": 74,
+    "truck_receipt_copy_present": true,
+    "truck_receipt_original_present_in_packet": false,
+    "customs_shipping_bill_observed": true,
+    "customs_LEO_observed": true,
+    "LEO_relative_day": 5
+  },
+  "authorization": {
+    "authorization_total_mt": 2500,
+    "invoice_063_reported_used_mt": 1153.042,
+    "invoice_063_reported_balance_mt": 1346.958,
+    "issue_date_relative_to_shipment_day": -332,
+    "expiry_date_relative_to_shipment_day": 33,
+    "valid_for_invoice_063_date": true,
+    "related_invoices": [
+      {
+        "invoice_alias": "064",
+        "net_mt": 33.0225,
+        "reported_used_mt": 1197.992,
+        "shipment_day": 2
+      },
+      {
+        "invoice_alias": "065",
+        "net_mt": 49.95,
+        "reported_used_mt": 1231.3045,
+        "shipment_day": 11
+      },
+      {
+        "invoice_alias": "066",
+        "net_mt": 13.1905,
+        "reported_used_mt": 1280.9645,
+        "shipment_day": 23
+      }
+    ],
+    "ledger_analysis": {
+      "after_invoice_063_expected_used_mt": 1197.992,
+      "invoice_064_reported_used_mt": 1197.992,
+      "after_invoice_064_expected_used_mt": 1231.0145,
+      "invoice_065_reported_used_mt": 1231.3045,
+      "invoice_065_intermediate_excess_mt": 0.29,
+      "after_invoice_065_expected_used_mt": 1280.9645,
+      "invoice_066_reported_used_mt": 1280.9645,
+      "status": "UNRESOLVED_INTERMEDIATE_USAGE_OUTLIER",
+      "caveat": "The later invoice figure reconciles with the prior cumulative value plus invoices 064 and 065, but invoice 065's own printed cumulative usage is 0.29 transformed MT higher. A full authorization ledger and any omitted shipment/adjustment are needed before assigning cause."
+    }
+  },
+  "lc_requirements": {
+    "truck_receipt": "original truck receipt plus three non-negotiable copies, marked freight prepaid, consigned to the issuing bank",
+    "truck_receipt_other_conditions": "claused, short-form and blank-back receipts not acceptable",
+    "phytosanitary": "issued and signed by a government, approved or competent authority",
+    "radiation": "test report from concerned authority of exporting country; Cs-137 strictly less than 50 Bq/kg",
+    "health": "certificate from government or competent authority stating no harmful constituent and fit for animal/poultry consumption",
+    "certificate_of_origin": "chamber of commerce or government-approved agency",
+    "customs_evidence": "Indian export application passed by Indian customs and exchange-control/import invoice passed by Bangladeshi customs",
+    "truck_operator": "truck operator/driver approved by Indian Banks' Association with supporting certificate",
+    "shipment_advice": "beneficiary must advise insurer, applicant and issuing bank within specified windows and provide proof"
+  },
+  "document_observations": {
+    "invoice_and_packing": {
+      "package_math": "899 × 50 kg = 44,950 kg net",
+      "gross_math": "44,950 kg + 899 × 0.2 kg = 45,129.8 kg gross",
+      "invoice_math": "USD 13,754.70 goods + USD 179.80 freight = USD 13,934.50",
+      "hs_and_commodity_consistent": true
+    },
+    "truck_receipt": {
+      "marking": "NON-NEGOTIABLE COPY",
+      "freight_prepaid_stamp_visible": true,
+      "consigned_to_issuing_bank": true,
+      "LC_requires_original_plus_three_copies": true,
+      "original_receipt_present_in_packet": false,
+      "status": "COPY_PRESENT_ORIGINAL_NOT_OBSERVED"
+    },
+    "certificates": {
+      "radiation": {
+        "certificate_wording": "The radiation level is not above 50 Bq/kg.",
+        "lc_wording": "less than 50 Bq/kg",
+        "actual_measured_value_disclosed": false,
+        "strict_threshold_proven": false
+      },
+      "phytosanitary": {
+        "commodity_quantity_and_import_permit_match": true,
+        "issuer_alias": "issuer_A",
+        "issuer_role": "engineer_surveyor_and_loss_assessor",
+        "government_approval_claim_present": true,
+        "competent_authority_status": "NOT_INDEPENDENTLY_VERIFIED"
+      },
+      "health": {
+        "fit_for_animal_or_poultry_consumption_claim_present": true,
+        "issuer_alias": "issuer_A",
+        "issuer_role": "engineer_surveyor_and_loss_assessor",
+        "government_approval_claim_present": true,
+        "competent_authority_status": "NOT_INDEPENDENTLY_VERIFIED"
+      },
+      "radiation_issuer_alias": "issuer_A",
+      "shared_issuer_cluster": {
+        "same_issuer_for_phyto_health_radiation": true,
+        "same_report_number_family_and_date": true,
+        "evidence_independence": "ONE_SHARED_ISSUER_CLUSTER",
+        "caveat": "A shared issuer does not establish invalidity; the three certificates are not independent confirmations."
+      }
+    },
+    "certificate_of_origin": {
+      "issuer": "recognized_export_promotion_federation",
+      "digital_signature_by_authorized_officer_visible": true,
+      "commodity_quantity_invoice_and_origin_match": true,
+      "status": "DOCUMENT_MATCHES_PACKET; official signature verification not separately performed"
+    },
+    "customs_LEO": {
+      "shipping_bill_record_present": true,
+      "shipping_bill_date_relative_to_invoice": 3,
+      "LEO_date_relative_to_invoice": 5,
+      "exporter_and_consignee_match": true,
+      "package_count_and_gross_weight_match": true,
+      "invoice_number_and_amount_match": true,
+      "customs_signature_panel": "digitally signed by customs system; official cryptographic verification not separately performed"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-501",
+      "severity": "high",
+      "category": "threshold_entailment_gap",
+      "status": "observed",
+      "claim": "The LC requires Cs-137 strictly less than 50 Bq/kg, while the radiation certificate says only not above 50 Bq/kg and does not disclose the measured result.",
+      "action": "REQUEST_ACTUAL_MEASURED_RESULT_OR_COMPLIANT_CERTIFICATE"
+    },
+    {
+      "id": "F-502",
+      "severity": "high",
+      "category": "correlated_certificate_issuer",
+      "status": "observed_shared_issuer",
+      "claim": "The health, phytosanitary and radiation certificates share one surveyor/loss-assessor issuer; they cannot be counted as three independent verifications.",
+      "action": "VERIFY_ISSUER_AUTHORITY_AND_MODEL_AS_ONE_SOURCE_CLUSTER"
+    },
+    {
+      "id": "F-503",
+      "severity": "medium",
+      "category": "original_receipt_completeness",
+      "status": "not_observed_in_packet",
+      "claim": "A non-negotiable truck-receipt copy is present, but the LC requires an original plus three copies and the original is not among the inspected attachments.",
+      "action": "LOCATE_ORIGINAL_TRUCK_RECEIPT",
+      "caveat": "The original may exist in another message or physical file."
+    },
+    {
+      "id": "F-504",
+      "severity": "medium",
+      "category": "packet_completeness",
+      "status": "not_observed_in_packet",
+      "claim": "Beneficiary draft, shipment-advice proofs, origin-marking certificate, customs-passed Bangladesh import evidence and IBA truck-operator approval certificate are not in the nine-file packet.",
+      "action": "SEARCH_RELATED_EMAILS_AND_REQUEST_EVIDENCE",
+      "caveat": "Not observed in this packet is not proof of absence from the complete transaction file."
+    },
+    {
+      "id": "F-505",
+      "severity": "medium",
+      "category": "authorization_ledger_outlier",
+      "status": "observed_sequence_inconsistency",
+      "claim": "Invoice 065's reported cumulative authorization usage is 0.29 transformed MT higher than the value implied by invoice 064's reported usage plus invoice 064's shipment quantity; invoice 066's later reported value reconciles with the expected cumulative sequence.",
+      "action": "RECONCILE_FULL_AUTHORIZATION_LEDGER_AND_OMITTED_ADJUSTMENTS"
+    }
+  ],
+  "checks": {
+    "invoice_packing_weight_arithmetic": "PASS",
+    "invoice_goods_plus_freight": "PASS",
+    "LC_quantity_tolerance_and_partial_shipment": "PASS",
+    "invoice_and_customs_LEO_identity": "PASS",
+    "certificate_of_origin_document_match": "PASS",
+    "radiation_strict_threshold": "NOT_PROVEN",
+    "certificate_issuer_authority": "UNVERIFIED",
+    "certificate_independence": "ONE_SHARED_ISSUER_CLUSTER",
+    "original_truck_receipt_in_packet": "NOT_OBSERVED",
+    "authorization_usage_sequence": "UNRESOLVED_0.29_MT_OUTLIER",
+    "full_LC_packet_completeness": "NOT_DETERMINED",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "obtain a test report with the actual Cs-137 value and verify it is strictly below 50 Bq/kg",
+      "verify the certificate issuer's authority and scope",
+      "locate the original truck receipt",
+      "locate missing shipment-advice, customs and IBA operator evidence",
+      "reconcile the 0.29 MT cumulative authorization outlier against all shipments and adjustments"
+    ]
+  }
+}
