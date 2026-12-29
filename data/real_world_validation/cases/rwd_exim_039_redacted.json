@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-039",
+  "source_class": "real_operational_2024_lc_pi_three_partial_shipments_email_vs_scanned_invoice_value_conflict",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-06-25_to_2024-06-26",
+  "source_documents": [
+    {
+      "kind": "invoice_035_email_body_and_duplicate_customs_packets",
+      "alias": "INV-XI-035",
+      "date": "2024-06-25",
+      "review": "all_three_related_email_bodies_and_attachment_manifests_reviewed"
+    },
+    {
+      "kind": "invoice_035_scanned_commercial_invoice",
+      "alias": "INV-XI-035-SCAN",
+      "date": "2024-06-25",
+      "review": "page_image_visually_reviewed"
+    },
+    {
+      "kind": "invoice_036_email_and_scanned_invoice",
+      "alias": "INV-XI-036",
+      "date": "2024-06-25",
+      "review": "email_body_and_page_image_visually_reviewed"
+    },
+    {
+      "kind": "invoice_037_fresh_email_and_scanned_invoice",
+      "alias": "INV-XI-037",
+      "date": "2024-06-26",
+      "review": "fresh_email_body_and_page_image_visually_reviewed"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700_ACK",
+      "alias": "LC-XI-0236",
+      "date": "2024-06-25",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "signed_proforma_invoice",
+      "alias": "PI-XI-023-6",
+      "date": "2023-10-12",
+      "review": "page_image_visually_reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD amounts are scaled by 0.1; identifiers and parties are pseudonymized. Rates, dates and invoice numbers are preserved.",
+  "credit": {
+    "lc_alias": "LC-XI-0236",
+    "issue_date": "2024-06-25",
+    "network_status": "bank SWIFT ACK",
+    "amount_usd": 99300,
+    "quantity_kg": 300000,
+    "goods_rate_usd_per_kg": 0.326,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.331,
+    "partial_shipments_allowed": true,
+    "latest_shipment": "2024-09-02",
+    "pi_alias": "PI-XI-023-6",
+    "pi_date": "2023-10-12",
+    "pi_quantity_kg": 300000,
+    "pi_goods_value_usd": 97800,
+    "pi_freight_usd": 1500,
+    "pi_total_usd": 99300
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-XI-035",
+      "date": "2024-06-25",
+      "quantity_kg": 100000,
+      "email_body_value_usd": 33500,
+      "scanned_invoice_value_usd": 33100,
+      "goods_value_usd": 32600,
+      "freight_usd": 500,
+      "scanned_rate_goods_usd_per_kg": 0.326,
+      "scanned_rate_freight_usd_per_kg": 0.005
+    },
+    {
+      "invoice_alias": "INV-XI-036",
+      "date": "2024-06-25",
+      "quantity_kg": 61605,
+      "email_body_value_usd": 20391.26,
+      "scanned_invoice_value_usd": 20391.26,
+      "goods_value_usd": 20083.23,
+      "freight_usd": 308.03
+    },
+    {
+      "invoice_alias": "INV-XI-037",
+      "date": "2024-06-26",
+      "quantity_kg": 54800,
+      "email_body_value_usd": 18138.8,
+      "scanned_invoice_value_usd": 18138.8,
+      "goods_value_usd": 17864.8,
+      "freight_usd": 274
+    }
+  ],
+  "aggregate_quantity_kg": 216405,
+  "aggregate_scanned_invoice_value_usd": 71630.06,
+  "aggregate_email_body_value_usd": 72030.06,
+  "email_vs_scanned_difference_usd": 400,
+  "remaining_lc_quantity_kg": 83595,
+  "remaining_lc_value_after_scanned_invoices_usd": 27669.94,
+  "findings": [
+    {
+      "id": "F-3901",
+      "severity": "high",
+      "category": "email_body_vs_scanned_invoice_value_conflict",
+      "status": "confirmed_400_usd_mismatch_on_invoice_035",
+      "claim": "Invoice 035's email body states USD 33,500.00, but the attached signed commercial invoice scan states goods USD 32,600.00 plus freight USD 500.00, total USD 33,100.00. The scanned invoice matches 100,000 kg × (USD 0.326/kg goods + USD 0.005/kg freight). The email body is USD 400 higher than the scanned invoice.",
+      "action": "USE_SIGNED_INVOICE_AND_BANK_PRESENTATION_COPY_AS_SOURCE_OF_TRUTH; CORRECT_EMAIL_OR_DOCUMENT_INDEX_VALUE_AND_CHECK_ANY_REVISED_INVOICE"
+    },
+    {
+      "id": "F-3902",
+      "severity": "medium",
+      "category": "duplicate_and_misthreaded_customs_email",
+      "status": "multiple_invoice035_email_records_and_one_subject_body_mismatch",
+      "claim": "Invoice 035 appears in multiple customs email records on 25-Jun-2024. One related message has an invoice-035 subject but its body describes invoice 034 under a different LC and value; later messages identify invoice 035 under LC-XI-0236. This is a thread/document routing inconsistency and must not be counted as an additional shipment.",
+      "action": "RECONCILE_EMAIL_THREAD_ID_AND_ATTACHMENT_HASHES_TO_FINAL_INVOICE_035_PACKET"
+    },
+    {
+      "id": "F-3903",
+      "severity": "informational",
+      "category": "lc_pi_cumulative_shipment_reconciliation",
+      "status": "scanned_invoice_values_reconcile_to_rate_and_credit",
+      "claim": "The three scanned invoice values total USD 71,630.06 for 216,405 kg, below the 300,000 kg/USD 99,300 credit and PI. Each scanned invoice value reconciles at USD 0.326/kg goods plus USD 0.005/kg freight.",
+      "action": "RETAIN_SCANNED_INVOICE_VALUES_FOR_CUMULATIVE_CREDIT_UTILIZATION"
+    },
+    {
+      "id": "F-3904",
+      "severity": "informational",
+      "category": "fresh_document_replacement",
+      "status": "invoice037_fresh_email_supersedes_prior_mail",
+      "claim": "The 26-Jun invoice 037 email explicitly says to ignore the previous mail and provides fresh documents. The latest fresh packet was used for the case; the prior version should not be double-counted.",
+      "action": "PRESERVE_VERSION_CHAIN_AND_MARK_SUPERSEDED_ATTACHMENT_SET"
+    }
+  ],
+  "scope": "The review covers the bank-ACKed MT700, PI, three shipment email packets and scanned commercial invoices for 035, 036 and 037. The 25-Jun invoice-035 email body value differs from the scanned invoice by USD 400; the scanned invoice agrees with the LC/PI unit rate. A separate related email has an invoice-035 subject but body content for invoice 034 under a different LC, so it is treated as a misthreaded message rather than a fourth shipment. Invoice 037's fresh email explicitly supersedes an earlier packet. No final bank negotiation/payment or customs release is asserted.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
