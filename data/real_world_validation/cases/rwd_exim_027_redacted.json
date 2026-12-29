@@ -76,6 +76,30 @@
       "alias": "PACK-GAMMA-063",
       "date": "2024-09-05",
       "review": "visual_page_review"
+    },
+    {
+      "kind": "invoice_073A",
+      "alias": "INV-GAMMA-073A",
+      "date": "2024-10-16",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "packing_list_073A",
+      "alias": "PACK-GAMMA-073A",
+      "date": "2024-10-16",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "invoice_073B",
+      "alias": "INV-GAMMA-073B",
+      "date": "2024-10-16",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "packing_list_073B",
+      "alias": "PACK-GAMMA-073B",
+      "date": "2024-10-16",
+      "review": "visual_page_review"
     }
   ],
   "redaction": {
@@ -161,15 +185,57 @@
         "goods_rate_usd_per_kg": 0.295,
         "freight_rate_usd_per_kg": 0.005,
         "truck_receipt_alias": "RECEIPT-GAMMA-223708"
+      },
+      {
+        "invoice_alias": "INV-GAMMA-069",
+        "date": "2024-10-07",
+        "bags": 1351,
+        "bag_net_kg": 3.7,
+        "quantity_kg": 4998.7,
+        "invoice_value_usd": 1399.636,
+        "goods_rate_usd_per_kg": 0.275,
+        "freight_rate_usd_per_kg": 0.005,
+        "lc_alias": "LC-EPSILON-1613"
+      },
+      {
+        "invoice_alias": "INV-GAMMA-073A",
+        "date": "2024-10-16",
+        "bags": 1420,
+        "bag_net_kg": 5,
+        "quantity_kg": 7100,
+        "invoice_value_usd": 1988,
+        "goods_rate_usd_per_kg": 0.275,
+        "freight_rate_usd_per_kg": 0.005,
+        "lc_alias": "LC-ZETA-1667"
+      },
+      {
+        "invoice_alias": "INV-GAMMA-073B",
+        "date": "2024-10-16",
+        "bags": 1931,
+        "package_mix": [
+          {
+            "bags": 580,
+            "bag_net_kg": 5
+          },
+          {
+            "bags": 1351,
+            "bag_net_kg": 3.7
+          }
+        ],
+        "quantity_kg": 7898.7,
+        "invoice_value_usd": 2211.636,
+        "goods_rate_usd_per_kg": 0.275,
+        "freight_rate_usd_per_kg": 0.005,
+        "lc_alias": "LC-ZETA-1667"
       }
     ],
     "prior_shipments_total_quantity_kg": 21904.2,
     "prior_shipments_total_invoice_value_usd": 6571.26,
     "remaining_pi_quantity_after_prior_shipments_kg": 8095.8,
-    "all_linked_invoice_quantity_kg": 21904.2,
-    "all_linked_invoice_value_usd": 6571.26,
-    "quantity_overrun_kg": -8095.8,
-    "value_overrun_usd": -2428.74,
+    "all_linked_invoice_quantity_kg": 41901.6,
+    "all_linked_invoice_value_usd": 12170.532,
+    "quantity_overrun_kg": 11901.6,
+    "value_overrun_usd": 3170.532,
     "conditional_overrun_note": "If all six invoice records (061, 062, 063, 069, 073A and 073B) are governed by the same unrevised 30,000 kg / USD 9,000 transformed PI, their aggregate quantities total 41,901.6 transformed kg and invoice values total USD 12,170.532 transformed, exceeding the PI by 11,901.6 transformed kg and USD 3,170.532 transformed. This is a conditional reference-ledger discrepancy; revised PIs or amendments were not present in the inspected email packets."
   },
   "reconciliations": {
