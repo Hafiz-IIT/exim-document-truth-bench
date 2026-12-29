@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-034",
+  "source_class": "real_operational_2025_four_partial_shipments_near_lc_tolerance_ceiling",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-09_to_2025-10",
+  "source_documents": [
+    {
+      "kind": "invoice_024_email_packet",
+      "alias": "INV-IOTA-024",
+      "date": "2025-09-20",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_025_email_packet",
+      "alias": "INV-IOTA-025",
+      "date": "2025-09-22",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_026_email_packet",
+      "alias": "INV-IOTA-026",
+      "date": "2025-09-24",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_027_email_packet",
+      "alias": "INV-IOTA-027",
+      "date": "2025-10-02",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700_ACK",
+      "alias": "LC-IOTA-1512",
+      "date": "2025-09-16",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "scanned_proforma_invoice_sub_pi_3",
+      "alias": "PI-IOTA-042-3",
+      "date": "2025-09-15",
+      "review": "page_image_visually_reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD totals are scaled by 0.1; invoice/LC/PI identifiers are pseudonymized. Unit rates, dates and tolerance percentages are preserved.",
+  "credit": {
+    "lc_alias": "LC-IOTA-1512",
+    "issue_date": "2025-09-16",
+    "amount_usd": 72500,
+    "quantity_kg": 250000,
+    "goods_rate_usd_per_kg": 0.285,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.29,
+    "partial_shipments_allowed": true,
+    "tolerance_percent": 10,
+    "allowed_quantity_with_tolerance_kg": 275000,
+    "allowed_amount_with_tolerance_usd": 79750,
+    "expiry": "2025-12-14",
+    "latest_shipment": "2025-11-23",
+    "pi_alias": "PI-IOTA-042-3",
+    "pi_date": "2025-09-15",
+    "pi_quantity_kg": 250000,
+    "pi_goods_value_usd": 71250,
+    "pi_freight_usd": 1250,
+    "pi_total_usd": 72500
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-IOTA-024",
+      "date": "2025-09-20",
+      "quantity_kg": 50000,
+      "value_usd": 14500
+    },
+    {
+      "invoice_alias": "INV-IOTA-025",
+      "date": "2025-09-22",
+      "quantity_kg": 50024,
+      "value_usd": 14506.96
+    },
+    {
+      "invoice_alias": "INV-IOTA-026",
+      "date": "2025-09-24",
+      "quantity_kg": 100048,
+      "value_usd": 29013.92
+    },
+    {
+      "invoice_alias": "INV-IOTA-027",
+      "date": "2025-10-02",
+      "quantity_kg": 74925,
+      "value_usd": 21728.25
+    }
+  ],
+  "aggregate_quantity_kg": 274997,
+  "aggregate_value_usd": 79749.13,
+  "remaining_to_tolerance_quantity_kg": 3,
+  "remaining_to_tolerance_value_usd": 0.87,
+  "remaining_to_base_quantity_kg": -24997,
+  "remaining_to_base_value_usd": -7249.13,
+  "reconciliation": {
+    "quantity": "50,000 + 50,024 + 100,048 + 74,925 = 274,997 kg; tolerance ceiling 275,000 kg; margin 3 kg.",
+    "value": "USD 14,500 + 14,506.96 + 29,013.92 + 21,728.25 = USD 79,749.13; tolerance ceiling USD 79,750; margin USD 0.87.",
+    "pricing": "Each invoice amount equals its quantity × USD 0.290/kg (USD 0.285 goods + USD 0.005 freight), rounded to cents."
+  },
+  "findings": [
+    {
+      "id": "F-3401",
+      "severity": "high",
+      "category": "near_tolerance_ceiling",
+      "status": "within_tolerance_by_3kg_and_0_87_usd",
+      "claim": "The four located invoices total 274,997 kg and USD 79,749.13 against the MT700's 250,000 kg/USD 72,500 with an explicit ±10% tolerance. The maximum is 275,000 kg/USD 79,750, leaving only 3 kg and USD 0.87. The located sequence is within tolerance, not above it.",
+      "action": "CHECK_FINAL_NEGOTIATED_BILL_AND_ANY_OTHER_DRAWINGS_OR_ADJUSTMENTS_BEFORE_FINAL_UTILIZATION"
+    },
+    {
+      "id": "F-3402",
+      "severity": "informational",
+      "category": "partial_shipment_invoice_arithmetic",
+      "status": "all_four_invoice_values_reconcile",
+      "claim": "All four invoice values reconcile at USD 0.285/kg goods plus USD 0.005/kg freight; quantities are drawn from four distinct invoice emails under the same LC reference.",
+      "action": "RETAIN_AS_A_HIGH-PRECISION_NEAR-BOUNDARY_CONTROL_CASE"
+    }
+  ],
+  "scope": "Four distinct invoice email packets (024–027), the bank-issued MT700 ACK for LC-IOTA-1512 and the scanned PI subreference /3 were reviewed. Exact LC-number search returned these four invoice threads and no additional matching threads in the inspected date window. The four invoices total 274,997 kg/USD 79,749.13, within the explicit +10% tolerance ceiling by only 3 kg/USD 0.87. This is not a breach finding; final bank presentation and any unsearched/reversed drawings remain unverified.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
