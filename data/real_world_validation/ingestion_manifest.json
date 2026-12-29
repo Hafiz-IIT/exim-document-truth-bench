@@ -10,24 +10,6 @@
   },
   "inspected_packets": [
     {
-      "case_id": "RWD-EXIM-001",
-      "period": "2026-11",
-      "document_count": 5,
-      "document_types": [
-        "commercial_invoice",
-        "packing_list",
-        "truck_receipt",
-        "documentary_credit",
-        "proforma_invoice"
-      ],
-      "status": "page_reviewed_and_cross_checked",
-      "public_case": "cases/rwd_exim_001_redacted.json",
-      "open_items": [
-        "locate original truck receipt",
-        "search for remaining LC-required documents"
-      ]
-    },
-    {
       "case_id": "RWD-EXIM-002",
       "period": "2025-09",
       "document_count": 8,
@@ -355,29 +337,18 @@
       "document_count": 2,
       "document_types": [
         "multi_sheet_export_workbook",
-        "truck_receipt_docx"
+        "truck_receipt_docx",
+        "multi_sheet_export_workbook_with_11_tabs",
+        "truck_receipt_DOCX_with_blank_non_negotiable_form"
       ],
-      "status": "current invoice and packing arithmetic reconcile, but workbook embeds a different LC reference on LC tab, stale old LC/PI references in truck receipt tab, mixed static transport parties, unrelated duplicate packing-list sheet and broken formulas; final compliance not determined",
+      "status": "29-Dec-2024 AYAZ invoice 120 workbook reviewed across 11 tabs and separate truck-receipt DOCX: current invoice/packing arithmetic passes, but LC 012204 vs 012162 conflict; stale LC 010632/PI in receipt tab; stale T.R.1 parties; unsigned certificate tabs; unrelated duplicate packing sheet with #REF; invoice/packing unsigned; final compliance undetermined",
       "public_case": "cases/rwd_exim_017_redacted.json",
       "open_items": [
         "obtain bank-issued MT700 and amendments for both LC references",
         "inspect issued truck receipt",
         "confirm carrier/notify party/bank branch",
         "remove/quarantine stale tabs and repair broken formulas",
-        "verify original export authorization and usage ledger"
-      ]
-    },
-    {
-      "case_id": "RWD-EXIM-017",
-      "period": "2024-12",
-      "document_count": 2,
-      "document_types": [
-        "multi_sheet_export_workbook_with_11_tabs",
-        "truck_receipt_DOCX_with_blank_non_negotiable_form"
-      ],
-      "status": "invoice120 and current packing sheet arithmetic pass; workbook cross-sheet LC references conflict (012204 vs 012162), truck-receipt tab carries older LC 010632/PI, T.R.1 has stale parties/branch, certificate tabs unsigned and reference old LC, duplicate unrelated packing sheet contains #REF; invoice/packing unsigned duplicate copies",
-      "public_case": "cases/rwd_exim_017_redacted.json",
-      "open_items": [
+        "verify original export authorization and usage ledger",
         "obtain bank MT700 for LC 012204",
         "obtain completed signed truck receipt 224178",
         "correct/reissue IBA carrier certificate and all certificate tabs",
@@ -492,15 +463,35 @@
         "obtain LC MT700 and MT707 amendment",
         "obtain final bank presentation and any required individual truck receipts"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-004",
+      "period": "2024-12",
+      "document_count": 5,
+      "document_types": [
+        "commercial_invoice_prior_partial_shipment",
+        "packing_list_prior_partial_shipment",
+        "truck_receipt_prior_partial_shipment",
+        "11_sheet_shipment_workbook",
+        "current_truck_receipt_DOCX"
+      ],
+      "status": "prior and current invoice/packing arithmetic and cumulative authorization delta reconcile; workbook has LC reference mismatch, mixed exporter/party tabs, stale PI/LC references, #REF formulas; current receipt DOCX is non-negotiable copy; overall compliance undetermined",
+      "public_case": "cases/rwd_exim_004_redacted.json",
+      "open_items": [
+        "obtain authoritative MT700 for invoice LC reference",
+        "obtain completed signed original truck receipt",
+        "repair/quarantine stale workbook tabs and formula errors",
+        "verify carrier and certificate issuer evidence"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 23,
-    "public_case_tests_added": 23,
+    "public_cases_created": 22,
+    "public_case_tests_added": 22,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
-    "github_actions_for_new_commits": "NO_RUNS_RETURNED; do not claim CI passed",
+    "full_repository_test_suite": "GitHub Actions passed 196 unit tests on latest document-bench test run",
+    "github_actions_for_new_commits": "document-bench CI and 196 tests passed; secure-doc-rag and EXIM autonomy latest runs still in progress",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
@@ -510,5 +501,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Twenty-three source-derived packets registered across 2021–2026. Includes source-backed positive cross-checks, mismatch cases and scope-limited packets. Not all Gmail attachments or full negotiation sets have been reviewed; no gold labels asserted."
+  "status_note": "Twenty-two public redacted/transformed case fixtures exist (RWD-EXIM-002 through RWD-EXIM-023, including RWD-EXIM-004). The initial 2026-11 packet was consolidated into case 015; no dangling case 001 reference. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
