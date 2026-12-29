@@ -11,7 +11,7 @@ class AyazInvoice115Tests(unittest.TestCase):
 
     def test_invoice_and_packing_reconcile(self):
         s = self.case["shipment"]
-        self.assertEqual(s["packages"] * 0.0185, s["net_weight_mt"])
+        self.assertAlmostEqual(s["packages"] * 0.0185, s["net_weight_mt"])
         self.assertAlmostEqual(s["net_weight_mt"] + s["packages"] * s["bag_tare_kg"] / 1000, s["gross_weight_mt"])
 
     def test_invoice_and_truck_receipt_match(self):
