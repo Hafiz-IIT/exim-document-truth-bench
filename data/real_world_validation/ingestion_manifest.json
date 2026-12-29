@@ -551,18 +551,41 @@
         "obtain independent domain reviewer adjudication",
         "resolve earlier authorization version and ledger gaps documented in RWD-EXIM-025"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-027",
+      "period": "2024-08_to_2024-10",
+      "document_count": 6,
+      "document_types": [
+        "invoice_069",
+        "packing_list_069",
+        "truck_receipt_069",
+        "prior_documentary_credit_MT700",
+        "proforma_invoice_009_3",
+        "prior_invoices_061_063_email_records"
+      ],
+      "status": "invoice_069_and_packing_list reconcile on 1,351 bags, 49,987kg net, 50,122.10kg gross and USD13,996.36; same PI reference is present in prior LC chain at goods rate USD0.295/kg while invoice 069 shows USD0.275/kg; invoice 069 cites a different LC not attached; email body lists five document types but only three attachments are present",
+      "public_case": "cases/rwd_exim_027_redacted.json",
+      "open_items": [
+        "obtain LC 086324011613 MT700 and amendments",
+        "obtain any revised PI or price amendment governing invoice 069",
+        "verify legitimate reuse of PI reference across separate LC chains",
+        "retrieve original truck receipt and final bank presentation",
+        "obtain independent domain reviewer adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 25,
-    "public_case_tests_added": 25,
+    "public_cases_created": 26,
+    "public_case_tests_added": 26,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "GitHub Actions passed 220 unit tests on run 52604439920",
-    "github_actions_for_new_commits": "EXIM Document Truth Bench: 220 tests passed on run 52604439920; Secure Document RAG: latest retrieval regression suite passed on run 52604389941; EXIM autonomy evidence-register CI is in progress",
+    "full_repository_test_suite": "Previous CI passed 220 tests; RWD-EXIM-027 fixture and regression tests added; latest CI pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-027 cross-LC PI rate and attachment-manifest case committed; CI pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
+    "Obtain the missing invoice-069 LC and any revised PI/amendment; resolve the USD0.020/kg source-scale PI goods-rate difference.",
     "Verify October 2025 invoice 027 reissue version submitted to the bank and obtain the original truck-receipt presentation set.",
     "Resolve September 2025 duplicate TOGE/021 invoice and truck receipt identifiers using original invoice register, transport operator register, official authorization and final bank presentation records.",
     "Inspect VAMA AYAZ invoice 003 related shipment sequence (invoice 001/002/004), verify packing-list OCR candidates and truck receipt image, and search for LC-required certificates and shipment advice.",
