@@ -504,18 +504,44 @@
         "obtain independent domain reviewer adjudication",
         "locate invoice 001 or other prior authorization-usage evidence explaining the 9.9999 transformed MT difference before invoice 002/003"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-025",
+      "period": "2025-09",
+      "document_count": 9,
+      "document_types": [
+        "shipment_A_commercial_invoice",
+        "shipment_A_packing_list",
+        "shipment_A_truck_receipt",
+        "shipment_A_MT700",
+        "shipment_B_commercial_invoice",
+        "shipment_B_packing_list",
+        "shipment_B_truck_receipt",
+        "shipment_B_MT700",
+        "shipment_B_MT799_correction"
+      ],
+      "status": "two adjacent-day AYAZ shipment packets visually reviewed; both use invoice TOGE/021/2025-26 and truck receipt 225115 despite different dates, quantities, values, LCs and banks; both attached receipts are NON-NEGOTIABLE COPY; per-invoice authorization arithmetic passes but printed issue dates and cross-invoice usage progression conflict",
+      "public_case": "cases/rwd_exim_025_redacted.json",
+      "open_items": [
+        "compare both invoices to original invoice register and issued originals",
+        "verify receipt 225115 reuse or correction against transport operator register",
+        "obtain original/full truck receipt presentation sets for both LCs",
+        "retrieve official DGFT authorization and utilization ledger to resolve printed issue-date and cumulative-usage differences",
+        "obtain independent domain reviewer adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 23,
-    "public_case_tests_added": 23,
+    "public_cases_created": 24,
+    "public_case_tests_added": 24,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "GitHub Actions passed 206 unit tests on run 52600096915",
-    "github_actions_for_new_commits": "EXIM Document Truth Bench: 206 unit tests passed on run 52600096915; Secure Document RAG: tests passed on run 52600076706; EXIM autonomy workflow for the latest evidence-register update remains in progress",
+    "full_repository_test_suite": "GitHub Actions passed 206 unit tests on run 52600096915; RWD-EXIM-025 tests added and CI pending",
+    "github_actions_for_new_commits": "RWD-EXIM-025 duplicate-identifier case and tests committed; CI pending",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
+    "Resolve September 2025 duplicate TOGE/021 invoice and truck receipt identifiers using original invoice register, transport operator register, official authorization and final bank presentation records.",
     "Inspect VAMA AYAZ invoice 003 related shipment sequence (invoice 001/002/004), verify packing-list OCR candidates and truck receipt image, and search for LC-required certificates and shipment advice.",
     "Continue the sender's 2021-present business-document stream; inspect attachment contents, not just filenames.",
     "Search related and forwarded emails for originals, corrections, amendments, certificates, customs endorsements and licence renewals.",
@@ -523,5 +549,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Twenty-three public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-024). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 24 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Twenty-four public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-025). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 25 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
