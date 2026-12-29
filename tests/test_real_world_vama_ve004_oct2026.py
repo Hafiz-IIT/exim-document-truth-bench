@@ -15,7 +15,7 @@ class RealWorldVamaVe004Oct2026Tests(unittest.TestCase):
 
     def test_mixed_package_weights_and_invoice_arithmetic(self):
         s = self.case["shipment"]
-        self.assertEqual(1000 * 0.025 + 2700 * 0.0185, s["net_weight_mt"])
+        self.assertAlmostEqual(1000 * 0.025 + 2700 * 0.0185, s["net_weight_mt"])
         self.assertAlmostEqual(s["net_weight_mt"] + s["packages"] * s["bag_tare_kg"] / 1000, s["gross_weight_mt"])
         self.assertAlmostEqual(s["goods_value_usd"] + s["freight_usd"], s["invoice_total_usd"])
 
