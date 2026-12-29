@@ -46,7 +46,7 @@ class RealWorldDerivedFixtureTests(unittest.TestCase):
         auth = self.case["authorization"]
         self.assertAlmostEqual(
             auth["first_partial_shipment_invoice_019_mt"] + auth["second_partial_shipment_invoice_020_mt"],
-            auth["cumulative_used_after_two_shipments_mt"],
+            auth["cumulative_used_mt"],
             places=6,
         )
         self.assertAlmostEqual(
