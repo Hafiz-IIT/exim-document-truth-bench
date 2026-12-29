@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Persistent progress ledger for the real-document extraction workflow. Update this file as each packet is inspected so work is not restarted from Gmail.",
+  "source_policy": {
+    "original_pdfs_remain_in_authorized_mailbox_or_private_store": true,
+    "raw_pdfs_or_unredacted_ocr_committed_to_public_repository": false,
+    "public_case_values_transformed": true,
+    "source_identifiers_and_party_data_redacted": true,
+    "no_gold_label_without_independent_expert_adjudication": true
+  },
+  "inspected_packets": [
+    {
+      "case_id": "RWD-EXIM-001",
+      "period": "2026-11",
+      "document_count": 5,
+      "document_types": [
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt",
+        "documentary_credit",
+        "proforma_invoice"
+      ],
+      "status": "page_reviewed_and_cross_checked",
+      "public_case": "cases/rwd_exim_001_redacted.json",
+      "open_items": [
+        "locate original truck receipt",
+        "search for remaining LC-required documents"
+      ]
+    },
+    {
+      "case_id": "RWD-EXIM-002",
+      "period": "2025-09",
+      "document_count": 8,
+      "document_types": [
+        "documentary_credit",
+        "commercial_invoice_current_shipment",
+        "packing_list",
+        "truck_receipt",
+        "health_certificate",
+        "proforma_invoice",
+        "dgft_export_authorization",
+        "related_prior_shipment_invoice"
+      ],
+      "status": "page_reviewed_and_cross_checked",
+      "public_case": "cases/rwd_exim_002_redacted.json",
+      "open_items": [
+        "locate original truck receipt",
+        "verify health-certificate issuer authority",
+        "search for certificate of origin, insurance advice, phytosanitary, radiation and fumigation evidence"
+      ]
+    },
+    {
+      "case_id": "RWD-EXIM-003",
+      "period": "2026-08",
+      "document_count": 11,
+      "document_types": [
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt",
+        "phytosanitary_certificate",
+        "radiation_certificate",
+        "health_certificate",
+        "documentary_credit",
+        "documentary_credit_amendment",
+        "proforma_invoice",
+        "dgft_export_authorization",
+        "dgft_authorization_amendment"
+      ],
+      "status": "page_reviewed_and_cross_checked_with_material_conflicts",
+      "public_case": "cases/rwd_exim_003_redacted.json",
+      "open_items": [
+        "locate original truck receipt",
+        "obtain radiation result strictly below LC threshold",
+        "verify certificate issuer authority",
+        "retrieve official DGFT electronic copy through UDIN",
+        "locate current authorization or extension covering shipment date",
+        "search for remaining LC-required documents"
+      ]
+    }
+  ],
+  "verified_work_so_far": {
+    "public_cases_created": 3,
+    "public_case_tests_added": 3,
+    "cross_repository_register_added": true,
+    "transformed_fixture_arithmetic_sanity_checks": "PASS",
+    "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
+    "github_actions_for_new_commits": "NO_RUNS_RETURNED; do not claim CI passed",
+    "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
+  },
+  "next_queue": [
+    "Continue the sender's 2021-present business-document stream; inspect attachment contents, not just filenames.",
+    "Search related and forwarded emails for originals, corrections, amendments, certificates, customs endorsements and licence renewals.",
+    "Separate exporters, authorizations, LC chains and logistics entities; never merge based on shared product or consignee alone.",
+    "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
+    "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
+  ],
+  "status_note": "Three packets are deeply inspected; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
+}
