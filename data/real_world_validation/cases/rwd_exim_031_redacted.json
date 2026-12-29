@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-031",
+  "source_class": "real_operational_2026_swift_mt700_mt707_revised_pi_and_partial_shipment_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2026-05",
+  "source_documents": [
+    {
+      "kind": "invoice_002_email_and_scanned_invoice_packing_truck_receipt",
+      "alias": "INV-EPSILON-002",
+      "date": "2026-05-18",
+      "review": "email_body_and_three_scanned_document_images_visually_reviewed"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700_ACK",
+      "alias": "LC-EPSILON-0289",
+      "date": "2026-05-17",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "bank_issued_SWIFT_FIN707_amendment_01",
+      "alias": "LC-EPSILON-0289-AM01",
+      "date": "2026-05-18",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "original_and_revised_PI_scans",
+      "alias": "PI-EPSILON-012-ORIG-REVISED",
+      "date": "2026-05-18",
+      "review": "both_page_images_visually_reviewed"
+    },
+    {
+      "kind": "certificate_of_origin_followup_email",
+      "alias": "COO-EPSILON-002",
+      "date": "2026-05-18",
+      "review": "email_body_review_attachment_content_not_yet_adjudicated"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD totals are scaled by 0.1; identifiers and parties are pseudonymized. Unit rates, dates and bag counts are preserved.",
+  "credit": {
+    "lc_alias": "LC-EPSILON-0289",
+    "issue_date": "2026-05-17",
+    "original_amount_usd": 25000,
+    "amended_amount_usd": 25600,
+    "amendment_increase_usd": 600,
+    "original_quantity_kg": 100000,
+    "goods_rate_original_usd_per_kg": 0.245,
+    "goods_rate_amended_usd_per_kg": 0.251,
+    "freight_rate_usd_per_kg": 0.005,
+    "partial_shipments_allowed": true,
+    "amendment_date": "2026-05-18",
+    "amendment_type": "FIN707",
+    "amendment_fields": [
+      "increase credit amount by USD 600",
+      "replace goods rate with USD 0.251/kg and freight USD 0.005/kg",
+      "add marine insurance addendum reference CIPLC/NB/MC/ADDN-0116/05/2026 dated 18-May-2026"
+    ],
+    "amendment_network_status": "SWIFT network ACK not independently shown in the inspected export (message preparation report reviewed)",
+    "pi_original_quantity_kg": 100000,
+    "pi_original_amount_usd": 25000,
+    "pi_revised_quantity_kg": 100000,
+    "pi_revised_goods_value_usd": 25100,
+    "pi_revised_freight_usd": 500,
+    "pi_revised_total_usd": 25600
+  },
+  "shipment": {
+    "invoice_alias": "INV-EPSILON-002",
+    "date": "2026-05-18",
+    "quantity_kg": 86240,
+    "bags": 1760,
+    "bag_weight_kg": 49,
+    "net_weight_kg": 86240,
+    "gross_weight_kg": 86416,
+    "goods_rate_usd_per_kg": 0.251,
+    "freight_rate_usd_per_kg": 0.005,
+    "goods_value_usd": 21646.24,
+    "freight_usd": 431.2,
+    "total_usd": 22077.44,
+    "truck_receipt_alias": "TR-EPSILON-002",
+    "truck_receipt_date": "2026-05-18",
+    "truck_receipt_copy_marked_non_negotiable": true,
+    "insurance_cover_note": "CIPLC/NB/MC-1587/05/2026",
+    "insurance_addendum": "CIPLC/NB/MC/ADDN-0116/05/2026"
+  },
+  "reconciliation": {
+    "quantity_remaining_kg": 13760,
+    "value_remaining_usd": 3522.56,
+    "quantity_ratio_of_pi": 0.8624,
+    "value_ratio_of_revised_pi": 0.8624,
+    "bag_arithmetic": "1760 × 49 kg = 86,240 kg",
+    "invoice_arithmetic": "86,240 × 0.251 = USD 21,646.24; 86,240 × 0.005 = USD 431.20; total USD 22,077.44"
+  },
+  "findings": [
+    {
+      "id": "F-3101",
+      "severity": "high",
+      "category": "lc_pi_amendment_version_alignment",
+      "status": "amendment_and_revised_pi_align_with_invoice",
+      "claim": "Original MT700 states USD 25,000 for 100,000 kg and goods rate USD 0.245/kg plus freight USD 0.005/kg. The 18-May-2026 FIN707 increases the amount by USD 600 and replaces the goods rate with USD 0.251/kg plus USD 0.005/kg; the revised PI states 100,000 kg and USD 25,600. Invoice 002's USD 22,077.44 reconciles at the amended unit rates.",
+      "action": "RETAIN_ORIGINAL_MT700_FIN707_AND_REVISED_PI_AS_ONE_VERSIONED_CREDIT_CHAIN"
+    },
+    {
+      "id": "F-3102",
+      "severity": "informational",
+      "category": "partial_shipment_reconciliation",
+      "status": "reconciled_with_unutilized_balance",
+      "claim": "Invoice 002's 86,240 kg and USD 22,077.44 reconcile to the revised PI/LC rates, leaving 13,760 kg and USD 3,522.56 of the amended PI allocation before other presentations or reversals.",
+      "action": "RECONCILE_ALL_OTHER_PRESENTATIONS_BEFORE_FINAL_UTILIZATION"
+    },
+    {
+      "id": "F-3103",
+      "severity": "medium",
+      "category": "truck_receipt_copy_vs_full_set",
+      "status": "nonnegotiable_copy_in_customs_packet_bank_original_presentation_unverified",
+      "claim": "The scanned truck receipt attached to the customs-clearance email is marked NON-NEGOTIABLE COPY. The MT700 requires a full set of clean truck receipts drawn or endorsed to the issuing bank and marked FREIGHT PREPAID. The email packet alone does not establish whether a compliant full set was later presented.",
+      "action": "VERIFY_FINAL_BANK_PRESENTATION_SET"
+    },
+    {
+      "id": "F-3104",
+      "severity": "medium",
+      "category": "insurance_amendment_evidence",
+      "status": "referenced_in_invoice_and_amendment_message",
+      "claim": "The FIN707 adds a marine insurance addendum number, and the invoice cites the addendum as well as the original cover note. The separate insurer-issued addendum document was not among the attachments reviewed.",
+      "action": "OBTAIN_INSURER_ISSUED_ADDENDUM_AND_MATCH_IT_TO_COVER_NOTE"
+    }
+  ],
+  "scope": "One 18-May-2026 customs-clearance packet for invoice 002, the bank-issued MT700 ACK, an MT707 amendment preparation report, original and revised PI scans, and a follow-up certificate-of-origin email were reviewed. The amendment changes the rate and credit amount; the revised PI and invoice reconcile. The original MT707's final network delivery/ACK was not independently established from the reviewed preparation report. The truck receipt in the email packet is a non-negotiable copy; final bank presentation and the insurer-issued addendum remain unverified. No final payment or customs-release conclusion.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
