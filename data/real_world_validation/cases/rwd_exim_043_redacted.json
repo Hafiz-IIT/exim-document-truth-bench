@@ -68,7 +68,12 @@
       "invoice_alias": "INV-OMICRON-039",
       "date": "2024-07-16",
       "quantity_kg": 61945,
-      "value_usd": 20441.85
+      "value_usd": 20441.85,
+      "lc_combined_rate_usd_per_kg": 0.331,
+      "invoice_combined_rate_usd_per_kg": 0.33,
+      "lc_rate_value_usd": 20503.8,
+      "invoice_value_usd": 20441.85,
+      "rate_variance_usd": -61.95
     },
     {
       "invoice_alias": "INV-OMICRON-040",
@@ -109,6 +114,14 @@
       "status": "invoice044_email_explicitly_supersedes_invoice042_packet",
       "claim": "The 27-Jul invoice 044 email explicitly instructs the recipient to ignore the previous invoice 042 email. Invoice 044 is counted once, with the supersession relationship retained; the older 042 packet must not be added to the same drawing without confirming its final status.",
       "action": "KEEP_SUPERSEDED_PACKET_LINK_AND_VERIFY_FINAL_PRESENTATION_SET"
+    },
+    {
+      "id": "F-4303",
+      "severity": "high",
+      "category": "invoice_unit_rate_below_LC_rate",
+      "status": "invoice039_rate_variance_requires_confirmation",
+      "claim": "Invoice 039's declared value USD 20,441.85 for 61,945 kg equals USD 0.330/kg total, while the MT700 specifies USD 0.326/kg FCA goods plus USD 0.005/kg freight = USD 0.331/kg. At the LC rate the amount would be USD 20,503.80, a USD 61.95 lower invoice value. This may be a negotiated discount, pricing/version issue or invoice discrepancy; the packet does not explain it.",
+      "action": "CONFIRM_INVOICE039_RATE_AND_AMOUNT_AGAINST_FINAL_BANK_PRESENTATION_AND_ANY_PRICE_AMENDMENT"
     }
   ],
   "scope": "Reviewed bank-issued MT700, signed PI, and customs email packets for invoices 039, 040 and fresh 044. LC terms specify 300,000 kg/USD 99,300, goods USD 0.326/kg and freight USD 0.005/kg, partial shipments allowed. Three invoice values reconcile and leave unused credit. Invoice 044 email explicitly supersedes an earlier invoice 042 mail. This is document-level cumulative reconciliation, not proof of bank negotiation or customs release.",
