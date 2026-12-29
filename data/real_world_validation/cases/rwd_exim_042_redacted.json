@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-042",
+  "source_class": "real_operational_2026_chickpea_bran_lc_pi_invoice_packing_truck_document_checklist",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2026-11-19_to_2026-11-26",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700_ACK",
+      "alias": "LC-RHO-0527",
+      "date": "2026-11-23",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "signed_commercial_invoice",
+      "alias": "INV-RHO-003",
+      "date": "2026-11-26",
+      "review": "page_image_visually_reviewed"
+    },
+    {
+      "kind": "packing_list",
+      "alias": "PL-RHO-003",
+      "date": "2026-11-26",
+      "review": "page_image_visually_reviewed"
+    },
+    {
+      "kind": "truck_receipt_copy",
+      "alias": "TR-RHO-003",
+      "date": "2026-11-26",
+      "review": "page_image_visually_reviewed"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-RHO-013",
+      "date": "2026-11-19",
+      "review": "page_image_visually_reviewed"
+    },
+    {
+      "kind": "customs_clearance_email",
+      "alias": "PACKET-RHO-003",
+      "date": "2026-11-26",
+      "review": "email_body_and_attachment_manifest_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD amounts are scaled by 0.1; parties and identifiers are pseudonymized. Unit rates, dates, package counts and document checklist categories are preserved.",
+  "credit": {
+    "lc_alias": "LC-RHO-0527",
+    "issue_date": "2026-11-23",
+    "network_status": "bank SWIFT ACK",
+    "amount_usd": 26100,
+    "quantity_kg": 60000,
+    "goods_rate_usd_per_kg": 0.43,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.435,
+    "partial_shipments_allowed": true,
+    "latest_shipment": "2027-01-31",
+    "expiry": "2027-02-21",
+    "pi_alias": "PI-RHO-013",
+    "pi_date": "2026-11-19",
+    "pi_quantity_kg": 60000,
+    "pi_goods_value_usd": 25800,
+    "pi_freight_usd": 300,
+    "pi_total_usd": 26100
+  },
+  "shipment": {
+    "invoice_alias": "INV-RHO-003",
+    "date": "2026-11-26",
+    "quantity_kg": 60000,
+    "bags": 2400,
+    "bag_weight_kg": 25,
+    "net_weight_kg": 60000,
+    "gross_weight_kg": 60240,
+    "goods_rate_usd_per_kg": 0.43,
+    "freight_rate_usd_per_kg": 0.005,
+    "goods_value_usd": 25800,
+    "freight_usd": 300,
+    "total_usd": 26100,
+    "truck_receipt_number": "212714",
+    "truck_receipt_copy_marked_non_negotiable": true,
+    "truck_receipt_PI_reference": "TOGE/P/013/26-27 dated 19-Nov-2026"
+  },
+  "reconciliation": {
+    "quantity": "2,400 bags × 25 kg = 60,000 kg; gross weight 60,240 kg = 0.1 kg bag tare × 2,400 plus net.",
+    "value": "60,000 × USD 0.430 = USD 25,800 goods; 60,000 × USD 0.005 = USD 300 freight; total USD 26,100.",
+    "cross_document": "LC, PI, invoice and packing list agree on 60,000 kg, USD 26,100 and USD 0.430/kg plus USD 0.005/kg freight."
+  },
+  "lc_document_requirements_in_reviewed_mt700": [
+    "original truck receipt drawn or endorsed to issuing bank, marked freight prepaid",
+    "certificate of origin from chamber of commerce",
+    "insurance shipment advice copy",
+    "phytosanitary certificate with import permit reference",
+    "radioactivity test report/certificate",
+    "government/competent-authority animal-feed health certificate",
+    "fumigation certificate",
+    "courier evidence for non-negotiable document set",
+    "post-shipment intimation to issuing bank"
+  ],
+  "customs_email_attachments": [
+    "commercial_invoice",
+    "packing_list",
+    "truck_receipt_copy",
+    "bank_LC_copy",
+    "proforma_invoice"
+  ],
+  "findings": [
+    {
+      "id": "F-4201",
+      "severity": "informational",
+      "category": "lc_pi_invoice_value_and_weight_reconciliation",
+      "status": "reconciled",
+      "claim": "Bank-ACKed MT700, PI, invoice and packing list agree on 60,000 kg/USD 26,100. Bag count and net/gross weight arithmetic reconcile; goods and freight are separately stated and sum to the LC amount.",
+      "action": "RETAIN_AS_POSITIVE_MULTI_DOCUMENT_RECONCILIATION_CONTROL"
+    },
+    {
+      "id": "F-4202",
+      "severity": "high",
+      "category": "original_truck_receipt_presentation",
+      "status": "customs_packet_contains_nonnegotiable_copy_original_bank_presentation_unverified",
+      "claim": "The inspected customs packet includes a truck receipt marked NON-NEGOTIABLE COPY, while the MT700 requires an original truck receipt drawn or endorsed to the issuing bank and marked FREIGHT PREPAID. The customs email packet does not establish whether the original was later presented to the bank.",
+      "action": "VERIFY_ORIGINAL_TRUCK_RECEIPT_IN_FINAL_BANK_PRESENTATION_SET"
+    },
+    {
+      "id": "F-4203",
+      "severity": "medium",
+      "category": "lc_required_document_packet_completeness",
+      "status": "not_present_in_this_email_attachment_manifest",
+      "claim": "The LC requires origin, insurance advice, phytosanitary, radiation, health, fumigation, courier and bank-intimation evidence. The inspected 26-Nov customs email attachment manifest contains only invoice, packing list, truck receipt copy, LC copy and PI. These required items may be supplied separately; their absence from this one email is not proof of final presentation omission.",
+      "action": "MATCH_EACH_REQUIRED_LC_DOCUMENT_TO_THE_COMPLETE_FINAL_PRESENTATION_PACKET"
+    }
+  ],
+  "scope": "The review covers one bank-ACKed MT700, signed PI, invoice, packing list, truck receipt copy and customs email. The core commercial values and weights reconcile exactly. The truck receipt in the email is a non-negotiable copy, and the email attachment set is narrower than the LC's documentary checklist. The complete final bank presentation and destination customs release were not reviewed; no bank discrepancy or breach is inferred.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
