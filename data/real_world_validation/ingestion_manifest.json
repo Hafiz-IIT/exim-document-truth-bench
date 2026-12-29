@@ -288,11 +288,33 @@
         "obtain full clean truck receipt set",
         "locate all remaining LC negotiation documents"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-014",
+      "period": "2026-09_to_2026-10",
+      "document_count": 8,
+      "document_types": [
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt",
+        "original_SWIFT_MT700_and_ACK",
+        "revised_proforma_invoice",
+        "original_proforma_invoice",
+        "DGFT_export_authorization_from_separate_2026-09-07_email"
+      ],
+      "status": "mixed_bag_invoice_and_packing_arithmetic_reconciled; attached DGFT license expired 25-Sep-2026 before 12-Oct invoice; MT707 amendment 01 referenced but not attached; authorization quantity ledger balances",
+      "public_case": "cases/rwd_exim_014_redacted.json",
+      "open_items": [
+        "obtain DGFT renewal/extension and verify UDIN",
+        "obtain MT707 Amendment 01",
+        "obtain full clean truck receipt set",
+        "obtain CoO, insurance advice, phyto, radiation, health and fumigation certificates and customs evidence"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 13,
-    "public_case_tests_added": 13,
+    "public_cases_created": 14,
+    "public_case_tests_added": 14,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -306,5 +328,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Thirteen source-derived packets have been reviewed across 2021–2026. This remains an incremental corpus; mailbox-wide extraction and final negotiation-set adjudication are still in progress."
+  "status_note": "Fourteen source-derived packets have been reviewed across 2021–2026. This is an incremental corpus, not a claim that all Gmail attachments have been exhausted."
 }
