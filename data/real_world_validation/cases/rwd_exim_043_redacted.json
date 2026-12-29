@@ -79,7 +79,12 @@
       "invoice_alias": "INV-OMICRON-040",
       "date": "2024-07-17",
       "quantity_kg": 75000,
-      "value_usd": 24750
+      "value_usd": 24750,
+      "lc_combined_rate_usd_per_kg": 0.331,
+      "invoice_combined_rate_usd_per_kg": 0.33,
+      "lc_rate_value_usd": 24825,
+      "invoice_value_usd": 24750,
+      "rate_variance_usd": -75
     },
     {
       "invoice_alias": "INV-OMICRON-044",
@@ -120,7 +125,7 @@
       "severity": "high",
       "category": "invoice_unit_rate_below_LC_rate",
       "status": "invoice039_rate_variance_requires_confirmation",
-      "claim": "Invoice 039's declared value USD 20,441.85 for 61,945 kg equals USD 0.330/kg total, while the MT700 specifies USD 0.326/kg FCA goods plus USD 0.005/kg freight = USD 0.331/kg. At the LC rate the amount would be USD 20,503.80, a USD 61.95 lower invoice value. This may be a negotiated discount, pricing/version issue or invoice discrepancy; the packet does not explain it.",
+      "claim": "Invoices 039 and 040 are each priced at USD 0.330/kg total, while the MT700 specifies USD 0.326/kg FCA goods plus USD 0.005/kg freight = USD 0.331/kg. At LC rate, invoice 039 would be USD 20,503.80 versus USD 20,441.85 (USD 61.95 lower), and invoice 040 would be USD 24,825 versus USD 24,750 (USD 75 lower). Invoice 044 matches the LC rate. The combined under-rate difference on 039 and 040 is USD 136.95. This may be a negotiated discount, price-version issue or invoice discrepancy; the packet does not explain it.",
       "action": "CONFIRM_INVOICE039_RATE_AND_AMOUNT_AGAINST_FINAL_BANK_PRESENTATION_AND_ANY_PRICE_AMENDMENT"
     }
   ],
