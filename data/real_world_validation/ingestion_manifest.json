@@ -310,11 +310,30 @@
         "obtain full clean truck receipt set",
         "obtain CoO, insurance advice, phyto, radiation, health and fumigation certificates and customs evidence"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-015",
+      "period": "2026-11",
+      "document_count": 5,
+      "document_types": [
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt",
+        "SWIFT_MT700_ACK",
+        "proforma_invoice"
+      ],
+      "status": "invoice_packing_truck_PI_and_LC_reconcile; truck receipt is copy though LC requires original; LC negotiation certificates and customs evidence not in customs-clearance packet; truck receipt PI reference is correctly distinct from commercial invoice number",
+      "public_case": "cases/rwd_exim_015_redacted.json",
+      "open_items": [
+        "obtain original truck receipt",
+        "obtain CoO, insurance shipment advice, phytosanitary, radiation, health and fumigation certificates",
+        "obtain beneficiary compliance certificates, courier receipt, customs/transport/package marking evidence"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 14,
-    "public_case_tests_added": 14,
+    "public_cases_created": 15,
+    "public_case_tests_added": 15,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -328,5 +347,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Fourteen source-derived packets have been reviewed across 2021–2026. This is an incremental corpus, not a claim that all Gmail attachments have been exhausted."
+  "status_note": "Fifteen source-derived packets have been reviewed across 2021–2026. This is an incremental corpus; mailbox-wide extraction and final negotiation-set adjudication remain in progress."
 }
