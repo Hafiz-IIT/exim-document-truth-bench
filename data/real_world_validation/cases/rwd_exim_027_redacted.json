@@ -329,7 +329,7 @@
     "invoice_packing_bag_weight_match": "PASS",
     "invoice_total_arithmetic": "PASS_AT_UNROUNDED_TOTAL",
     "same_PI_reference_in_prior_LC_chain": "CONFIRMED",
-    "PI_goods_rate_vs_invoice_069": "CONFLICT_0.020_USD_PER_KG_SOURCE_SCALE",
+    "PI_goods_rate_vs_invoice_069": "CONFLICT_0.020_USD_PER_KG",
     "invoice_069_LC_available": "NOT_OBSERVED_IN_THIS_MESSAGE_OR_EXACT_NUMBER_SEARCH",
     "revised_PI_or_amendment": "NOT_OBSERVED_IN_RETRIEVED_PACKET",
     "email_body_vs_attachments": "FAIL_TWO_LISTED_DOCUMENTS_NOT_ATTACHED",
