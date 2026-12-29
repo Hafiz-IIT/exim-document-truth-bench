@@ -552,12 +552,12 @@
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 25,
-    "public_case_tests_added": 25,
+    "public_cases_created": 26,
+    "public_case_tests_added": 26,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "GitHub Actions passed 215 unit tests on run 52603606784",
-    "github_actions_for_new_commits": "EXIM Document Truth Bench: 215 tests passed on run 52603606784; Secure Document RAG RWD-EXIM-026 tests and flagship evidence register CI pending",
+    "full_repository_test_suite": "Previous CI passed 206 tests; RWD-EXIM-025 and RWD-EXIM-026 regression tests added; latest CI pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-025 and RWD-EXIM-026 fixtures, redaction, retrieval and integrity tests committed; latest CI pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
