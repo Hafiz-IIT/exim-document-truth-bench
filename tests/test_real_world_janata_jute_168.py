@@ -18,7 +18,7 @@ class RealWorldJanataJute168Tests(unittest.TestCase):
         self.assertEqual(s["pieces"] * s["package_weight_kg"], s["net_kg"])
         self.assertEqual(s["net_kg"], 13020)
         self.assertEqual(s["gross_kg"], 13314)
-        self.assertTrue(self.case["cross_document_reconciliation"]["invoice_packing_truck_challan_and_Indian_BOE_match_on_net_gross_weights"])
+        self.assertTrue(self.case["cross_document_reconciliation"]["invoice_packing_truck_challan_Bangladesh_export_and_Indian_BOE_match_on_net_gross_weights"])
 
     def test_origin_reference_conflict_is_preserved(self):
         r = self.case["origin_reference_reconciliation"]
