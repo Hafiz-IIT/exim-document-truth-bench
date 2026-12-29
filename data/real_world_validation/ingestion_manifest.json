@@ -157,11 +157,30 @@
         "obtain customs payment challans and final out-of-charge evidence",
         "independent customs classification review"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-008",
+      "period": "2021-11_to_2021-12",
+      "document_count": 4,
+      "document_types": [
+        "invoice_153D_with_packing_and_export_checklist",
+        "invoice_153E_with_packing_and_export_checklist",
+        "RODTEP_pending_list_email",
+        "separate_invoice_153C_shipping_bill_record"
+      ],
+      "status": "153D_and_153E_reviewed; 153C_subject_attachment_mismatch_confirmed; 15kg_original_gross_variance_for_153D",
+      "public_case": "cases/rwd_exim_008_redacted.json",
+      "open_items": [
+        "locate actual invoice 153C packet",
+        "reconcile 15 kg gross-weight difference",
+        "locate DC 0905201010774 and amendments",
+        "verify later RODTEP credit/EGM status"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 7,
-    "public_case_tests_added": 7,
+    "public_cases_created": 8,
+    "public_case_tests_added": 8,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -175,5 +194,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Seven packets are deeply inspected across 2021–2026; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
+  "status_note": "Eight packets are deeply inspected across 2021–2026; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
 }
