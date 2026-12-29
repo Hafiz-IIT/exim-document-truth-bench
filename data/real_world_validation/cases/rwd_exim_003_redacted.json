@@ -190,6 +190,23 @@
       "amended_expiry_relative_day": 132,
       "shipment_date_is_within_amended_window": true,
       "shipment_date_is_after_original_latest_date": true
+    },
+    "export_authorization": {
+      "authorization_number_redacted": true,
+      "issue_relative_day": -256,
+      "stated_validity_period_months": 6,
+      "expiry_relative_to_shipment_day": -173,
+      "invoice_claimed_expiry_relative_to_shipment_day": 11,
+      "invoice_date_relative_day": 98,
+      "amendment_date_relative_to_issue_day": 8,
+      "amendment_adds_buyer_to_authorized_list": true,
+      "amendment_extends_expiry": false,
+      "printed_signature_status": "Signature Not Verified",
+      "embedded_pdf_digital_signature": "NOT_PRESENT_IN_INSPECTED_PDF",
+      "authorization_quantity_mt": 200,
+      "invoice_claimed_used_quantity_mt": 113.2148,
+      "invoice_claimed_balance_mt": 86.7852,
+      "status": "REQUIRES_CURRENT_AUTHORIZATION_OR_EXTENSION"
     }
   },
   "findings": [
@@ -243,6 +260,15 @@
       "claim": "Shipment date is after the original LC latest-shipment date but within the later amendment's date window.",
       "action": "USE_AMENDED_LC_VERSION",
       "caveat": "Exact intraday order of amendment receipt and shipment is not established from calendar dates alone."
+    },
+    {
+      "id": "F-307",
+      "severity": "critical",
+      "category": "authorization_validity_conflict",
+      "status": "observed_document_date_conflict",
+      "claim": "The inspected DGFT authorization copy states a six-month export validity ending 07/03/2026, while the invoice dated 27/08/2026 asserts the same authorization is valid through 07/09/2026. The attached buyer amendment adds the buyer but does not extend the validity period.",
+      "action": "BLOCK_UNTIL_CURRENT_AUTHORIZATION_OR_EXTENSION_IS_VERIFIED",
+      "caveat": "A separate renewal/extension may exist outside the inspected email packet. The PDF's printed signature status is 'Signature Not Verified' and the inspected file contains no embedded PDF digital signature; this is an authenticity limitation, not proof of forgery."
     }
   ],
   "checks": {
@@ -258,7 +284,9 @@
     "three_certificates_independent": "NO_SHARED_ISSUER",
     "amended_shipment_window": "PASS_AT_DATE_LEVEL",
     "full_lc_packet_completeness": "NOT_DETERMINED",
-    "overall_documentary_compliance": "NOT_DETERMINED"
+    "overall_documentary_compliance": "NOT_DETERMINED",
+    "authorization_valid_on_shipment_date": "CONFLICTING_DOCUMENTS",
+    "authorization_signature_cryptographically_verified": "NO"
   },
   "label": {
     "gold_label": false,
@@ -268,7 +296,8 @@
       "obtain the actual radiation test value and confirm strict <50 Bq/kg",
       "verify the issuer's legal authority and scope for phytosanitary, radiation and health certificates",
       "locate remaining LC-required documents",
-      "reconcile the export authorization usage against all shipments issued under that authorization"
+      "reconcile the export authorization usage against all shipments issued under that authorization",
+      "locate a current DGFT authorization or formal extension covering the shipment date; verify the official digital signature/QR record"
     ]
   }
 }
