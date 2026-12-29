@@ -40,7 +40,7 @@ class VamaSep2026Invoice003Tests(unittest.TestCase):
         self.assertEqual(result["status"], "PROVISIONAL_OCR_CANDIDATE_CONFLICTS")
         finding = next(x for x in self.case["findings"] if x["id"] == "F-2402")
         self.assertEqual(finding["status"], "ocr_candidate_conflict")
-        self.assertIn("visually", finding["action"])
+        self.assertIn("VISUALLY", finding["action"])
 
     def test_missing_packet_documents_are_not_claimed_absent_globally(self):
         completeness = self.case["reconciliations"]["lc_document_completeness"]
