@@ -56,3 +56,6 @@ DGFT authenticity verification is available through the official UDIN service. T
 
 
 - `rwd_exim_010_redacted.json`: December 2023 Janata Jute food-grade bag import. Invoice, packing list, truck challan, Bangladesh export entry and Indian Bill of Entry reconcile on 84 bales, 33,600 pieces, net/gross weights and USD value. The attached SAFTA certificate shows reference 11731, while the Bill of Entry Info Type field appears to show 11734; the eSANCHIT DRN is truncated. This is a potential reference mismatch, not proof of invalid origin. Customs payment/out-of-charge remains unobserved.
+
+
+- `rwd_exim_011_redacted.json`: November 2022 GAA Trading / AYAZ wheat-bran shipment under LC 086322011248. Invoice, packing list, non-negotiable truck-receipt copy and FIEO CoO reconcile on 1,798 bags, 89.900 MT net, 90.2596 MT gross and USD 27,869 (all public figures consistently transformed). The LC requires Cs-137 strictly below 50 Bq/kg; the certificate says only “not above 50” and supplies no measured value. Three sanitary certificates share one private surveyor/engineer issuer whose authority is not established in this packet. The original truck receipt is not attached, and the export authorization usage/balance has a 4 kg arithmetic difference. Overall compliance is undetermined.
