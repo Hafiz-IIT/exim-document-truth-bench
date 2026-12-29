@@ -176,11 +176,31 @@
         "locate DC 0905201010774 and amendments",
         "verify later RODTEP credit/EGM status"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-009",
+      "period": "2021-11_to_2021-12",
+      "document_count": 5,
+      "document_types": [
+        "invoice_155C_and_packing_list",
+        "partial_export_checklist_155C",
+        "invoice_155D_and_packing_list",
+        "partial_export_checklist_155D",
+        "RODTEP_pending_list_email"
+      ],
+      "status": "two_invoices_reviewed; checklist_page_2_missing_for_both; original_DC_not_attached",
+      "public_case": "cases/rwd_exim_009_redacted.json",
+      "open_items": [
+        "obtain page 2 of both export checklists",
+        "obtain DC 0905201010781 and amendments",
+        "locate later EGM and RODTEP credit evidence",
+        "locate Indian import Bills of Entry"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 8,
-    "public_case_tests_added": 8,
+    "public_cases_created": 9,
+    "public_case_tests_added": 9,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -194,5 +214,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Eight packets are deeply inspected across 2021–2026; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
+  "status_note": "Nine packets are deeply inspected across 2021–2026; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
 }
