@@ -43,8 +43,8 @@ class RealWorldFullLCPacketTests(unittest.TestCase):
 
     def test_original_truck_receipt_is_not_in_packet(self):
         receipt = self.case["document_observations"]["truck_receipt"]
-        self.assertTrue(receipt["truck_receipt_copy_present"])
-        self.assertFalse(receipt["truck_receipt_original_present_in_packet"])
+        self.assertEqual(receipt["marking"], "NON-NEGOTIABLE COPY")
+        self.assertFalse(receipt["original_receipt_present_in_packet"])
         self.assertTrue(receipt["LC_requires_original_plus_three_copies"])
 
     def test_authorization_usage_outlier_and_later_reconciliation(self):
@@ -54,12 +54,13 @@ class RealWorldFullLCPacketTests(unittest.TestCase):
             ledger["after_invoice_065_expected_used_mt"],
             ledger["invoice_066_reported_used_mt"],
         )
-        self.assertEqual(ledger["status"], "UNRESOLVED_INTERMEDIATE_USAGE_OUTLIER")
+        self.assertEqual(ledger["status"], "ONE_INTERMEDIATE_0.29_MT_USAGE_OUTLIER; LATER_INVOICES_066_AND_067_RECONCILE")
+        self.assertTrue(ledger["invoice_067_delta_matches_invoice_066_quantity"])
 
     def test_customs_LEO_is_present_but_not_overclaimed(self):
         leo = self.case["document_observations"]["customs_LEO"]
-        self.assertTrue(leo["customs_LEO_observed"])
-        self.assertEqual(leo["LEO_relative_day"], 5)
+        self.assertTrue(leo["shipping_bill_record_present"])
+        self.assertEqual(leo["LEO_date_relative_to_invoice"], 5)
 
     def test_case_is_not_gold(self):
         self.assertFalse(self.case["label"]["gold_label"])
