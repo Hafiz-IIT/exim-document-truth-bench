@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-028",
+  "source_class": "real_operational_2025_swift_lc_pi_partial_shipment_cumulative_allocation_and_email_field_mismatch",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-04_to_2025-05",
+  "source_documents": [
+    {
+      "kind": "invoice_004_email_and_attachment_manifest",
+      "alias": "INV-BETA-004",
+      "date": "2025-04-14",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_005_email_and_attachment_manifest",
+      "alias": "INV-BETA-005",
+      "date": "2025-04-15",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_006_to_011_email_records",
+      "alias": "INV-BETA-006-011",
+      "date_range": "2025-04-16_to_2025-04-21",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_012_to_014_email_records",
+      "alias": "INV-BETA-012-014",
+      "date_range": "2025-04-23_to_2025-04-28",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_016_email_and_revision_thread",
+      "alias": "INV-BETA-016",
+      "date": "2025-05-03",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_017_email",
+      "alias": "INV-BETA-017",
+      "date": "2025-05-03",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_018_email",
+      "alias": "INV-BETA-018",
+      "date": "2025-05-03",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "documentary_credit_MT700",
+      "alias": "LC-BETA-0561",
+      "date": "2025-04-08",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "documentary_credit_FIN799_correction",
+      "alias": "LC-BETA-0561-CORR",
+      "date": "2025-04-09",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "documentary_credit_MT700",
+      "alias": "LC-BETA-0611",
+      "date": "2025-04-16",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "documentary_credit_MT700",
+      "alias": "LC-BETA-0674",
+      "date": "2025-04-22",
+      "review": "native_text_extraction"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "All shipment quantities and USD totals are scaled by 0.1. LC, PI, invoice and party identifiers are replaced with neutral aliases. Unit rates, dates and invoice sequence numbers are preserved. Public values are not source values.",
+  "common_terms": {
+    "product": "WHEAT BRAN (FEED GRADE)",
+    "goods_rate_usd_per_kg": 0.32,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_invoice_rate_usd_per_kg": 0.325,
+    "incoterm": "CPT BHOMRA, BANGLADESH",
+    "partial_shipments_allowed": true,
+    "transformation_factor": 0.1
+  },
+  "credit_chains": [
+    {
+      "lc_alias": "LC-BETA-0561",
+      "issue_date": "2025-04-08",
+      "source_lc_amount_usd": 65000,
+      "source_lc_quantity_kg": 200000,
+      "transformed_lc_amount_usd": 6500,
+      "transformed_lc_quantity_kg": 20000,
+      "source_pi_alias": "PI-BETA-005-2",
+      "pi_date": "2024-10-19",
+      "correction_date": "2025-04-09",
+      "correction_reference": "FIN799 explicitly instructs field 45A to replace master PI TOGE/P/005/24-25 with TOGE/P/005/24-25/2",
+      "invoices": [
+        {
+          "alias": "INV-BETA-004",
+          "date": "2025-04-14",
+          "source_quantity_kg": 96052,
+          "transformed_quantity_kg": 9605.2,
+          "source_invoice_value_usd": 31216.9,
+          "transformed_invoice_value_usd": 3121.69
+        },
+        {
+          "alias": "INV-BETA-005",
+          "date": "2025-04-15",
+          "source_quantity_kg": 50024,
+          "transformed_quantity_kg": 5002.4,
+          "source_invoice_value_usd": 16257.8,
+          "transformed_invoice_value_usd": 1625.78
+        },
+        {
+          "alias": "INV-BETA-016",
+          "date": "2025-05-03",
+          "source_quantity_kg": 73889,
+          "transformed_quantity_kg": 7388.9,
+          "source_invoice_value_usd": 24013.92,
+          "transformed_invoice_value_usd": 2401.392
+        }
+      ],
+      "aggregate_transformed_quantity_kg": 21996.5,
+      "aggregate_transformed_invoice_value_usd": 7148.862,
+      "transformed_quantity_overrun_kg": 1996.5,
+      "transformed_value_overrun_usd": 648.862,
+      "email_field_mismatch": {
+        "invoices_004_and_005_email_body_lc_amount_usd": 150000,
+        "bank_MT700_lc_amount_usd": 65000,
+        "later_invoice_016_email_lc_amount_usd": 65000,
+        "status": "EMAIL_BODY_VS_ATTACHED_MT700_AMOUNT_MISMATCH_ON_INVOICES_004_AND_005"
+      },
+      "conditional_assessment": "The three invoice emails cite this LC and total 219,965 source kg / USD 71,488.62, exceeding the retrieved MT700's 200,000 kg / USD 65,000 by 19,965 kg / USD 6,488.62. This is conditional on these three invoice records being the complete set allocated to this credit and no subsequent MT707/amendment or separate allocation. The searched mailbox results did not surface an amendment, but the search is not proof that none exists."
+    },
+    {
+      "lc_alias": "LC-BETA-0611",
+      "issue_date": "2025-04-16",
+      "source_lc_amount_usd": 162500,
+      "source_lc_quantity_kg": 500000,
+      "transformed_lc_amount_usd": 16250,
+      "transformed_lc_quantity_kg": 50000,
+      "source_pi_alias": "PI-BETA-005-3",
+      "pi_date": "2024-10-19",
+      "invoices": [
+        {
+          "alias": "INV-BETA-006",
+          "date": "2025-04-16",
+          "source_quantity_kg": 112850,
+          "transformed_quantity_kg": 11285,
+          "source_invoice_value_usd": 36676.25,
+          "transformed_invoice_value_usd": 3667.625
+        },
+        {
+          "alias": "INV-BETA-007",
+          "date": "2025-04-17",
+          "source_quantity_kg": 48026,
+          "transformed_quantity_kg": 4802.6,
+          "source_invoice_value_usd": 15608.45,
+          "transformed_invoice_value_usd": 1560.845,
+          "duplicate_email_count": 2,
+          "count_once": true
+        },
+        {
+          "alias": "INV-BETA-008",
+          "date": "2025-04-17",
+          "source_quantity_kg": 148500,
+          "transformed_quantity_kg": 14850,
+          "source_invoice_value_usd": 48262.5,
+          "transformed_invoice_value_usd": 4826.25
+        },
+        {
+          "alias": "INV-BETA-009",
+          "date": "2025-04-19",
+          "source_quantity_kg": 50024,
+          "transformed_quantity_kg": 5002.4,
+          "source_invoice_value_usd": 16257.8,
+          "transformed_invoice_value_usd": 1625.78
+        },
+        {
+          "alias": "INV-BETA-010",
+          "date": "2025-04-19",
+          "source_quantity_kg": 48000,
+          "transformed_quantity_kg": 4800,
+          "source_invoice_value_usd": 15600,
+          "transformed_invoice_value_usd": 1560
+        },
+        {
+          "alias": "INV-BETA-011",
+          "date": "2025-04-21",
+          "source_quantity_kg": 124024,
+          "transformed_quantity_kg": 12402.4,
+          "source_invoice_value_usd": 40307.8,
+          "transformed_invoice_value_usd": 4030.78
+        }
+      ],
+      "aggregate_transformed_quantity_kg": 53142.4,
+      "aggregate_transformed_invoice_value_usd": 17271.28,
+      "transformed_quantity_overrun_kg": 3142.4,
+      "transformed_value_overrun_usd": 1021.28,
+      "conditional_assessment": "The six distinct invoice numbers total 531,424 source kg / USD 172,712.80 against the retrieved MT700's 500,000 kg / USD 162,500. Invoice 007 appeared in two separate emails with the same number, quantity, date and value and is counted once. Conditional on the listed invoices being allocated to this credit and no later MT707/amendment or separate allocation."
+    },
+    {
+      "lc_alias": "LC-BETA-0674",
+      "issue_date": "2025-04-22",
+      "source_lc_amount_usd": 162500,
+      "source_lc_quantity_kg": 500000,
+      "transformed_lc_amount_usd": 16250,
+      "transformed_lc_quantity_kg": 50000,
+      "source_pi_alias": "PI-BETA-005-4",
+      "pi_date": "2024-10-19",
+      "invoices": [
+        {
+          "alias": "INV-BETA-012",
+          "date": "2025-04-23",
+          "source_quantity_kg": 174048,
+          "transformed_quantity_kg": 17404.8,
+          "source_invoice_value_usd": 56565.6,
+          "transformed_invoice_value_usd": 5656.56
+        },
+        {
+          "alias": "INV-BETA-013",
+          "date": "2025-04-27",
+          "source_quantity_kg": 96052,
+          "transformed_quantity_kg": 9605.2,
+          "source_invoice_value_usd": 31216.9,
+          "transformed_invoice_value_usd": 3121.69
+        },
+        {
+          "alias": "INV-BETA-014",
+          "date": "2025-04-28",
+          "source_quantity_kg": 96052,
+          "transformed_quantity_kg": 9605.2,
+          "source_invoice_value_usd": 31216.9,
+          "transformed_invoice_value_usd": 3121.69
+        },
+        {
+          "alias": "INV-BETA-017",
+          "date": "2025-05-03",
+          "source_quantity_kg": 75036,
+          "transformed_quantity_kg": 7503.6,
+          "source_invoice_value_usd": 24386.7,
+          "transformed_invoice_value_usd": 2438.67
+        },
+        {
+          "alias": "INV-BETA-018",
+          "date": "2025-05-03",
+          "source_quantity_kg": 102000,
+          "transformed_quantity_kg": 10200,
+          "source_invoice_value_usd": 33150,
+          "transformed_invoice_value_usd": 3315
+        }
+      ],
+      "aggregate_transformed_quantity_kg": 54318.8,
+      "aggregate_transformed_invoice_value_usd": 17653.61,
+      "transformed_quantity_overrun_kg": 4318.8,
+      "transformed_value_overrun_usd": 1403.61,
+      "conditional_assessment": "The five invoice numbers total 543,188 source kg / USD 176,536.10 against the retrieved MT700's 500,000 kg / USD 162,500. Conditional on the listed invoices being allocated to this credit and no later MT707/amendment or separate allocation."
+    }
+  ],
+  "portfolio_summary": {
+    "distinct_lc_count": 3,
+    "distinct_invoice_count": 14,
+    "duplicate_invoice_email_counted_once": "INV-BETA-007 appears in two email threads with identical invoice number, date, quantity and value.",
+    "total_transformed_lc_quantity_kg": 120000,
+    "total_transformed_lc_amount_usd": 39000,
+    "total_transformed_invoice_quantity_kg": 129457.7,
+    "total_transformed_invoice_value_usd": 42073.752,
+    "conditional_total_quantity_overrun_kg": 9457.7,
+    "conditional_total_value_overrun_usd": 3073.752,
+    "note": "The total is a descriptive aggregation of the three distinct LC chains; per-credit comparisons are the meaningful checks. Do not interpret it as proof of over-shipment, bank discrepancy or fraud."
+  },
+  "findings": [
+    {
+      "id": "F-2801",
+      "severity": "high",
+      "category": "conditional_lc_quantity_and_value_allocation",
+      "status": "conditional_on_complete_invoice_allocation_and_no_amendment",
+      "claim": "For each of three retrieved MT700 credits, the distinct invoice emails located in the connected mailbox sum above the original LC quantity and amount: LC-BETA-0561 by transformed 1,996.5 kg / USD 648.862; LC-BETA-0611 by 3,142.4 kg / USD 1,021.28; LC-BETA-0674 by 4,318.8 kg / USD 1,403.61. Later amendments, bank-negotiated presentations and any separate allocations were not established by the inspected material.",
+      "action": "OBTAIN_COMPLETE_MT707_AMENDMENT_AND_BANK_PRESENTATION_RECORDS_FOR_ALL_THREE_CREDITS; RECONCILE_FINAL_INVOICE_ALLOCATION_WITH_ISSUING_BANK"
+    },
+    {
+      "id": "F-2802",
+      "severity": "high",
+      "category": "email_vs_swift_lc_amount_mismatch",
+      "status": "confirmed_between_retrieved_email_bodies_and_MT700",
+      "claim": "Invoice 004 and 005 email bodies state LC amount USD 150,000 for LC-BETA-0561, while the attached bank-issued MT700 states USD 65,000. Invoice 016's email body states USD 65,000 for the same LC. The 09-Apr-2025 FIN799 correction changes the master PI reference to sub-PI /2.",
+      "action": "VERIFY_EMAIL_TEMPLATE_ORIGINALS_AND_FINAL_BANK_CREDIT_AMOUNT; USE_BANK_MT700_AND_ACK_AS_AUTHORITATIVE_CREDIT_RECORD"
+    },
+    {
+      "id": "F-2803",
+      "severity": "medium",
+      "category": "duplicate_invoice_email",
+      "status": "confirmed_duplicate_record_not_double_counted",
+      "claim": "Invoice 007 appears in two distinct email threads with the same invoice number, date, quantity and value under LC-BETA-0611. It is counted once in the cumulative quantity/value calculation.",
+      "action": "CONFIRM_WHICH_EMAIL_ATTACHMENT_VERSION_WAS_FINAL_AND_RETAIN_ONE_INVOICE_RECORD"
+    },
+    {
+      "id": "F-2804",
+      "severity": "medium",
+      "category": "amendment_completeness",
+      "status": "not_established",
+      "claim": "The mailbox search for the three LC references surfaced the three MT700 copies and one FIN799 correction for LC-BETA-0561, but did not surface MT707 amendments for LC-BETA-0611 or LC-BETA-0674. This is a search result boundary, not proof that no amendments exist.",
+      "action": "OBTAIN_BANK_SWIFT_MT707_HISTORY_AND_FINAL_NEGOTIATION_STATEMENTS"
+    }
+  ],
+  "scope": "The review covers 14 distinct invoice email records for AYAZ wheat-bran shipments dated 14-Apr to 03-May-2025, three attached bank-issued MT700 records for LCs 086325010561, 086325010611 and 086325010674, and one attached FIN799 correction for LC 086325010561. Each invoice email body identifies an invoice number, date, quantity, invoice value, LC reference and attachment manifest. The three MT700 copies provide original LC amount, goods quantity, rate and PI sub-reference. The duplicate invoice-007 email is counted once. This is a mailbox-packet cross-reference review, not a full bank negotiation or amendment-history review. It does not establish over-shipment, LC discrepancy, fraud, or final bank acceptance."
+}
