@@ -12,7 +12,7 @@
       "review": "email_body_and_three_scanned_document_images_visually_reviewed"
     },
     {
-      "kind": "bank_issued_SWIFT_MT700_message",
+      "kind": "SWIFT_FIN700_message_preparation_report",
       "alias": "LC-ZETA-0301",
       "date": "2026-05-21",
       "review": "native_text_extraction"
@@ -49,7 +49,8 @@
     "pi_quantity_kg": 250000,
     "pi_goods_value_usd": 70000,
     "pi_freight_usd": 1250,
-    "pi_total_usd": 71250
+    "pi_total_usd": 71250,
+    "message_status": "message preparation report reviewed; network ACK not included in the inspected packet"
   },
   "shipment": {
     "invoice_alias": "INV-ZETA-003",
@@ -103,7 +104,7 @@
       "action": "RETAIN_AS_A_POSITIVE_CROSS_DOCUMENT_CONSISTENCY_CASE"
     }
   ],
-  "scope": "One 21-May-2026 customs-clearance email packet, scanned commercial invoice, packing list, truck receipt, bank MT700 message and scanned PI were reviewed. The invoice and packing list reconcile to the credit and PI arithmetic. The attached truck receipt is marked NON-NEGOTIABLE COPY; the final bank presentation set is not available in the inspected packet. This is not proof of final bank negotiation, payment or customs release.",
+  "scope": "One 21-May-2026 customs-clearance email packet, scanned commercial invoice, packing list, truck receipt, SWIFT MT700 message-preparation report and scanned PI were reviewed. The invoice and packing list reconcile to the credit and PI arithmetic. The attached truck receipt is marked NON-NEGOTIABLE COPY; the final bank presentation set is not available in the inspected packet. This is not proof of final bank negotiation, payment or customs release.",
   "label": {
     "gold_label": false,
     "status": "provisional_document_supported_not_independently_adjudicated"
