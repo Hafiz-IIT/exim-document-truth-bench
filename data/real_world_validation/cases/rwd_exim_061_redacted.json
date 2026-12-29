@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-061",
+  "source_class": "real_operational_2025_same_invoice_number_021_under_two_distinct_lcs_and_cumulative_tolerance_conflict",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-09-08_to_2025-09-16",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-OMICRON-0509",
+      "date": "2025-09-08",
+      "review": "full PDF text extraction and terms review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-OMICRON-042-24-25-1",
+      "date": "2025-09-08",
+      "review": "attachment reviewed"
+    },
+    {
+      "kind": "invoice_019_email_packet",
+      "alias": "INV-OMICRON-019-LC0509",
+      "date": "2025-09-08",
+      "review": "full email body and attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_020_email_packet",
+      "alias": "INV-OMICRON-020-LC0509",
+      "date": "2025-09-09",
+      "review": "full email body and attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_021_email_packet_version_a",
+      "alias": "INV-OMICRON-021-LC0509",
+      "date": "2025-09-10",
+      "review": "full email body; commercial invoice OCR; truck receipt OCR"
+    },
+    {
+      "kind": "invoice_023_email_packet",
+      "alias": "INV-OMICRON-023-LC0509",
+      "date": "2025-09-16",
+      "review": "full email body; commercial invoice OCR; truck receipt OCR"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-OMICRON-1481",
+      "date": "2025-09-10",
+      "review": "invoice 021 version B packet contains original LC and correction; full fields not yet transcribed"
+    },
+    {
+      "kind": "invoice_021_email_packet_version_b",
+      "alias": "INV-OMICRON-021-LC1481",
+      "date": "2025-09-11",
+      "review": "full email body and nine-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_022_email_packet",
+      "alias": "INV-OMICRON-022-LC1481",
+      "date": "2025-09-15",
+      "review": "full email body and seven-attachment manifest reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD amounts scaled by 0.1; parties, LC numbers and invoice aliases pseudonymized. Distinct truck receipts and credit references retained to avoid collapsing possibly separate or superseded shipment versions.",
+  "credit_groups": [
+    {
+      "lc_alias": "LC-OMICRON-0509",
+      "issue_date": "2025-09-08",
+      "amount_usd": 72500,
+      "quantity_kg": 250000,
+      "goods_rate_usd_per_kg": 0.285,
+      "freight_rate_usd_per_kg": 0.005,
+      "combined_rate_usd_per_kg": 0.29,
+      "quantity_value_tolerance_percent": 10,
+      "latest_shipment": "2025-11-17",
+      "shipments": [
+        {
+          "invoice_alias": "INV-OMICRON-019",
+          "date": "2025-09-08",
+          "quantity_kg": 121000,
+          "value_usd": 35090
+        },
+        {
+          "invoice_alias": "INV-OMICRON-020",
+          "date": "2025-09-09",
+          "quantity_kg": 71692,
+          "value_usd": 20790.68
+        },
+        {
+          "invoice_alias": "INV-OMICRON-021-A",
+          "date": "2025-09-10",
+          "quantity_kg": 75024,
+          "value_usd": 21756.96,
+          "invoice_number": "TOGE/021/2025-26",
+          "truck_receipt": "225115"
+        },
+        {
+          "invoice_alias": "INV-OMICRON-023",
+          "date": "2025-09-16",
+          "quantity_kg": 75024,
+          "value_usd": 21756.96,
+          "invoice_number": "TOGE/023/2025-26",
+          "truck_receipt": "225117"
+        }
+      ],
+      "aggregate_quantity_kg": 342740,
+      "aggregate_value_usd": 99394.6,
+      "quantity_tolerance_ceiling_kg": 275000,
+      "value_tolerance_ceiling_usd": 79750,
+      "over_tolerance_quantity_kg": 67740,
+      "over_tolerance_value_usd": 19644.6,
+      "alternative_without_021A": {
+        "quantity_kg": 267716,
+        "value_usd": 77737.64,
+        "status": "within_10pct_tolerance"
+      }
+    },
+    {
+      "lc_alias": "LC-OMICRON-1481",
+      "issue_date": "2025-09-10",
+      "amount_usd": 72500,
+      "quantity_kg": 250000,
+      "goods_rate_usd_per_kg": 0.285,
+      "freight_rate_usd_per_kg": 0.005,
+      "combined_rate_usd_per_kg": 0.29,
+      "quantity_value_tolerance_percent": 10,
+      "shipments": [
+        {
+          "invoice_alias": "INV-OMICRON-021-B",
+          "date": "2025-09-11",
+          "quantity_kg": 177048,
+          "value_usd": 51343.92,
+          "invoice_number": "TOGE/021/2025-26"
+        },
+        {
+          "invoice_alias": "INV-OMICRON-022",
+          "date": "2025-09-15",
+          "quantity_kg": 67414,
+          "value_usd": 19550.06
+        }
+      ],
+      "aggregate_quantity_kg": 244462,
+      "aggregate_value_usd": 70893.98,
+      "quantity_tolerance_ceiling_kg": 275000,
+      "value_tolerance_ceiling_usd": 79750,
+      "remaining_quantity_kg": 5538,
+      "remaining_value_usd": 1606.02,
+      "status": "within_10pct_tolerance"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-6101",
+      "severity": "critical",
+      "category": "same_invoice_number_different_lc_quantity_value_date",
+      "status": "invoice021_two_packets_distinct_lc_and_document_values",
+      "claim": "Invoice number TOGE/021/2025-26 appears in two separate customs packets under two different LC identifiers. Version A under LC 0000181225010509 dated 10-Sep reports 75,024 kg/USD 21,756.96, truck receipt 225115. Version B under LC 086325011481 dated 11-Sep reports 177,048 kg/USD 51,343.92, with different LC/correction packet and a different document set. The packets cannot be safely treated as one record or both accepted without the signed final invoices, truck receipts, bank drawing ledger and amendment/replacement history.",
+      "action": "RESOLVE_INVOICE021_VERSION_AND_LC_ASSIGNMENT_FROM_SIGNED_ORIGINALS_AND_BANK_DRAWING_LEDGER"
+    },
+    {
+      "id": "F-6102",
+      "severity": "high",
+      "category": "lc0509_cumulative_drawings_depend_on_invoice021_version",
+      "status": "group_total_exceeds_tolerance_if_versionA_counted",
+      "claim": "LC 0509 invoice records 019, 020, 021-A and 023 aggregate 342,740 kg/USD 99,394.60, exceeding its +10% ceilings 275,000 kg/USD 79,750 by 67,740 kg/USD 19,644.60. If invoice 021-A is a superseded/duplicate version and only 019,020,023 are counted, the LC group is 267,716 kg/USD 77,737.64, within tolerance. This is a strong version/credit assignment conflict; no final overdraw conclusion until 021's status is resolved.",
+      "action": "DO_NOT_FINALIZE_LC0509_UTILIZATION_WITHOUT_INVOICE021_SUPERSESSION_DECISION"
+    },
+    {
+      "id": "F-6103",
+      "severity": "informational",
+      "category": "lc1481_cumulative_utilization",
+      "status": "invoice021B_and_022_within_tolerance",
+      "claim": "LC 1481's invoice 021-B and 022 total 244,462 kg/USD 70,893.98 against 250,000 kg/USD 72,500, leaving 5,538 kg/USD 1,606.02; aggregate is within stated +10% tolerance.",
+      "action": "RETAIN_LC1481_GROUP_BUT_LINK_INVOICE021_IDENTITY_CONFLICT"
+    },
+    {
+      "id": "F-6104",
+      "severity": "medium",
+      "category": "distinct_truck_receipt_ids",
+      "status": "invoice021A_and_023_have_separate_truck_receipts",
+      "claim": "Invoice 021-A under LC 0509 references truck receipt 225115, while invoice 023 under the same LC references truck receipt 225117; same quantity/value alone does not prove duplicate shipment. Preserve truck receipt identity and final signed document versions.",
+      "action": "USE_TRUCK_RECEIPT_AND_BANK_DRAWING_IDENTIFIERS_FOR_DEDUPLICATION"
+    }
+  ],
+  "scope": "Reviewed two bank-issued LC packets and six invoice email records in Sep 2025. The same invoice number 021 appears under LC 0509 as 75,024 kg/USD 21,756.96 and under LC 1481 as 177,048 kg/USD 51,343.92. LC 0509's aggregate is above tolerance if both its 021-A and 023 are counted, but within tolerance without 021-A; LC 1481's 021-B plus 022 is within tolerance. This is unresolved invoice version/credit assignment, not proof of duplicate fraud or final LC overdraw. Signed invoice originals, amendments and bank drawing ledgers are needed.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
