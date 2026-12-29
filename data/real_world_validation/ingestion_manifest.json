@@ -495,12 +495,11 @@
         "proforma_invoice",
         "truck_receipt"
       ],
-      "status": "invoice_and_MT700_reviewed; invoice arithmetic and reviewed LC fields reconcile; packing-list OCR has two candidate identity mismatches pending visual adjudication; truck receipt attachment present but content not verified; LC-required certificates and insurance shipment advice not observed in retrieved packet",
+      "status": "invoice_MT700_packing_list_and_truck_receipt_visually_reviewed; invoice arithmetic and LC fields reconcile; packing-list OCR mismatches were false positives; attached truck receipt is NON-NEGOTIABLE COPY and does not establish full clean negotiable set; other LC-required certificates and shipment advice not observed in retrieved packet",
       "public_case": "cases/rwd_exim_024_redacted.json",
       "open_items": [
-        "visually inspect packing-list LC reference and buyer BIN against source scan",
-        "visually inspect truck receipt endorsement, negotiability, consignee, LC reference and freight status",
-        "search related mailbox threads for insurance shipment advice and LC-required certificates",
+        "obtain full clean truck receipt set and bank presentation evidence",
+        "search related mailbox threads for insurance shipment advice and all LC-required certificates",
         "reconstruct cumulative export authorization usage across linked shipments",
         "obtain independent domain reviewer adjudication"
       ]
