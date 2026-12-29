@@ -47,3 +47,6 @@ DGFT authenticity verification is available through the official UDIN service. T
 
 
 - `rwd_exim_007_redacted.json`: Two December 2021 Bangladeshi jute-bag import lots. Invoice, packing list, truck challan, SAFTA certificate, Bangladesh export entry and Indian Bill of Entry agree on each lot's quantity, gross/net weights and invoice value. Government jute laboratory oil-content reports are lot-specific (1.92% and 1.86% dry basis). Invoice/SAFTA HS code and Indian customs CTH differ in granularity and are flagged for classification review—not called misclassification. Customs payment and final out-of-charge evidence remain unresolved.
+
+
+- `rwd_exim_008_redacted.json`: November 2021 wheat-bran shipments 153D and 153E, plus a separate 153C record from the RODTEP list. Invoice 153D's five-vehicle checklist is 15 kg above the invoice gross weight; 153E's two-vehicle checklist reconciles. The email subject says 153C while its attached PDF is 153E, and the RODTEP list independently identifies 153C under another shipping bill. The RODTEP pending status is preserved as a 20-Dec-2021 snapshot only.
