@@ -137,11 +137,31 @@
         "locate invoice 005 shipping bill and LEO",
         "locate Bangladesh customs-passed import invoice evidence"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-007",
+      "period": "2021-12",
+      "document_count": 12,
+      "document_types": [
+        "two_commercial_invoices_and_packing_lists",
+        "two_truck_challans",
+        "two_SAFTA_certificates_of_origin",
+        "two_government_jute_oil_content_test_reports",
+        "two_Bangladesh_export_entries",
+        "two_Indian_customs_bills_of_entry"
+      ],
+      "status": "two_import_lots_cross_document_reconciled; tariff_code_crosswalk_and_customs_completion_remain_open",
+      "public_case": "cases/rwd_exim_007_redacted.json",
+      "open_items": [
+        "confirm 63051000 to 63051040 tariff subheading mapping",
+        "obtain customs payment challans and final out-of-charge evidence",
+        "independent customs classification review"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 6,
-    "public_case_tests_added": 6,
+    "public_cases_created": 7,
+    "public_case_tests_added": 7,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -155,5 +175,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Six packets are deeply inspected across 2021–2026; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
+  "status_note": "Seven packets are deeply inspected across 2021–2026; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
 }
