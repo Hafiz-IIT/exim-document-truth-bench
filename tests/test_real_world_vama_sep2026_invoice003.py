@@ -52,7 +52,7 @@ class VamaSep2026Invoice003Tests(unittest.TestCase):
 
     def test_missing_packet_documents_are_not_claimed_absent_globally(self):
         completeness = self.case["reconciliations"]["lc_document_completeness"]
-        self.assertEqual(completeness["status"], "INCOMPLETE_PACKET_RELATIVE_TO_REVIEWED_MT700_REQUIREMENTS")
+        self.assertEqual(completeness["status"], "INCOMPLETE_ORIGINAL_PRESENTATION_EVIDENCE_RELATIVE_TO_REVIEWED_MT700_REQUIREMENTS")
         self.assertIn("NOT_OBSERVED_IN_THIS_PACKET", completeness["certificate_of_origin"])
         self.assertFalse(self.case["label"]["gold_label"])
 
