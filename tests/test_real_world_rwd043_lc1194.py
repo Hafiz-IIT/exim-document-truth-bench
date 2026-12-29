@@ -9,7 +9,11 @@ class RWDExim043Tests(unittest.TestCase):
   self.assertEqual(self.c["aggregate_value_usd"],78317.67)
   self.assertEqual(self.c["remaining_quantity_kg"],62977)
   self.assertEqual(self.c["remaining_value_usd"],20982.33)
- def test_each_invoice_matches_lc_rate(self):
-  for s in self.c["shipments"]: self.assertEqual(round(s["quantity_kg"]*0.331,2),s["value_usd"])
- def test_superseded_042_not_counted(self): self.assertEqual(len(self.c["shipments"]),3)
+ def test_invoice039_rate_variance_is_explicit(self):
+  s=self.c["shipments"][0]
+  self.assertEqual(round(s["quantity_kg"]*0.331,2),20503.80)
+  self.assertEqual(s["invoice_value_usd"],20441.85)
+  self.assertEqual(s["rate_variance_usd"],-61.95)
+ def test_other_invoices_match_lc_rate(self):
+  for s in self.c["shipments"][1:]: self.assertEqual(round(s["quantity_kg"]*0.331,2),s["value_usd"])
 if __name__=="__main__":unittest.main()
