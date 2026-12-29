@@ -15,6 +15,6 @@ class RWDExim037Tests(unittest.TestCase):
   self.assertEqual(self.c["shipment"]["net_weight_kg"],27000)
  def test_bank_charge_rounding_difference_is_one_paise(self):
   x=self.c["payment"]["charge_components_inr"]
-  self.assertEqual(x["component_sum"]-x["gross_minus_net"],0.01)
+  self.assertEqual(round(x["component_sum"]-x["gross_minus_net"],2),0.01)
  def test_not_gold_labelled(self): self.assertFalse(self.c["label"]["gold_label"])
 if __name__=="__main__":unittest.main()
