@@ -42,10 +42,12 @@ class AyazDuplicateInvoice021Tests(unittest.TestCase):
 
     def test_authorization_discrepancy_is_preserved(self):
         auth = self.case["reconciliations"]["authorization_progression"]
-        self.assertAlmostEqual(auth["shipment_A_used_mt_transformed"] + self.case["shipments"][0]["authorization_balance_mt"], 100.0)
-        self.assertAlmostEqual(auth["shipment_B_used_mt_transformed"] + self.case["shipments"][1]["authorization_balance_mt"], 100.0)
-        self.assertAlmostEqual(auth["unexplained_delta_mt_transformed"], 19.5936)
-        self.assertEqual(auth["status"], "PER_INVOICE_ARITHMETIC_PASS; CROSS_INVOICE_USAGE_AND_ISSUE_DATE_CONFLICT_UNRESOLVED")
+        a, b = self.case["shipments"]
+        self.assertAlmostEqual(a["authorization_used_mt"] + a["authorization_balance_mt"], 100.0)
+        self.assertAlmostEqual(b["authorization_used_mt"] + b["authorization_balance_mt"], 100.0)
+        self.assertAlmostEqual(auth["observed_deltas"][0]["difference_mt_transformed"], 19.5936)
+        self.assertTrue(auth["observed_deltas"][0]["issue_date_change"])
+        self.assertFalse(self.case["label"]["gold_label"])
 
 
     def test_extended_authorization_sequence_preserves_version_conflict_and_gaps(self):
