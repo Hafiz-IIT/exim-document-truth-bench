@@ -63,7 +63,7 @@
       "replace goods rate with USD 0.251/kg and freight USD 0.005/kg",
       "add marine insurance addendum reference CIPLC/NB/MC/ADDN-0116/05/2026 dated 18-May-2026"
     ],
-    "amendment_network_status": "SWIFT network ACK not independently shown in the inspected export (message preparation report reviewed)",
+    "amendment_network_status": "message preparation report reviewed; network ACK not included in the inspected packet",
     "pi_original_quantity_kg": 100000,
     "pi_original_amount_usd": 25000,
     "pi_revised_quantity_kg": 100000,
@@ -132,7 +132,7 @@
       "action": "OBTAIN_INSURER_ISSUED_ADDENDUM_AND_MATCH_IT_TO_COVER_NOTE"
     }
   ],
-  "scope": "One 18-May-2026 customs-clearance packet for invoice 002, the bank-issued MT700 ACK, an MT707 amendment preparation report, original and revised PI scans, and a follow-up certificate-of-origin email were reviewed. The amendment changes the rate and credit amount; the revised PI and invoice reconcile. The original MT707's final network delivery/ACK was not independently established from the reviewed preparation report. The truck receipt in the email packet is a non-negotiable copy; final bank presentation and the insurer-issued addendum remain unverified. No final payment or customs-release conclusion.",
+  "scope": "One 18-May-2026 customs-clearance packet for invoice 002, the bank-issued MT700 ACK, an MT707 amendment preparation report, original and revised PI scans, and a follow-up certificate-of-origin email were reviewed. The amendment changes the rate and credit amount; the revised PI and invoice reconcile. The MT707 attachment is a message-preparation report; its final network delivery/ACK was not included in the inspected packet. The truck receipt in the email packet is a non-negotiable copy; final bank presentation and the insurer-issued addendum remain unverified. No final payment or customs-release conclusion.",
   "label": {
     "gold_label": false,
     "status": "provisional_document_supported_not_independently_adjudicated"
