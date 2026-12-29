@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-048",
+  "source_class": "real_operational_2024_bank_issued_lc_pi_two_invoice_near_full_utilization",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-06-06_to_2024-06-22",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700_ACK",
+      "alias": "LC-OMICRON-0236",
+      "date": "2024-06-06",
+      "review": "PDF text extraction and LC field review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-OMICRON-023-23-24-1",
+      "date": "2023-10-12",
+      "review": "attachment reviewed"
+    },
+    {
+      "kind": "invoice_027_email_packet",
+      "alias": "INV-OMICRON-027",
+      "date": "2024-06-08",
+      "review": "full email body and five-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_031_email_packet",
+      "alias": "INV-OMICRON-031",
+      "date": "2024-06-22",
+      "review": "full email body and five-attachment manifest reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD values scaled by 0.1; dates, rates and invoice numbers preserved; parties and LC identifiers pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-OMICRON-0236",
+    "issue_date": "2024-06-06",
+    "network_status": "bank-issued MT700 PDF in packet",
+    "amount_usd": 50250,
+    "quantity_kg": 150000,
+    "goods_rate_usd_per_kg": 0.33,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.335,
+    "partial_shipments_allowed": true,
+    "latest_shipment": "2024-08-15",
+    "pi_alias": "PI-OMICRON-023-23-24-1",
+    "pi_date": "2023-10-12",
+    "pi_quantity_kg": 150000,
+    "pi_goods_value_usd": 49500,
+    "pi_freight_usd": 750,
+    "pi_total_usd": 50250
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-OMICRON-027",
+      "date": "2024-06-08",
+      "quantity_kg": 72002,
+      "value_usd": 24120.67
+    },
+    {
+      "invoice_alias": "INV-OMICRON-031",
+      "date": "2024-06-22",
+      "quantity_kg": 75000,
+      "value_usd": 25125
+    }
+  ],
+  "aggregate_quantity_kg": 147002,
+  "aggregate_value_usd": 49245.67,
+  "remaining_quantity_kg": 2998,
+  "remaining_value_usd": 1004.33,
+  "reconciliation": {
+    "quantity": "72,002 + 75,000 = 147,002 kg against 150,000 kg LC/PI; 2,998 kg remains.",
+    "value": "USD 24,120.67 + USD 25,125 = USD 49,245.67 against USD 50,250; USD 1,004.33 remains.",
+    "pricing": "Both invoice values reconcile at USD 0.330/kg goods plus USD 0.005/kg freight."
+  },
+  "findings": [
+    {
+      "id": "F-4801",
+      "severity": "informational",
+      "category": "cumulative_lc_pi_partial_shipment_reconciliation",
+      "status": "near_full_utilization_reconciled",
+      "claim": "Two invoice records total 147,002 kg/USD 49,245.67 against bank-issued LC and PI 150,000 kg/USD 50,250, leaving 2,998 kg/USD 1,004.33. Both invoices reconcile to USD 0.335/kg combined goods and freight.",
+      "action": "RETAIN_AS_NEAR_FULL_CREDIT_UTILIZATION_CONTROL"
+    },
+    {
+      "id": "F-4802",
+      "severity": "medium",
+      "category": "final_bank_presentation_scope",
+      "status": "not_adjudicated",
+      "claim": "The customs email packets list invoice, packing list, truck receipt, LC and PI. Final original document presentation, bank negotiation and any later amendments were not reviewed.",
+      "action": "VERIFY_FINAL_PRESENTATION_AND_DRAWING_LEDGER"
+    }
+  ],
+  "scope": "Reviewed bank-issued MT700, PI /1 and invoice 027/031 customs email packets. Credit permits partial shipments and specifies 150,000 kg/USD 50,250. The two invoice records reconcile cumulatively and leave a small balance. No final bank negotiation or customs release is asserted.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
