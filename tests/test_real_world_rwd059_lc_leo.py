@@ -15,5 +15,5 @@ class RWDExim059Tests(unittest.TestCase):
   self.assertEqual(s["quantity_kg"],149850)
   self.assertEqual(s["invoice_value_usd"],46453.50)
  def test_invoice015_split_is_not_inferred(self):
-  self.assertIn("not in the inspected",self.c["findings"][1]["claim"])
+  self.assertIn("did not contain a clean commercial invoice",self.c["findings"][1]["claim"])
 if __name__=="__main__":unittest.main()
