@@ -520,14 +520,15 @@
         "shipment_B_MT700",
         "shipment_B_MT799_correction"
       ],
-      "status": "two adjacent-day AYAZ shipment packets visually reviewed; both use invoice TOGE/021/2025-26 and truck receipt 225115 despite different dates, quantities, values, LCs and banks; both attached receipts are NON-NEGOTIABLE COPY; per-invoice authorization arithmetic passes but printed issue dates and cross-invoice usage progression conflict",
+      "status": "two adjacent-day AYAZ shipment packets visually reviewed; both use invoice TOGE/021/2025-26 and truck receipt 225115 despite different dates, quantities, values, LCs and banks; both attached receipts are NON-NEGOTIABLE COPY; per-invoice authorization arithmetic passes but printed issue dates and cross-invoice usage progression conflict; extended invoice 024–027 authorization sequence reviewed: invoice 021-B uses 64.0700 transformed MT then invoice 024 regresses to 55.7627 with different printed authorization issue date; invoice 024→025 leaves 0.4551 transformed MT unexplained; 025→026 and 026→027 reconcile exactly",
       "public_case": "cases/rwd_exim_025_redacted.json",
       "open_items": [
         "compare both invoices to original invoice register and issued originals",
         "verify receipt 225115 reuse or correction against transport operator register",
         "obtain original/full truck receipt presentation sets for both LCs",
         "retrieve official DGFT authorization and utilization ledger to resolve printed issue-date and cumulative-usage differences",
-        "obtain independent domain reviewer adjudication"
+        "obtain independent domain reviewer adjudication",
+        "reconcile authorization version/date conflict and 0.4551 transformed MT gap across invoice 021-B and invoices 024–027 against official DGFT records"
       ]
     },
     {
@@ -541,13 +542,14 @@
         "truck_receipt",
         "MT700"
       ],
-      "status": "two invoice versions visually compared; fresh invoice changes freight line by USD 0.01 source value while total remains unchanged and displayed arithmetic reconciles; shipment weights reconcile; attached truck receipt is NON-NEGOTIABLE COPY despite LC original plus three copies requirement",
+      "status": "two invoice versions visually compared; fresh invoice changes freight line by USD 0.01 source value while total remains unchanged and displayed arithmetic reconciles; shipment weights reconcile; attached truck receipt is NON-NEGOTIABLE COPY despite LC original plus three copies requirement; invoice 027 authorization increment from linked invoice 026 is exactly 7.4925 transformed MT; earlier sequence conflicts and gaps remain open in RWD-EXIM-025",
       "public_case": "cases/rwd_exim_026_redacted.json",
       "open_items": [
         "verify which invoice version was actually submitted to negotiating bank",
         "obtain original truck receipt plus three required copies and bank presentation record",
         "reconstruct complete authorization utilization ledger across all linked partial shipments",
-        "obtain independent domain reviewer adjudication"
+        "obtain independent domain reviewer adjudication",
+        "resolve earlier authorization version and ledger gaps documented in RWD-EXIM-025"
       ]
     }
   ],
