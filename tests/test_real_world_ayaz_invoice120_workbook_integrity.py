@@ -21,7 +21,7 @@ class AyazInvoice120WorkbookIntegrityTests(unittest.TestCase):
         self.assertEqual(self.case["workbook_summary"]["lc_tab_credit_alias"], "LC-086324012162")
 
     def test_stale_transport_tabs_are_not_accepted_as_final_receipt(self):
-        self.assertIn("old LC", self.case["observed_internal_conflicts"][1]["assessment"])
+        self.assertIn("stale prior-transaction references", self.case["observed_internal_conflicts"][1]["assessment"])
         self.assertFalse(self.case["label"]["gold_label"])
 
     def test_authorization_usage_progression_is_supported_by_invoice115(self):
