@@ -92,7 +92,7 @@
     "original_latest_shipment_relative_day": 69,
     "amendment_issue_relative_day": 98,
     "amended_latest_shipment_relative_day": 111,
-    "amended_expiry_relative_day": 131,
+    "amended_expiry_relative_day": 132,
     "shipment_document_date_relative_day": 98,
     "note": "Shipment document date is later than the original LC shipment deadline but earlier than the amended deadline. The amendment and shipment documents share a calendar date; exact intraday sequencing is not established by the date-only fields."
   },
@@ -187,7 +187,7 @@
       "amendment_number": 1,
       "issue_relative_day": 98,
       "amended_latest_shipment_relative_day": 111,
-      "amended_expiry_relative_day": 131,
+      "amended_expiry_relative_day": 132,
       "shipment_date_is_within_amended_window": true,
       "shipment_date_is_after_original_latest_date": true
     }
