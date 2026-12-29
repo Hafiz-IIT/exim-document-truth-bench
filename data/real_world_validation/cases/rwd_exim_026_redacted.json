@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-026",
+  "source_class": "real_operational_2025_invoice_reissue_and_decimal_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-10",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice_original_version",
+      "alias": "INV-BETA-027-V1",
+      "date": "2025-10-02",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "commercial_invoice_reissued_version",
+      "alias": "INV-BETA-027-V2",
+      "date": "2025-10-02",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "packing_list",
+      "alias": "PL-BETA-027",
+      "date": "2025-10-02",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "truck_receipt",
+      "alias": "TR-BETA-125",
+      "date": "2025-10-02",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "MT700",
+      "alias": "LC-C",
+      "date": "2025-09-16",
+      "review": "native_text_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD amounts scaled by 0.1; package counts and dates retained. Document and party identifiers replaced by neutral aliases. Public values are transformed, not source values.",
+  "shipment": {
+    "invoice_alias": "INV-BETA-027",
+    "invoice_number": "INV-BETA-027",
+    "invoice_date": "2025-10-02",
+    "lc_alias": "LC-C",
+    "lc_issue_date": "2025-09-16",
+    "lc_amount_usd": 7250,
+    "lc_quantity_kg": 25000,
+    "proforma_alias": "PI-C",
+    "packages": 2025,
+    "bag_net_weight_kg": 3.7,
+    "net_weight_kg": 7492.5,
+    "gross_weight_kg": 7512.75,
+    "goods_rate_usd_per_kg": 0.285,
+    "freight_rate_usd_per_kg": 0.005,
+    "goods_value_usd": 2135.363,
+    "invoice_total_usd": 2172.825,
+    "truck_receipt_alias": "TR-BETA-125",
+    "truck_receipt_date": "2025-10-02",
+    "truck_receipt_form": "NON-NEGOTIABLE COPY",
+    "authorization_alias": "AUTH-B",
+    "authorization_issue_date_printed": "2023-09-07",
+    "authorization_valid_until": "2026-03-07",
+    "authorization_total_mt": 100,
+    "authorization_used_mt": 78.7175,
+    "authorization_balance_mt": 21.2825
+  },
+  "invoice_versions": [
+    {
+      "version": "V1",
+      "freight_usd": 37.463,
+      "invoice_total_usd": 2172.825,
+      "displayed_arithmetic_sum_usd": 2172.826,
+      "arithmetic_difference_usd": 0.001,
+      "source_freight_usd": 374.63
+    },
+    {
+      "version": "V2_FRESH_INVOICE",
+      "freight_usd": 37.462,
+      "invoice_total_usd": 2172.825,
+      "displayed_arithmetic_sum_usd": 2172.825,
+      "arithmetic_difference_usd": 0,
+      "source_freight_usd": 374.62
+    }
+  ],
+  "reconciliations": {
+    "shipment": {
+      "package_count": "2025 × 3.7 kg = 7492.5 kg transformed",
+      "gross_weight": "7512.75 kg transformed; tare difference 20.25 kg transformed",
+      "goods_value": "7492.5 × 0.285 = USD 2135.3625, displayed as USD 2135.363 transformed",
+      "truck_receipt": "Receipt TR-BETA-125 dated 2025-10-02 matches invoice and packing-list shipment identity and weights.",
+      "status": "SHIPMENT_QUANTITY_AND_WEIGHT_RECONCILE"
+    },
+    "invoice_versioning": {
+      "invoice_identity": "Both versions use the same pseudonymized invoice identifier and date.",
+      "freight_line": "Original V1 shows transformed freight USD 37.463; fresh V2 shows USD 37.462.",
+      "total": "Both versions show transformed invoice total USD 2172.825.",
+      "arithmetic": "V1 displayed goods plus freight exceeds the displayed total by USD 0.001 transformed; V2 displayed goods plus freight equals the displayed total.",
+      "interpretation": "The next-day email explicitly says Fresh Invoice. The V2 line-item change resolves the displayed one-cent source-level arithmetic difference while preserving the invoice total. No other invoice field change is observed in the page comparison.",
+      "status": "REISSUE_OBSERVED_MINOR_ARITHMETIC_CORRECTION"
+    },
+    "lc_receipt_form": {
+      "lc_requirement": "MT700 requires one original truck receipt plus three non-negotiable copies, marked freight prepaid and consigned to the issuing bank.",
+      "attached_document": "The inspected truck receipt is marked NON-NEGOTIABLE COPY.",
+      "status": "ORIGINAL_AND_FULL_SET_NOT_ESTABLISHED"
+    },
+    "authorization": {
+      "arithmetic": "78.7175 MT used + 21.2825 MT balance = 100.0000 MT transformed.",
+      "status": "PER_INVOICE_ARITHMETIC_PASS; FULL_CROSS_INVOICE_LEDGER_NOT_RECONSTRUCTED"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-2601",
+      "severity": "low",
+      "category": "invoice_versioning",
+      "status": "corrected_in_reissue",
+      "claim": "Original invoice V1 displays freight USD 37.463 transformed while goods plus freight sum to USD 2172.826 against invoice total USD 2172.825. The fresh invoice V2 changes freight to USD 37.462 and reconciles to the same total.",
+      "action": "PRESERVE_BOTH_VERSIONS_AND_MARK_V2_AS_REISSUED_COPY"
+    },
+    {
+      "id": "F-2602",
+      "severity": "high",
+      "category": "lc_transport_document_form",
+      "status": "non_negotiable_copy",
+      "claim": "The attached truck receipt is marked NON-NEGOTIABLE COPY, while the reviewed MT700 requires one original plus three non-negotiable copies.",
+      "action": "OBTAIN_ORIGINAL_AND_FULL_RECEIPT_SET"
+    },
+    {
+      "id": "F-2603",
+      "severity": "informational",
+      "category": "authorization_ledger",
+      "status": "per_invoice_arithmetic_only",
+      "claim": "The printed used and balance quantities sum to the authorization total, but the complete shipment-by-shipment utilization ledger has not been reconstructed.",
+      "action": "RECONCILE_ALL_LINKED_INVOICES_BEFORE_MAKING_CUMULATIVE_USAGE_CLAIM"
+    }
+  ],
+  "scope": "The 02-Oct-2025 shipment packet includes two versions of the same invoice. A reply the following day says Fresh Invoice and attaches the revised page. Visual comparison shows the freight line changes by USD 0.01 at source scale while the invoice total is unchanged; the revised version reconciles displayed line-item arithmetic. The packing list and truck receipt match shipment identity and weights. The receipt is a non-negotiable copy although the LC requires an original plus three copies. This is a document-versioning case, not evidence of deliberate misconduct.",
+  "checks": {
+    "shipment_arithmetic": "PASS_TRANSFORMED_VALUES",
+    "invoice_V1_arithmetic": "FAILS_BY_0.001_TRANSFORMED_USD",
+    "invoice_V2_arithmetic": "PASS_DISPLAYED_VALUES",
+    "truck_receipt_LC_form": "NOT_ESTABLISHED_NON_NEGOTIABLE_COPY",
+    "authorization_arithmetic": "PASS_PER_INVOICE_ONLY",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "real_source_derived_invoice_reissue_and_LC_receipt_form_case",
+    "adjudication_required": [
+      "verify which invoice version was actually submitted to the negotiating bank",
+      "obtain the original truck receipt plus three required copies and bank presentation record",
+      "reconstruct the complete authorization utilization ledger across all linked partial shipments",
+      "obtain independent domain reviewer adjudication"
+    ]
+  }
+}
