@@ -15,7 +15,7 @@
       "kind": "packing_list",
       "alias": "VE-PL-003",
       "date": "2026-09-16",
-      "review": "OCR_review_visual_adjudication_pending"
+      "review": "visual_page_review"
     },
     {
       "kind": "documentary_credit_MT700_and_network_ACK",
@@ -33,7 +33,7 @@
       "kind": "truck_receipt",
       "alias": "TR-227409",
       "date": "2026-09-16",
-      "review": "attachment_present_text_extraction_unavailable_visual_review_pending"
+      "review": "visual_page_review"
     }
   ],
   "redaction": {
@@ -104,10 +104,10 @@
       "status": "PASS_ON_REVIEWED_FIELDS"
     },
     "invoice_packing": {
-      "invoice_number_date_and_quantity": "OCR text agrees on invoice reference, date, 4893 bags and 22503.3 kg net (transformed).",
-      "lc_reference": "Invoice OCR reads LC-2026-0517; packing-list OCR appears to read a different LC digit. Image-level confirmation is pending.",
-      "buyer_tax_identifier": "Invoice and packing-list OCR differ in one buyer BIN digit group; image-level confirmation is pending.",
-      "status": "PROVISIONAL_OCR_CANDIDATE_CONFLICTS"
+      "invoice_number_date_and_quantity": "Visual review confirms invoice reference, date, 4893 bags and 225033 kg net agree.",
+      "lc_reference": "Visual review confirms packing-list LC 0000181226010517 matches invoice and MT700.",
+      "buyer_tax_identifier": "Visual review confirms buyer BIN 002828366-0205 matches invoice.",
+      "status": "PASS_VISUAL_PAGE_REVIEW"
     },
     "authorization": {
       "arithmetic": "47.5068 MT used + 52.4932 MT balance = 100.0000 MT total transformed.",
@@ -119,13 +119,21 @@
       "mt700_and_ack": "ATTACHED_AND_REVIEWED",
       "invoice_and_packing": "ATTACHED",
       "proforma_invoice": "ATTACHED",
-      "truck_receipt": "ATTACHED_BUT_IMAGE_LEVEL_CONTENT_NOT_VERIFIED",
+      "truck_receipt": "ATTACHED_NON_NEGOTIABLE_COPY; FULL_REQUIRED_SET_NOT_ESTABLISHED",
       "certificate_of_origin": "NOT_OBSERVED_IN_THIS_PACKET",
       "insurance_shipment_advice_copy": "NOT_OBSERVED_IN_THIS_PACKET",
       "phytosanitary_radiation_health_and_fumigation_certificates": "NOT_OBSERVED_IN_THIS_PACKET",
       "iba_approved_operator_and_package_marking_certificates": "NOT_OBSERVED_IN_THIS_PACKET",
       "customs_endorsed_export_application_and_import_arrival_evidence": "NOT_OBSERVED_IN_THIS_PACKET",
-      "status": "INCOMPLETE_PACKET_RELATIVE_TO_REVIEWED_MT700_REQUIREMENTS"
+      "status": "INCOMPLETE_ORIGINAL_PRESENTATION_EVIDENCE_RELATIVE_TO_REVIEWED_MT700_REQUIREMENTS"
+    },
+    "transport_receipt": {
+      "receipt_number_and_date": "Truck receipt 227409 dated 16-Sep-2026 matches invoice reference.",
+      "consignee": "Visually states to the order of the issuing bank and includes applicant details.",
+      "shipment_fields": "Commodity, 4893 packages, 225033 kg net, 225522.30 kg gross, LC reference, import permit and insurance cover-note references are present.",
+      "document_form": "Document is visibly marked NON-NEGOTIABLE COPY.",
+      "lc_comparison": "MT700 requires a full set of clean truck receipts drawn or endorsed to the order of the issuing bank. The attached non-negotiable copy does not establish that the required full negotiable set was presented.",
+      "status": "CONTENT_REVIEWED_NON_NEGOTIABLE_COPY"
     }
   },
   "findings": [
@@ -139,45 +147,44 @@
     },
     {
       "id": "F-2402",
-      "severity": "medium",
+      "severity": "informational",
       "category": "invoice_packing_cross_reference",
-      "status": "ocr_candidate_conflict",
-      "claim": "OCR text appears to show a different LC reference digit and a different buyer BIN digit group on the packing list compared with the invoice and MT700. The scan images require visual adjudication before treating either as a document defect.",
-      "action": "VISUALLY_VERIFY_PACKING_LIST_LC_AND_BUYER_BIN"
+      "status": "visually_confirmed_match",
+      "claim": "Visual review confirms the packing-list LC reference and buyer BIN match the invoice and MT700. OCR had produced false candidate mismatches.",
+      "action": "RETAIN_AS_VISUALLY_VERIFIED_CROSS_DOCUMENT_MATCH"
     },
     {
       "id": "F-2403",
       "severity": "high",
       "category": "lc_document_completeness",
       "status": "not_observed_in_packet",
-      "claim": "The reviewed MT700 requires multiple original/certified documents and a copy of shipment advice to the insurer/applicant; those items were not present in the retrieved customs-clearance packet.",
+      "claim": "The reviewed MT700 requires a certificate of origin, insurance shipment advice, phytosanitary, radiation, health and fumigation certificates, IBA-approved operator evidence, package-marking certificates and customs evidence; these items were not present in the retrieved customs-clearance packet.",
       "action": "SEARCH_MAILBOX_FOR_FULL_NEGOTIATION_SET_AND_SHIPMENT_ADVICE"
     },
     {
       "id": "F-2404",
-      "severity": "medium",
-      "category": "transport_receipt_verification",
-      "status": "attachment_present_not_content_verified",
-      "claim": "A truck receipt attachment is present and the invoice references it, but text extraction did not expose its contents; negotiability, consignee endorsement and LC-required fields remain unverified.",
-      "action": "VISUALLY_INSPECT_TRUCK_RECEIPT_AND_COMPARE_TO_MT700"
+      "severity": "high",
+      "category": "transport_receipt_document_form",
+      "status": "non_negotiable_copy",
+      "claim": "The attached truck receipt 227409 matches the shipment identity and key weights but is visibly marked NON-NEGOTIABLE COPY. The MT700 requires a full set of clean truck receipts drawn or endorsed to the issuing bank; the required original/full set is not established by this copy.",
+      "action": "LOCATE_FULL_CLEAN_TRUCK_RECEIPT_SET_AND_VERIFY_BANK_PRESENTATION"
     }
   ],
-  "scope": "The 16-Sep-2026 VAMA invoice 003 packet contains a one-page commercial invoice, one-page packing list, five-page SWIFT MT700 network ACK, proforma invoice and truck receipt. Invoice and MT700 agree on the principal commodity, HS code, rates, LC identity, shipment timing and declared shipment quantity. OCR raises possible LC-reference and buyer-BIN mismatches in the packing list; both remain unconfirmed pending visual review. Several MT700-required certificates and shipment advice were not observed in this packet, which does not prove they are absent elsewhere.",
+  "scope": "The 16-Sep-2026 VAMA invoice 003 packet contains a one-page commercial invoice, one-page packing list, five-page SWIFT MT700 network ACK, proforma invoice and truck receipt. Visual review confirms the invoice/packing LC reference and buyer BIN match. Invoice and MT700 agree on principal commodity, HS code, rates, LC identity, shipment timing and quantity. The attached truck receipt 227409 matches shipment fields but is marked NON-NEGOTIABLE COPY; the LC requires a full set of clean receipts drawn or endorsed to the issuing bank. Several other MT700-required certificates and shipment advice were not present in the retrieved customs-clearance packet, which does not prove they are absent elsewhere.",
   "checks": {
     "invoice_arithmetic": "PASS_TRANSFORMED_VALUES",
     "invoice_MT700_reviewed_fields": "PASS",
-    "invoice_packing_OCR_consistency": "PENDING_VISUAL_ADJUDICATION",
+    "invoice_packing_OCR_consistency": "PASS_VISUAL_REVIEW_CONFIRMED_OCR_FALSE_POSITIVES",
     "authorization_arithmetic": "PASS_CUMULATIVE_USAGE_NOT_RECONSTRUCTED",
-    "truck_receipt_terms": "NOT_VERIFIED_ATTACHMENT_PRESENT",
+    "truck_receipt_terms": "REVIEWED_NON_NEGOTIABLE_COPY_FULL_SET_NOT_ESTABLISHED",
     "LC_document_completeness": "INCOMPLETE_IN_RETRIEVED_PACKET",
     "overall_documentary_compliance": "NOT_DETERMINED"
   },
   "label": {
     "gold_label": false,
-    "provisional_status": "real_source_derived_packet_reconciliation_with_OCR_candidate_conflicts_and_missing_packet_evidence",
+    "provisional_status": "real_source_derived_packet_reconciliation_with_non_negotiable_receipt_and_incomplete_LC_presentation_evidence",
     "adjudication_required": [
-      "visually inspect packing-list LC reference and buyer BIN against source scan",
-      "visually inspect truck receipt for endorsement, negotiability, consignee, LC reference and freight status",
+      "obtain full clean truck receipt set and bank presentation evidence",
       "search related mailbox threads for insurance shipment advice and all LC-required certificates",
       "reconstruct cumulative export authorization usage across linked shipments",
       "obtain independent domain reviewer adjudication"
