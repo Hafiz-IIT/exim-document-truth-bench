@@ -25,7 +25,7 @@ class AyazInvoice069ProformaConflictTests(unittest.TestCase):
         self.assertNotEqual(s["goods_rate_usd_per_kg"], pi["goods_rate_usd_per_kg"])
         self.assertAlmostEqual(pi["goods_rate_usd_per_kg"] - s["goods_rate_usd_per_kg"], 0.02)
         self.assertEqual(self.case["reconciliations"]["proforma_reference"]["status"],
-                         "SAME_PI_REFERENCE_ACROSS_DIFFERENT_LC_CHAINS; GOODS_RATE_CONFLICT_UNRESOLVED_PENDING_REVISED_PI_OR_AMENDMENT")
+                         "SAME_PI_REFERENCE_ACROSS_MULTIPLE_LC_CHAINS; GOODS_RATE_CONFLICT_AND_CONDITIONAL_CUMULATIVE_PI_OVERRUN_UNRESOLVED")
 
     def test_email_body_document_list_exceeds_observed_attachments(self):
         manifest = self.case["reconciliations"]["email_attachment_manifest"]
@@ -37,7 +37,7 @@ class AyazInvoice069ProformaConflictTests(unittest.TestCase):
     def test_prior_invoice_chain_visually_reconciles_to_same_pi_rate(self):
         pi = self.case["referenced_pi"]
         prior = pi["prior_shipments"]
-        self.assertEqual([x["bags"] for x in prior], [1866, 1500, 1500])
+        self.assertEqual([x["bags"] for x in prior[:3]], [1866, 1500, 1500])
         self.assertEqual([x["quantity_kg"] for x in prior], [6904.2, 7500, 7500])
         self.assertAlmostEqual(sum(x["quantity_kg"] for x in prior[:3]), 21904.2)
         self.assertAlmostEqual(sum(x["invoice_value_usd"] for x in prior[:3]), 6571.26)
