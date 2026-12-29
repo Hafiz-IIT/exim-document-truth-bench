@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-037",
+  "source_class": "real_operational_2025_yellow_peas_bran_contract_pi_mt103_invoice_and_bank_realisation_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-06-03_to_2025-06-26",
+  "source_documents": [
+    {
+      "kind": "signed_export_contract",
+      "alias": "CONTRACT-MU-007",
+      "date": "2025-06-03",
+      "review": "both_pages_visually_reviewed"
+    },
+    {
+      "kind": "buyer_accepted_proforma_invoice",
+      "alias": "PI-MU-007",
+      "date": "2025-06-03",
+      "review": "page_image_visually_reviewed_with_buyer_acceptance_stamp"
+    },
+    {
+      "kind": "bank_SWIFT_FIN103_customer_credit_transfer_ACK",
+      "alias": "TT-MU-007",
+      "date": "2025-06-19",
+      "review": "page_image_visually_reviewed"
+    },
+    {
+      "kind": "commercial_invoice",
+      "alias": "INV-MU-006",
+      "date": "2025-06-26",
+      "review": "page_image_visually_reviewed"
+    },
+    {
+      "kind": "packing_list",
+      "alias": "PL-MU-006",
+      "date": "2025-06-26",
+      "review": "page_image_visually_reviewed"
+    },
+    {
+      "kind": "truck_receipt_copy",
+      "alias": "TR-MU-006",
+      "date": "2025-06-26",
+      "review": "page_image_visually_reviewed"
+    },
+    {
+      "kind": "bank_inward_remittance_transaction_advice",
+      "alias": "BANK-MU-007",
+      "date": "2025-06-23",
+      "review": "native_text_extraction"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD amounts are scaled by 0.1 in public fixture; dates, rates, package counts and bank advice arithmetic are preserved. Parties and references are pseudonymized.",
+  "contract": {
+    "contract_alias": "CONTRACT-MU-007",
+    "date": "2025-06-03",
+    "product": "YELLOW PEAS BRAN (NON-SEED)",
+    "quantity_kg": 27000,
+    "quantity_mt": 27,
+    "unit_price_usd_per_mt": 365,
+    "total_contract_value_usd": 9855,
+    "payment_terms": "100% advance via TT",
+    "delivery": "CPT Bhомra Port by road",
+    "shipment_period_days": 45,
+    "signatures": "exporter_and_buyer_signatures_visually_present"
+  },
+  "pi": {
+    "pi_alias": "PI-MU-007",
+    "date": "2025-06-03",
+    "quantity_kg": 27000,
+    "goods_rate_usd_per_kg": 0.36,
+    "freight_rate_usd_per_kg": 0.005,
+    "goods_value_usd": 9720,
+    "freight_usd": 135,
+    "total_usd": 9855,
+    "buyer_acceptance": "buyer signature/stamp visually present"
+  },
+  "payment": {
+    "tt_reference": "0000181225150003",
+    "tt_date": "2025-06-19",
+    "swift_message": "FIN103 customer credit transfer",
+    "network_status": "network ACK visible",
+    "sender_alias": "BUYER-MU",
+    "beneficiary_alias": "EXPORTER-MU",
+    "currency": "USD",
+    "amount_usd": 9855,
+    "bank_credit_advice_date": "2025-06-23",
+    "bank_reference": "0153FIR2500701",
+    "bank_transaction_id": "S958522",
+    "realisation_amount_usd": 9855,
+    "fx_rate_inr_per_usd": 86.6595,
+    "gross_inr": 854029.37,
+    "bank_and_tax_charges_inr": 1212.63,
+    "net_inr_credit": 852816.74,
+    "arithmetic": "854,029.37 - 1,212.63 = 852,816.74"
+  },
+  "shipment": {
+    "invoice_alias": "INV-MU-006",
+    "date": "2025-06-26",
+    "quantity_kg": 27000,
+    "bags": 1567,
+    "bag_breakdown": [
+      {
+        "bags": 875,
+        "bag_weight_kg": 19,
+        "net_kg": 16625
+      },
+      {
+        "bags": 691,
+        "bag_weight_kg": 15,
+        "net_kg": 10365
+      },
+      {
+        "bags": 1,
+        "bag_weight_kg": 10,
+        "net_kg": 10
+      }
+    ],
+    "net_weight_kg": 27000,
+    "gross_weight_kg": 27156.7,
+    "goods_rate_usd_per_kg": 0.36,
+    "freight_rate_usd_per_kg": 0.005,
+    "goods_value_usd": 9720,
+    "freight_usd": 135,
+    "total_invoice_usd": 9855,
+    "truck_receipt_alias": "TR-MU-006",
+    "truck_receipt_number": "225111",
+    "truck_receipt_date": "2025-06-26",
+    "truck_receipt_copy_marked_non_negotiable": true
+  },
+  "reconciliation": {
+    "contract_value_usd": 9855,
+    "pi_value_usd": 9855,
+    "tt_amount_usd": 9855,
+    "invoice_value_usd": 9855,
+    "contract_quantity_kg": 27000,
+    "pi_quantity_kg": 27000,
+    "invoice_quantity_kg": 27000,
+    "quantity_arithmetic": "875×19 + 691×15 + 1×10 = 27,000 kg",
+    "invoice_arithmetic": "27,000×0.360 = USD 9,720; 27,000×0.005 = USD 135; total USD 9,855",
+    "payment_chain": "signed contract -> buyer-accepted PI -> bank-ACKed MT103 TT USD 9,855 -> bank inward-remittance realisation USD 9,855 -> invoice USD 9,855"
+  },
+  "findings": [
+    {
+      "id": "F-3701",
+      "severity": "informational",
+      "category": "contract_pi_invoice_payment_reconciliation",
+      "status": "cross_source_values_reconcile",
+      "claim": "The signed contract and buyer-accepted PI specify 27 MT of yellow peas bran at USD 365/MT, total USD 9,855, with 100% advance TT. The bank-ACKed MT103 shows USD 9,855; the bank inward-remittance advice records USD 9,855 realisation; the invoice total is USD 9,855. The payment chain reconciles across commercial, bank-transfer and bank-realisation records.",
+      "action": "RETAIN_AS_POSITIVE_PAYMENT_PROVENANCE_CONTROL_CASE"
+    },
+    {
+      "id": "F-3702",
+      "severity": "informational",
+      "category": "invoice_packing_arithmetic",
+      "status": "reconciled",
+      "claim": "The invoice and packing list agree on 27,000 kg. The package breakdown 875×19 kg + 691×15 kg + 1×10 kg equals 27,000 kg; gross weight 27,156.70 kg is shown consistently.",
+      "action": "RETAIN_AS_WEIGHT_AND_PACKAGE_ARITHMETIC_CONTROL"
+    },
+    {
+      "id": "F-3703",
+      "severity": "informational",
+      "category": "bank_fx_and_fee_reconciliation",
+      "status": "bank_advice_arithmetic_reconciles",
+      "claim": "The bank inward-remittance advice records USD 9,855 at INR 86.6595, gross INR 854,029.37, total bank/tax charges INR 1,212.63 and net INR credit INR 852,816.74; gross less charges equals net credit.",
+      "action": "RETAIN_BANK_ADVICE_AS_SEPARATE_FX_AND_FEE_EVIDENCE"
+    },
+    {
+      "id": "F-3704",
+      "severity": "medium",
+      "category": "truck_receipt_copy_scope",
+      "status": "nonnegotiable_copy_in_customs_packet",
+      "claim": "The truck receipt in the customs packet is marked NON-NEGOTIABLE COPY. The contract/email evidence establishes shipment paperwork but not the final bank document presentation set.",
+      "action": "VERIFY_ORIGINAL_TRUCK_RECEIPT_IF_REQUIRED_FOR_ANY_SEPARATE_BANK_PRESENTATION"
+    }
+  ],
+  "scope": "The review covers a signed two-page export contract, buyer-accepted PI, bank-ACKed SWIFT MT103 transfer, commercial invoice, packing list, non-negotiable truck receipt copy and bank inward-remittance advice. The full USD 9,855 commercial value is supported by both transfer and bank realisation records; INR conversion/charges also reconcile. Package and weight arithmetic reconcile. This is strong source-backed payment and document consistency evidence, but not independent adjudication or proof of destination customs release.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
