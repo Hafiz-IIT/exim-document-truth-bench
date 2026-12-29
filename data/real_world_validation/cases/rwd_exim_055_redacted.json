@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-055",
+  "source_class": "real_operational_2025_lc_010561_three_partial_shipments_near_quantity_tolerance_ceiling",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-04-08_to_2025-05-03",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-OMICRON-0561",
+      "date": "2025-04-08",
+      "review": "PDF text extraction and LC field review"
+    },
+    {
+      "kind": "LC_correction_message",
+      "alias": "CORR-OMICRON-0561",
+      "date": "2025-04-09",
+      "review": "attachment listed in invoice packets; full correction text not yet parsed"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-OMICRON-005-24-25-2",
+      "date": "2024-10-19",
+      "review": "attachment reviewed"
+    },
+    {
+      "kind": "invoice_004_email_packet",
+      "alias": "INV-OMICRON-004",
+      "date": "2025-04-14",
+      "review": "full email body and six-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_005_email_packet",
+      "alias": "INV-OMICRON-005",
+      "date": "2025-04-15",
+      "review": "full email body and six-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_016_email_packet",
+      "alias": "INV-OMICRON-016",
+      "date": "2025-05-03",
+      "review": "full email body and ten-attachment manifest reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD amounts scaled by 0.1; rates, dates and invoice numbers preserved; parties and LC identifiers pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-OMICRON-0561",
+    "issue_date": "2025-04-08",
+    "network_status": "bank-issued MT700 PDF in packet",
+    "amount_usd": 65000,
+    "quantity_kg": 200000,
+    "goods_rate_usd_per_kg": 0.32,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.325,
+    "partial_shipments_allowed": true,
+    "quantity_value_tolerance_percent": 10,
+    "latest_shipment": "2025-06-15",
+    "pi_alias": "PI-OMICRON-005-24-25-2",
+    "pi_date": "2024-10-19",
+    "pi_quantity_kg": 200000,
+    "pi_goods_value_usd": 64000,
+    "pi_freight_usd": 1000,
+    "pi_total_usd": 65000
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-OMICRON-004",
+      "date": "2025-04-14",
+      "quantity_kg": 96052,
+      "value_usd": 31216.9
+    },
+    {
+      "invoice_alias": "INV-OMICRON-005",
+      "date": "2025-04-15",
+      "quantity_kg": 50024,
+      "value_usd": 16257.8
+    },
+    {
+      "invoice_alias": "INV-OMICRON-016",
+      "date": "2025-05-03",
+      "quantity_kg": 73889,
+      "value_usd": 24013.92
+    }
+  ],
+  "aggregate_quantity_kg": 219965,
+  "aggregate_value_usd": 65488.62,
+  "quantity_tolerance_ceiling_kg": 220000,
+  "value_tolerance_ceiling_usd": 71500,
+  "remaining_to_tolerance_quantity_kg": 35,
+  "remaining_to_tolerance_value_usd": 6011.38,
+  "reconciliation": {
+    "quantity": "96,052 + 50,024 + 73,889 = 219,965 kg against 200,000 kg base; +10% ceiling 220,000 kg; only 35 kg remains before the ceiling.",
+    "value": "USD 31,216.90 + USD 16,257.80 + USD 24,013.92 = USD 65,488.62 against USD 65,000 base; +10% ceiling USD 71,500; USD 6,011.38 remains.",
+    "pricing": "All three invoice values reconcile at USD 0.320/kg FCA goods plus USD 0.005/kg freight = USD 0.325/kg total."
+  },
+  "findings": [
+    {
+      "id": "F-5501",
+      "severity": "high",
+      "category": "cumulative_quantity_near_tolerance_ceiling",
+      "status": "within_10pct_tolerance_with_35kg_headroom",
+      "claim": "The MT700 specifies 200,000 kg/USD 65,000 and allows ±10% quantity/value tolerance. Three invoices total 219,965 kg/USD 65,488.62, within +10% ceilings 220,000 kg/USD 71,500, but only 35 kg remains on the quantity ceiling. This is not an overrun under the reviewed tolerance; the complete drawing ledger is critical.",
+      "action": "VERIFY_ALL_DRAWINGS_AND_ANY_OTHER_SHIPMENTS_BEFORE_CONFIRMING_FINAL_QUANTITY"
+    },
+    {
+      "id": "F-5502",
+      "severity": "medium",
+      "category": "lc_correction_message_and_document_checklist",
+      "status": "correction_attached_in_email_packets_but_not_fully_field_extracted",
+      "claim": "Invoice 004, 005 and 016 packets reference LC correction message dated 09-Apr-2025. Invoice 016's ten-attachment manifest includes phytosanitary, radiation, health and fumigation certificates in addition to core documents, while earlier packets list fewer attachments. The correction text and complete bank presentation are not yet fully adjudicated.",
+      "action": "EXTRACT_CORRECTION_FIELDS_AND_MAP_REQUIRED_CERTIFICATES_TO_FINAL_PRESENTATION"
+    }
+  ],
+  "scope": "Reviewed bank-issued MT700 LC 086325010561, PI /2 and invoice email packets 004, 005 and 016. LC base 200,000 kg/USD 65,000 at USD 0.320/kg goods plus USD 0.005/kg freight; ±10% tolerance applies. Three invoices total 219,965 kg/USD 65,488.62, inside tolerance with only 35 kg quantity headroom. The correction message is listed and certificates appear in the later packet; full correction and final bank presentation still require review.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
