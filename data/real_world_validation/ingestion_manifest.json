@@ -555,16 +555,22 @@
     {
       "case_id": "RWD-EXIM-027",
       "period": "2024-08_to_2024-10",
-      "document_count": 6,
+      "document_count": 12,
       "document_types": [
         "invoice_069",
         "packing_list_069",
         "truck_receipt_069",
         "prior_documentary_credit_MT700",
         "proforma_invoice_009_3",
-        "prior_invoices_061_063_email_records"
+        "prior_invoices_061_063_email_records",
+        "prior_invoice_061",
+        "prior_packing_list_061",
+        "prior_invoice_062",
+        "prior_packing_list_062",
+        "prior_invoice_063",
+        "prior_packing_list_063"
       ],
-      "status": "invoice_069_and_packing_list reconcile on 1,351 bags, 49,987kg net, 50,122.10kg gross and USD13,996.36; same PI reference is present in prior LC chain at goods rate USD0.295/kg while invoice 069 shows USD0.275/kg; invoice 069 cites a different LC not attached; email body lists five document types but only three attachments are present",
+      "status": "invoice_069 and packing list reconcile; three prior invoice/packing pairs visually reviewed and all cite same PI/LC at goods rate 0.295/kg plus freight 0.005/kg; invoice 069 cites same PI/date but goods rate 0.275/kg and a different LC; invoice-069 email body lists five document types but only three attachments are present",
       "public_case": "cases/rwd_exim_027_redacted.json",
       "open_items": [
         "obtain LC 086324011613 MT700 and amendments",
