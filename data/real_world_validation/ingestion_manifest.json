@@ -1228,15 +1228,38 @@
         "bank negotiation proof",
         "human adjudication of historical license statement row matching"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-061",
+      "period": "2025-09-08_to_2025-09-16",
+      "document_count": 9,
+      "document_types": [
+        "LC0509_MT700",
+        "PI042_1",
+        "invoice019_packet",
+        "invoice020_packet",
+        "invoice021A_packet_LC0509",
+        "invoice023_packet_LC0509",
+        "LC1481_MT700_and_correction",
+        "invoice021B_packet_LC1481",
+        "invoice022_packet_LC1481"
+      ],
+      "status": "same invoice number TOGE/021/2025-26 appears under two LCs with different quantity/value; LC0509 exceeds +10% ceiling if 021A counted but is within if 021A superseded; LC1481 021B+022 within tolerance",
+      "public_case": "cases/rwd_exim_061_redacted.json",
+      "open_items": [
+        "resolve invoice021 version and LC assignment from signed originals and truck receipts",
+        "complete bank drawing ledgers and LC amendment/replacement history",
+        "independent adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 59,
-    "public_case_tests_added": 59,
+    "public_cases_created": 60,
+    "public_case_tests_added": 60,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "RWD-EXIM-060 three LEO-backed LC utilization and net/gross weight fixture/tests added; CI verification pending.",
-    "github_actions_for_new_commits": "RWD-EXIM-060 added from bank-issued MT700, PI, invoices and three final LEO shipping bills; CI verification pending.",
+    "full_repository_test_suite": "RWD-EXIM-061 same invoice 021 under two LC numbers, conditional LC0509 over-tolerance, and LC1481 reconciliation fixture/tests added; CI verification pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-061 added from two LC PDFs, PI, correction and six invoice email packets including OCR-checked invoice021 commercial invoice and truck receipt IDs; CI verification pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
@@ -1251,5 +1274,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Fifty-nine public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-060). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 60 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Sixty public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-061). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 61 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
