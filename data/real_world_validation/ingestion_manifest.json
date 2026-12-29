@@ -476,11 +476,27 @@
         "verify receipt original/copy requirements against full LC",
         "obtain LEO and competent-authority certificates"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-023",
+      "period": "2023-12",
+      "document_count": 3,
+      "document_types": [
+        "commercial_invoice",
+        "shipping_bill_LEO",
+        "six_vehicle_transport_checklist"
+      ],
+      "status": "invoice and LEO match on 4,050 bags and 150,053 kg gross; six-vehicle allocations sum exactly; LC and amendment are references only, not attached",
+      "public_case": "cases/rwd_exim_023_redacted.json",
+      "open_items": [
+        "obtain LC MT700 and MT707 amendment",
+        "obtain final bank presentation and any required individual truck receipts"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 22,
-    "public_case_tests_added": 22,
+    "public_cases_created": 23,
+    "public_case_tests_added": 23,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -494,5 +510,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Twenty-two source-derived packets registered from 2021–2026. Mix includes positive reconciliations and adversarial mismatches. Cases remain provisional; not all Gmail attachments or complete final bank presentations have been reviewed."
+  "status_note": "Twenty-three source-derived packets registered across 2021–2026. Includes source-backed positive cross-checks, mismatch cases and scope-limited packets. Not all Gmail attachments or full negotiation sets have been reviewed; no gold labels asserted."
 }
