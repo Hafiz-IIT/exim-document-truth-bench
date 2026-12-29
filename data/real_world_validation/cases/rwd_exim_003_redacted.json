@@ -206,7 +206,13 @@
       "authorization_quantity_mt": 200,
       "invoice_claimed_used_quantity_mt": 113.2148,
       "invoice_claimed_balance_mt": 86.7852,
-      "status": "REQUIRES_CURRENT_AUTHORIZATION_OR_EXTENSION"
+      "status": "REQUIRES_CURRENT_AUTHORIZATION_OR_EXTENSION",
+      "udin_present": true,
+      "udin_qr_decoded": true,
+      "udin_resolves_to_official_dgft_download_endpoint": true,
+      "official_electronic_copy_retrieved_and_compared": false,
+      "targeted_mailbox_search_for_post_expiry_extension_found_no_matching_message": true,
+      "note": "The printed 'Signature Not Verified' panel is not a forgery finding. DGFT provides public UDIN verification; the electronic original still needs to be retrieved and compared."
     }
   },
   "findings": [
@@ -268,7 +274,7 @@
       "status": "observed_document_date_conflict",
       "claim": "The inspected DGFT authorization copy states a six-month export validity ending 07/03/2026, while the invoice dated 27/08/2026 asserts the same authorization is valid through 07/09/2026. The attached buyer amendment adds the buyer but does not extend the validity period.",
       "action": "BLOCK_UNTIL_CURRENT_AUTHORIZATION_OR_EXTENSION_IS_VERIFIED",
-      "caveat": "A separate renewal/extension may exist outside the inspected email packet. The PDF's printed signature status is 'Signature Not Verified' and the inspected file contains no embedded PDF digital signature; this is an authenticity limitation, not proof of forgery."
+      "caveat": "A separate renewal/extension may exist outside the inspected packet. The printed panel says 'Signature Not Verified'; the QR code decodes to the official DGFT UDIN download endpoint, but the electronic original was not retrieved and compared here. This is an authenticity/validity gap, not proof of forgery."
     }
   ],
   "checks": {
@@ -297,7 +303,7 @@
       "verify the issuer's legal authority and scope for phytosanitary, radiation and health certificates",
       "locate remaining LC-required documents",
       "reconcile the export authorization usage against all shipments issued under that authorization",
-      "locate a current DGFT authorization or formal extension covering the shipment date; verify the official digital signature/QR record"
+      "retrieve the official electronic DGFT document through its UDIN and compare the validity, amendment history and buyer scope"
     ]
   }
 }
