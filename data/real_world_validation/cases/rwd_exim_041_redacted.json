@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-041",
+  "source_class": "real_operational_2024_two_partial_shipments_lc_pi_near_full_utilization_with_fresh_invoice_packet",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-06-23_to_2024-07-30",
+  "source_documents": [
+    {
+      "kind": "invoice_033_email_packet",
+      "alias": "INV-PI-033",
+      "date": "2024-06-24",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_047_original_email_packet",
+      "alias": "INV-PI-047-ORIG",
+      "date": "2024-07-30",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_047_fresh_email_packet",
+      "alias": "INV-PI-047-FRESH",
+      "date": "2024-07-30",
+      "review": "fresh_email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700_ACK",
+      "alias": "LC-PI-0250",
+      "date": "2024-06-23",
+      "review": "native_text_extraction_from_pdf"
+    },
+    {
+      "kind": "scanned_proforma_invoice",
+      "alias": "PI-PI-023-4",
+      "date": "2023-10-12",
+      "review": "attachment_image_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD amounts are scaled by 0.1; dates and rates preserved; identifiers and parties pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-PI-0250",
+    "issue_date": "2024-06-23",
+    "network_status": "bank SWIFT ACK",
+    "amount_usd": 50250,
+    "quantity_kg": 150000,
+    "goods_rate_usd_per_kg": 0.33,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.335,
+    "partial_shipments_allowed": true,
+    "latest_shipment": "2024-08-01",
+    "pi_alias": "PI-PI-023-4",
+    "pi_date": "2023-10-12",
+    "pi_quantity_kg": 150000,
+    "pi_goods_value_usd": 49500,
+    "pi_freight_usd": 750,
+    "pi_total_usd": 50250
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-PI-033",
+      "date": "2024-06-24",
+      "quantity_kg": 96052,
+      "value_usd": 32177.42
+    },
+    {
+      "invoice_alias": "INV-PI-047",
+      "date": "2024-07-30",
+      "quantity_kg": 50024,
+      "value_usd": 16758.04,
+      "version": "fresh_packet_supersedes_original"
+    }
+  ],
+  "aggregate_quantity_kg": 146076,
+  "aggregate_value_usd": 48935.46,
+  "remaining_quantity_kg": 3924,
+  "remaining_value_usd": 1314.54,
+  "reconciliation": {
+    "quantity": "96,052 + 50,024 = 146,076 kg against 150,000 kg; 3,924 kg remains.",
+    "value": "USD 32,177.42 + USD 16,758.04 = USD 48,935.46 against USD 50,250; USD 1,314.54 remains.",
+    "pricing": "Both invoices reconcile at USD 0.330/kg goods plus USD 0.005/kg freight."
+  },
+  "findings": [
+    {
+      "id": "F-4101",
+      "severity": "informational",
+      "category": "near_full_lc_pi_utilization",
+      "status": "reconciled_with_remaining_balance",
+      "claim": "Two distinct invoice records total 146,076 kg/USD 48,935.46 against the bank-ACKed 150,000 kg/USD 50,250 credit and PI, leaving 3,924 kg/USD 1,314.54.",
+      "action": "RETAIN_AS_POSITIVE_PARTIAL_SHIPMENT_CONTROL"
+    },
+    {
+      "id": "F-4102",
+      "severity": "medium",
+      "category": "fresh_invoice_document_version",
+      "status": "fresh_email_supersedes_original_packet",
+      "claim": "Invoice 047 appears in an original customs email and a later fresh customs email on the same date with the same invoice number, quantity and value. The fresh packet is treated as the operative version; both emails must not be counted as separate shipments.",
+      "action": "PRESERVE_ORIGINAL_AND_FRESH_ATTACHMENTS_WITH_SUPERSESSION_LINK"
+    }
+  ],
+  "scope": "The review covers invoice 033 and invoice 047 original/fresh email packets, a bank-ACKed MT700 for 150,000 kg/USD 50,250 and PI subreference /4. Exact LC-number search returned invoice 033 and the two versions of invoice 047. The two distinct shipment records reconcile to the credit/PI, and the fresh 047 packet is treated as superseding the original. No final bank negotiation/payment or customs release is asserted.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
