@@ -42,7 +42,7 @@
     "weights_and_USD_amounts_scaled_consistently": true,
     "public_values_are_not_source_values": true
   },
-  "transformation_note": "Weights and USD amounts scaled by 0.1; rates scaled by 0.1. Bag counts retained. LC capacity and authorization figures scaled by 0.1. All public values are transformed and not source values.",
+  "transformation_note": "Weights and USD amounts scaled by 0.1; rates and package counts retained. LC capacity and authorization figures scaled by 0.1. All public values are transformed and not source values.",
   "shipment": {
     "exporter_alias": "Exporter-V",
     "buyer_alias": "Buyer-A",
@@ -63,8 +63,8 @@
     ],
     "net_weight_kg": 22503.3,
     "gross_weight_kg": 22552.23,
-    "goods_rate_usd_per_kg": 0.03,
-    "freight_rate_usd_per_kg": 0.0005,
+    "goods_rate_usd_per_kg": 0.3,
+    "freight_rate_usd_per_kg": 0.005,
     "goods_value_usd": 6750.99,
     "freight_usd": 112.517,
     "invoice_total_usd": 6863.507,
