@@ -242,11 +242,37 @@
         "reconcile export authorization ledger",
         "locate beneficiary certificates and shipment/insurance/applicant dispatch evidence"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-012",
+      "period": "2026-05",
+      "document_count": 9,
+      "document_types": [
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt",
+        "SWIFT_MT700",
+        "SWIFT_MT707_amendment",
+        "SWIFT_network_ACK",
+        "revised_proforma_invoice",
+        "original_proforma_invoice",
+        "FIEO_non_preferential_certificate_of_origin",
+        "DGFT_export_authorization_and_amendment_reviewed_as_supporting_documents"
+      ],
+      "status": "invoice_packing_truck_and_LC_amendment_reconcile; attached DGFT authorization validity predates invoice; authorization balance has 99.86MT original arithmetic gap; CoO signature not verified",
+      "public_case": "cases/rwd_exim_012_redacted.json",
+      "open_items": [
+        "obtain DGFT extension/current authorization and verify UDIN",
+        "reconcile official authorization usage/balance",
+        "verify FIEO CoO QR/signature",
+        "obtain full clean truck receipt set",
+        "review final negotiation presentation against MT700/MT707"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 11,
-    "public_case_tests_added": 11,
+    "public_cases_created": 12,
+    "public_case_tests_added": 12,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -260,5 +286,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Eleven source-derived packets have been deeply reviewed from 2021–2026. This is an incremental corpus, not a claim that every mailbox attachment has been processed."
+  "status_note": "Twelve source-derived packets have been reviewed across 2021–2026. This is an incremental corpus; mailbox-wide extraction and full negotiation-set adjudication are still in progress."
 }
