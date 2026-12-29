@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-036",
+  "source_class": "real_operational_2024_multisheet_export_workbook_document_identity_and_template_contamination",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-12-22_to_2024-12-29",
+  "source_documents": [
+    {
+      "kind": "invoice_115_customs_email",
+      "alias": "INV-LAMBDA-115",
+      "date": "2024-12-23",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_120_workbook_xlsx",
+      "alias": "WORKBOOK-LAMBDA-120",
+      "date": "2024-12-29",
+      "review": "all_11_sheets_read_cell_by_cell_with_values_and_formula_errors"
+    },
+    {
+      "kind": "invoice_120_truck_receipt_docx",
+      "alias": "TR-LAMBDA-120",
+      "date": "2024-12-29",
+      "review": "full_document_text_and_tables_review"
+    },
+    {
+      "kind": "invoice_120_customs_email",
+      "alias": "INV-LAMBDA-120",
+      "date": "2024-12-29",
+      "review": "email_body_and_attachment_manifest_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Public fixture uses pseudonymized party/document aliases and 0.1 scaling for weights and USD amounts. Rates, dates, sheet names and structural inconsistency types are preserved. Original workbook/docx remain private.",
+  "related_credit_context": {
+    "invoice_115_email": {
+      "lc_alias": "LC-LAMBDA-2162",
+      "date": "2024-12-22",
+      "invoice_date": "2024-12-23",
+      "quantity_kg": 82843,
+      "invoice_value_usd": 31480.34,
+      "product": "WHEAT BRAN (FEED GRADE)",
+      "email_body_claims_5_attachments": [
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt",
+        "LC_copy",
+        "proforma_invoice"
+      ],
+      "actual_attachment_manifest": [
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt"
+      ]
+    },
+    "invoice_120_workbook_top_lc_tab": {
+      "lc_alias": "LC-LAMBDA-2162",
+      "lc_date": "2024-12-22",
+      "pi_alias": "PI-LAMBDA-013-9",
+      "pi_date": "2024-05-22",
+      "invoice_alias": "INV-LAMBDA-120",
+      "invoice_date": "2024-12-29",
+      "truck_receipt_number": "224178",
+      "quantity_kg": 50000,
+      "invoice_value_usd": 19000,
+      "bag_count": 1000,
+      "bag_net_weight_kg": 50,
+      "bag_gross_weight_kg": 50.1
+    },
+    "invoice_120_invoice_and_packing_tabs": {
+      "lc_alias": "LC-LAMBDA-2204",
+      "lc_date": "2024-12-29",
+      "pi_alias": "PI-LAMBDA-013-9",
+      "pi_date": "2024-05-22",
+      "invoice_alias": "INV-LAMBDA-120",
+      "invoice_date": "2024-12-29",
+      "truck_receipt_number": "224178",
+      "quantity_kg": 50000,
+      "invoice_value_usd": 19000,
+      "goods_rate_usd_per_kg": 0.375,
+      "freight_rate_usd_per_kg": 0.005,
+      "combined_rate_usd_per_kg": 0.38
+    },
+    "workbook_other_sheet_variants": [
+      {
+        "sheet": "PACKING LIST",
+        "exporter_alias": "THIRD-PARTY-EXPORTER",
+        "invoice_alias": "INV-LAMBDA-120",
+        "quantity_kg": 50000,
+        "value_usd": 19000,
+        "lc_alias": "LC-LAMBDA-2162",
+        "pi_alias": "PI-LAMBDA-013-9",
+        "status": "exporter_identity_differs_from_MARGS_invoice_and_top_workbook_context"
+      },
+      {
+        "sheet": "T.R.1",
+        "truck_receipt_number": "224178",
+        "consignee_bank_branch": "BANK-BRANCH-ALPHA",
+        "notify_party_alias": "THIRD-PARTY-SYNDICATE",
+        "invoice_value_usd": 19000,
+        "lc_alias": "LC-LAMBDA-2162",
+        "status": "consignee_and_notify_details_differ_from_invoice_and_TRUCK_RECEIPT_sheet"
+      },
+      {
+        "sheet": "TRUCK_RECEIPT",
+        "truck_receipt_number": "224178",
+        "consignee_bank_branch": "BANK-BRANCH-BETA",
+        "lc_alias": "LC-LAMBDA-0632",
+        "pi_alias": "PI-LEGACY-022-23-16",
+        "status": "stale_legacy_credit_and_PI_references"
+      }
+    ],
+    "workbook_formula_errors": {
+      "observed_error_tokens": [
+        "#DIV/0!",
+        "#REF!"
+      ],
+      "sheets": [
+        "LC",
+        "PACKING LIST.",
+        "T.R.1"
+      ],
+      "exact_cell_addresses_not_exported": "Cell-level error count/address mapping should be rerun from original workbook before automated formula-quality scoring."
+    }
+  },
+  "findings": [
+    {
+      "id": "F-3601",
+      "severity": "critical",
+      "category": "cross_sheet_lc_identifier_conflict",
+      "status": "confirmed_within_same_workbook",
+      "claim": "The 29-Dec workbook's LC tab identifies LC 086324012162 dated 22-Dec-2024, while its invoice and primary packing-list tabs identify LC 086324012204 dated 29-Dec-2024. These are different documentary-credit identifiers and dates on the same invoice 120 workbook. The workbook does not include a bank-issued LC copy for 012204 in the reviewed packet.",
+      "action": "OBTAIN_BANK_ISSUED_MT700_AND_CONFIRM_WHICH_CREDIT_GOVERNS_INVOICE_120_BEFORE_NEGOTIATION"
+    },
+    {
+      "id": "F-3602",
+      "severity": "high",
+      "category": "exporter_identity_mismatch_across_sheets",
+      "status": "confirmed_within_workbook",
+      "claim": "The workbook's primary invoice and top LC context identify the MARGS exporter, but a separate sheet titled PACKING LIST identifies a different exporter entity while carrying the same invoice number, quantity, value and PI reference. This could reflect a third-party trading/packing arrangement or a stale pasted sheet; the source packet does not resolve it.",
+      "action": "CONFIRM_ACTUAL_EXPORTER_OF_RECORD_AND_REPLACE_OR_EXPLAIN_FOREIGN_EXPORTER_SHEET"
+    },
+    {
+      "id": "F-3603",
+      "severity": "high",
+      "category": "stale_truck_receipt_template_fields",
+      "status": "confirmed_within_workbook",
+      "claim": "The TRUCK_RECEIPT sheet refers to a legacy LC and PI from an earlier transaction, whereas the primary invoice uses LC 012204 and the top LC tab uses LC 012162. The T.R.1 sheet separately uses a different bank branch and notify party from the invoice and other truck receipt tab.",
+      "action": "REBUILD_TRUCK_RECEIPT_FROM_APPROVED_CURRENT_TEMPLATE_AND_VERIFY_SIGNED_ORIGINAL"
+    },
+    {
+      "id": "F-3604",
+      "severity": "high",
+      "category": "formula_integrity",
+      "status": "spreadsheet_error_tokens_observed",
+      "claim": "The workbook contains #DIV/0! and #REF! formula error tokens in calculation/template sheets. Exact cell addresses and counts have not yet been exported, so no numeric formula-error rate is asserted.",
+      "action": "RECALCULATE_WORKBOOK_AND_MAP_ALL_FORMULA_ERRORS_BEFORE_USE"
+    },
+    {
+      "id": "F-3605",
+      "severity": "medium",
+      "category": "email_attachment_manifest_gap",
+      "status": "confirmed_for_invoice_115_email",
+      "claim": "The invoice 115 email body lists five documents including LC copy and PI, but the retrieved email attachment manifest contains only three files: commercial invoice, packing list and truck receipt. This may be a missing-attachment/forwarding issue rather than proof the documents do not exist elsewhere.",
+      "action": "LOCATE_THE_MISSING_LC_AND_PI_COPIES_OR_CONFIRM_SEPARATE_DELIVERY"
+    },
+    {
+      "id": "F-3606",
+      "severity": "medium",
+      "category": "truck_receipt_duplicate_versions",
+      "status": "confirmed_within_workbook",
+      "claim": "The workbook contains multiple truck-receipt sheet variants with conflicting consignee/notify details and one stale legacy LC/PI reference under the same truck receipt number 224178.",
+      "action": "RECONCILE_FINAL_SIGNED_TRUCK_RECEIPT_TO_THE_ACTIVE_LC_AND_BANK_CONSIGNEE"
+    }
+  ],
+  "scope": "The review covers the 23-Dec invoice 115 email and its actual three-attachment manifest, plus the 29-Dec invoice 120 email, the complete 11-sheet XLSX workbook and a separate DOCX truck receipt. The workbook was read across all sheets, not inferred from filenames. The same invoice 120 workbook has different LC identifiers on its top LC tab versus its invoice/primary packing-list tabs; a third-party exporter appears on another packing-list sheet; the truck receipt tabs contain inconsistent bank/notify details and one stale legacy LC/PI reference; and formula-error tokens are present. The email attachment list for invoice 115 is shorter than the body checklist. These are confirmed document-package/version-control inconsistencies, not proof of fraud, shipment misdeclaration or bank rejection. Bank-issued LC and signed original documents are required to resolve them.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_high_value_document_consistency_case_not_independently_adjudicated"
+  }
+}
