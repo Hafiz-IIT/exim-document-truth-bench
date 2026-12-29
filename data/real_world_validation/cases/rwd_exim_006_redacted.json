@@ -257,13 +257,13 @@
           400
         ],
         "quantity_quintals": [
-          210,
-          210,
-          180,
-          200
+          105,
+          105,
+          90,
+          100
         ],
         "total_packages": 1600,
-        "total_quintals": 800,
+        "total_quintals": 400,
         "total_mt": 40
       }
     },
