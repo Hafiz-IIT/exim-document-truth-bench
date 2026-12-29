@@ -90,3 +90,6 @@ DGFT authenticity verification is available through the official UDIN service. T
 
 
 - `rwd_exim_021_redacted.json`: December 2022 wheat-bran invoice GTE/075/2022-23 cross-checked against LEO shipping bill 6539102 and a five-truck export checklist. Invoice and LEO agree on 3,081 bags and 114,613.2 kg gross. The five vehicle allocations sum exactly to both totals. Individual vehicle receipts and full LC negotiation evidence were not in the retrieved email.
+
+
+- `rwd_exim_022_redacted.json`: March 2023 AYAZ wheat-bran packet. Invoice, packing list, LC FIN 700, PI and transport receipt reconcile on 2,700 bags, 99,900 kg net, 100,035 kg gross and USD 33,966 invoice value against a USD 34,000 credit. Partial shipments are allowed. The transport receipt is a consignee copy; final bank-presentation compliance is not determined.
