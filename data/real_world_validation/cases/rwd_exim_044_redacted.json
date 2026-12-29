@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-044",
+  "source_class": "real_operational_2024_lc_three_partial_wheat_bran_shipments_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-08-22_to_2024-09-05",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-OMICRON-0305",
+      "date": "2024-08-22",
+      "review": "PDF text extraction and LC field review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-OMICRON-009-24-25-3",
+      "date": "2024-05-12",
+      "review": "attachment reviewed"
+    },
+    {
+      "kind": "invoice_061_email_packet",
+      "alias": "INV-OMICRON-061",
+      "date": "2024-08-27",
+      "review": "email body and five-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_062_email_packet",
+      "alias": "INV-OMICRON-062",
+      "date": "2024-08-29",
+      "review": "email body and five-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_063_email_packet",
+      "alias": "INV-OMICRON-063",
+      "date": "2024-09-05",
+      "review": "email body and five-attachment manifest reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD values scaled by 0.1; rates, dates and invoice numbers preserved; parties and LC identifiers pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-OMICRON-0305",
+    "issue_date": "2024-08-22",
+    "network_status": "bank-issued MT700 PDF in packet",
+    "amount_usd": 90000,
+    "quantity_kg": 300000,
+    "goods_rate_usd_per_kg": 0.295,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.3,
+    "partial_shipments_allowed": true,
+    "latest_shipment": "2024-10-30",
+    "pi_alias": "PI-OMICRON-009-24-25-3",
+    "pi_date": "2024-05-12",
+    "pi_quantity_kg": 300000,
+    "pi_goods_value_usd": 88500,
+    "pi_freight_usd": 1500,
+    "pi_total_usd": 90000
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-OMICRON-061",
+      "date": "2024-08-27",
+      "quantity_kg": 69042,
+      "value_usd": 20712.6
+    },
+    {
+      "invoice_alias": "INV-OMICRON-062",
+      "date": "2024-08-29",
+      "quantity_kg": 75000,
+      "value_usd": 22500
+    },
+    {
+      "invoice_alias": "INV-OMICRON-063",
+      "date": "2024-09-05",
+      "quantity_kg": 75000,
+      "value_usd": 22500
+    }
+  ],
+  "aggregate_quantity_kg": 219042,
+  "aggregate_value_usd": 65712.6,
+  "remaining_quantity_kg": 80958,
+  "remaining_value_usd": 24287.4,
+  "reconciliation": {
+    "quantity": "69,042 + 75,000 + 75,000 = 219,042 kg against 300,000 kg LC/PI; 80,958 kg remains.",
+    "value": "USD 20,712.60 + USD 22,500 + USD 22,500 = USD 65,712.60 against USD 90,000; USD 24,287.40 remains.",
+    "pricing": "All three invoices reconcile at USD 0.295/kg goods plus USD 0.005/kg freight."
+  },
+  "findings": [
+    {
+      "id": "F-4401",
+      "severity": "informational",
+      "category": "lc_pi_cumulative_partial_shipment_reconciliation",
+      "status": "reconciled_with_remaining_balance",
+      "claim": "Three invoice records total 219,042 kg/USD 65,712.60 against the bank-issued LC and PI for 300,000 kg/USD 90,000, leaving 80,958 kg/USD 24,287.40. Invoice amounts match the LC's USD 0.295/kg goods plus USD 0.005/kg freight.",
+      "action": "RETAIN_AS_POSITIVE_CUMULATIVE_LC_UTILIZATION_CONTROL"
+    },
+    {
+      "id": "F-4402",
+      "severity": "medium",
+      "category": "lc_document_checklist_and_packet_scope",
+      "status": "customs_packet_manifest_only_contains_core_documents",
+      "claim": "Each inspected customs email lists commercial invoice, packing list, truck receipt, LC copy and PI. The MT700 additionally requires certificates and shipment/bank-intimation evidence. Those other requirements are not listed in these email manifests; they may be supplied separately, so no final bank presentation omission is inferred.",
+      "action": "MATCH_ALL_REQUIRED_LC_DOCUMENTS_TO_FINAL_BANK_PRESENTATION_SET"
+    }
+  ],
+  "scope": "Reviewed bank-issued MT700 LC 093124010305, PI /3 and three invoice email packets 061-063. Credit permits partial shipment, covers 300,000 kg/USD 90,000 at USD 0.295/kg goods plus USD 0.005/kg freight. All three invoice values reconcile cumulatively. The customs email manifests list core documents only; final bank presentation and customs release are not verified.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
