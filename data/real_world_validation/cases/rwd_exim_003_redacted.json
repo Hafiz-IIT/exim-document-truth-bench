@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-003",
+  "source_class": "real_operational_export_packet",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2026-08",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "packing_list",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "truck_receipt",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "phytosanitary_certificate",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "radiation_certificate",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "health_certificate",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "documentary_credit",
+      "pages": 5,
+      "review": "native_text_extraction_and_clause_review"
+    },
+    {
+      "kind": "documentary_credit_amendment",
+      "pages": 2,
+      "review": "native_text_extraction_and_clause_review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    }
+  ],
+  "redaction": {
+    "source_pdfs_committed": false,
+    "party_names_addresses_tax_ids_bank_ids_account_numbers_contact_details_and_original_document_ids_removed": true,
+    "all_numeric_transaction_values_consistently_transformed": true,
+    "relative_timing_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "All numeric transaction values below are transformed for public release. Preserve only the structural relationships, threshold semantics, date ordering and shared-issuer relationships; these are not the source transaction's exact values.",
+  "shipment": {
+    "commodity": "wheat bran, animal-feed grade",
+    "hs_code": "2302.30.00",
+    "net_kg": 29990,
+    "packages": 670,
+    "package_breakdown": [
+      {
+        "count": 400,
+        "net_kg_each": 50
+      },
+      {
+        "count": 270,
+        "net_kg_each": 37
+      }
+    ],
+    "tare_kg_each": 0.1,
+    "gross_kg": 30057,
+    "goods_rate_usd_per_kg": 0.28,
+    "freight_rate_usd_per_kg": 0.005,
+    "goods_value_usd": 8397.2,
+    "freight_usd": 149.95,
+    "invoice_total_usd": 8547.15,
+    "currency": "USD",
+    "origin": "India",
+    "destination": "Bangladesh",
+    "mode": "road_truck",
+    "incoterm": "CPT"
+  },
+  "timeline": {
+    "lc_issue_relative_day": 0,
+    "original_latest_shipment_relative_day": 69,
+    "amendment_issue_relative_day": 98,
+    "amended_latest_shipment_relative_day": 111,
+    "amended_expiry_relative_day": 131,
+    "shipment_document_date_relative_day": 98,
+    "note": "Shipment document date is later than the original LC shipment deadline but earlier than the amended deadline. The amendment and shipment documents share a calendar date; exact intraday sequencing is not established by the date-only fields."
+  },
+  "lc_terms": {
+    "partial_shipments": "allowed",
+    "quantity_mt": 50,
+    "tolerance_percent": 10,
+    "goods_rate_usd_per_kg": 0.28,
+    "freight_rate_usd_per_kg": 0.005,
+    "required_truck_receipt": "full set of clean truck receipt drawn or endorsed to order of issuing bank",
+    "truck_receipt_must_mark_freight_prepaid": true,
+    "required_phytosanitary_issuer": "competent authority",
+    "required_radiation_threshold": "strictly less than 50 Bq/kg",
+    "required_health_issuer": "government of exporting country or competent authority",
+    "additional_required_categories": [
+      "certificate_of_origin",
+      "shipment_advice_to_insurer_and_applicant",
+      "roadworthy_packing_certificate",
+      "approved_truck_operator_certificate",
+      "customs_passed_export_application_and_invoice",
+      "bag_marking_confirmation"
+    ]
+  },
+  "document_observations": {
+    "invoice": {
+      "net_kg": 29990,
+      "gross_kg": 30057,
+      "packages": 670,
+      "goods_value_usd": 8397.2,
+      "freight_usd": 149.95,
+      "total_usd": 8547.15,
+      "hs_code": "2302.30.00",
+      "lc_and_amendment_references_present": true,
+      "export_authorization_claimed_usage_mt": 113.2148,
+      "export_authorization_claimed_balance_mt": 86.7852,
+      "export_authorization_claimed_total_mt": 200
+    },
+    "packing_list": {
+      "package_breakdown": [
+        {
+          "count": 400,
+          "net_kg_each": 50
+        },
+        {
+          "count": 270,
+          "net_kg_each": 37
+        }
+      ],
+      "net_kg": 29990,
+      "gross_kg": 30057,
+      "tare_kg_each": 0.1
+    },
+    "truck_receipt": {
+      "receipt_date_relative_day": 98,
+      "net_kg": 29990,
+      "gross_kg": 30057,
+      "freight_prepaid_marking_visible": true,
+      "consignee_to_order_of_bank_details_present": true,
+      "negotiability_marking": "NON-NEGOTIABLE COPY",
+      "satisfies_original_clean_receipt_requirement": false
+    },
+    "phytosanitary_certificate": {
+      "import_permit_reference_present": true,
+      "product_and_quantity_match_invoice": true,
+      "issuer_role_shown": "surveyor_and_loss_assessor",
+      "government_approval_claim_present": true,
+      "issuer_authority_status": "REQUIRES_INDEPENDENT_VERIFICATION"
+    },
+    "radiation_certificate": {
+      "wording_of_result": "not above 50 Bq/kg",
+      "lc_threshold_wording": "less than 50 Bq/kg",
+      "actual_measured_value_disclosed": false,
+      "strict_lc_threshold_proven": false,
+      "issuer_role_shown": "surveyor_and_loss_assessor",
+      "government_approval_claim_present": true,
+      "issuer_authority_status": "REQUIRES_INDEPENDENT_VERIFICATION"
+    },
+    "health_certificate": {
+      "goods_declared_fit_for_animal_or_poultry_consumption": true,
+      "issuer_role_shown": "surveyor_and_loss_assessor",
+      "government_approval_claim_present": true,
+      "issuer_authority_status": "REQUIRES_INDEPENDENT_VERIFICATION"
+    },
+    "shared_certificate_issuer": {
+      "same_named_individual_and_license_appear_on_all_three_certificates": true,
+      "certificate_dates_align": true,
+      "report_number_family_aligns": true,
+      "evidence_independence": "NOT_INDEPENDENT_BY_ISSUER_IDENTITY",
+      "caution": "Common issuer does not prove invalidity; it means the three certificates are not independent confirmations of one another."
+    },
+    "documentary_credit_amendment": {
+      "amendment_number": 1,
+      "issue_relative_day": 98,
+      "amended_latest_shipment_relative_day": 111,
+      "amended_expiry_relative_day": 131,
+      "shipment_date_is_within_amended_window": true,
+      "shipment_date_is_after_original_latest_date": true
+    }
+  },
+  "findings": [
+    {
+      "id": "F-301",
+      "severity": "high",
+      "category": "documentary_form_mismatch",
+      "status": "observed_in_inspected_copy",
+      "claim": "The truck receipt is visibly marked NON-NEGOTIABLE COPY, while the LC requires a full set of clean truck receipts drawn or endorsed to the issuing bank.",
+      "action": "REQUEST_ORIGINAL_OR_ESCALATE",
+      "caveat": "A separate compliant original may exist outside this email packet."
+    },
+    {
+      "id": "F-302",
+      "severity": "high",
+      "category": "threshold_entailment_gap",
+      "status": "observed",
+      "claim": "The LC requires radioactivity strictly below 50 Bq/kg; the certificate states only 'not above 50 Bq/kg' and does not disclose the measured value. This wording does not prove the strict inequality.",
+      "action": "REQUEST_MEASURED_RESULT_OR_COMPLIANT_CERTIFICATE"
+    },
+    {
+      "id": "F-303",
+      "severity": "high",
+      "category": "issuer_authority",
+      "status": "requires_external_verification",
+      "claim": "Phytosanitary, radiation and health certificates share the same named surveyor/loss-assessor issuer and licence. The LC requires a competent authority or government issuer for these categories; the documents' government-approval claim is not independently verified here.",
+      "action": "VERIFY_ISSUER_AUTHORITY_AND_SCOPE"
+    },
+    {
+      "id": "F-304",
+      "severity": "medium",
+      "category": "correlated_evidence",
+      "status": "observed_shared_issuer",
+      "claim": "Three distinct certificate types are signed by the same issuer. They must not be counted as three independent verifications.",
+      "action": "MODEL_AS_ONE_ISSUER_CLUSTER"
+    },
+    {
+      "id": "F-305",
+      "severity": "medium",
+      "category": "packet_completeness",
+      "status": "not_observed_in_nine_attachment_packet",
+      "claim": "Certificate of origin, insurer shipment advice, roadworthy packing certificate, approved truck-operator certificate, customs-passed export evidence and bag-marking confirmation are not among the nine inspected attachments.",
+      "action": "SEARCH_RELATED_EMAILS_AND_REQUEST_EVIDENCE",
+      "caveat": "Not observed in this email packet is not equivalent to absent from the full transaction record."
+    },
+    {
+      "id": "F-306",
+      "severity": "low",
+      "category": "amendment_aware_timeline",
+      "status": "date_level_reconciled",
+      "claim": "Shipment date is after the original LC latest-shipment date but within the later amendment's date window.",
+      "action": "USE_AMENDED_LC_VERSION",
+      "caveat": "Exact intraday order of amendment receipt and shipment is not established from calendar dates alone."
+    }
+  ],
+  "checks": {
+    "package_breakdown_arithmetic": "PASS",
+    "tare_and_gross_weight_arithmetic": "PASS",
+    "invoice_goods_plus_freight": "PASS",
+    "invoice_packing_quantity_and_weight": "PASS",
+    "hs_code_consistency": "PASS",
+    "truck_receipt_freight_prepaid": "PASS",
+    "truck_receipt_original_form": "FAIL_FOR_INSPECTED_COPY",
+    "radiation_strict_threshold": "NOT_PROVEN",
+    "certificate_issuer_authority": "UNVERIFIED",
+    "three_certificates_independent": "NO_SHARED_ISSUER",
+    "amended_shipment_window": "PASS_AT_DATE_LEVEL",
+    "full_lc_packet_completeness": "NOT_DETERMINED",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "locate a separate original truck receipt",
+      "obtain the actual radiation test value and confirm strict <50 Bq/kg",
+      "verify the issuer's legal authority and scope for phytosanitary, radiation and health certificates",
+      "locate remaining LC-required documents",
+      "reconcile the export authorization usage against all shipments issued under that authorization"
+    ]
+  }
+}
