@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-008",
+  "source_class": "real_operational_wheat_bran_two_partial_shipments_with_customs_checklists",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2021-11_to_2021-12",
+  "source_documents": [
+    {
+      "kind": "invoice_153D",
+      "format": "pdf",
+      "pages": 5,
+      "review": "visual_page_review_of_invoice_endorsement_packing_list_and_two_page_export_checklist"
+    },
+    {
+      "kind": "invoice_153E_attachment",
+      "format": "pdf",
+      "pages": 4,
+      "review": "visual_page_review_of_invoice_endorsement_packing_list_and_export_checklist"
+    },
+    {
+      "kind": "RODTEP_pending_list_email",
+      "format": "email_body",
+      "review": "full_body_review; dated_20-Dec-2021"
+    },
+    {
+      "kind": "invoice_153C_search_result",
+      "format": "mailbox_search_result",
+      "review": "separate_RODTEP_record_found; original_invoice_attachment_not_found_in_targeted_search"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_document_identifiers_removed": true,
+    "weights_and_currency_values_scaled_consistently": true,
+    "entities_and_transaction_identifiers_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Shipment weights and package unit weights are scaled by 0.5; currency values are scaled by 0.1. Package counts, document sequence relationships, relative dates and observed arithmetic differences are preserved.",
+  "documentary_credit": {
+    "alias": "DC-SHARMIN-0774",
+    "reference_visible_on_invoices": true,
+    "issue_relative_day": 0,
+    "issue_date": "2021-11-04",
+    "issuing_bank": "Bangladesh_bank_A",
+    "applicant": "Bangladesh_buyer_A",
+    "credit_document_attached": false,
+    "total_quantity_and_amount": "NOT_AVAILABLE_FROM_INSPECTED_PACKET"
+  },
+  "shipments": [
+    {
+      "invoice_alias": "153D",
+      "invoice_date_relative_day": 17,
+      "shipment_date_relative_day": 17,
+      "dc_alias": "DC-SHARMIN-0774",
+      "commodity": "wheat bran",
+      "hs_code": "2302.30.00",
+      "net_mt": 49.95,
+      "packages": 2700,
+      "package_net_kg": 18.5,
+      "gross_mt": 50.0175,
+      "goods_value_usd": 3076.92,
+      "freight_usd": 19.98,
+      "invoice_total_usd": 3096.9,
+      "shipping_bill_alias": "SB-6156308",
+      "shipping_bill_date_relative_day": 17,
+      "export_checklist_vehicle_entries": 5,
+      "export_checklist_packages": 2700,
+      "export_checklist_gross_mt": 50.025,
+      "RODTEP_status_as_of_2021_12_20": "PENDING_WITH_CUSTOMS",
+      "RODTEP_fob_usd": 3076.92,
+      "RODTEP_amount_inr": 2258.5
+    },
+    {
+      "invoice_alias": "153E",
+      "invoice_date_relative_day": 22,
+      "shipment_date_relative_day": 23,
+      "dc_alias": "DC-SHARMIN-0774",
+      "commodity": "wheat bran",
+      "hs_code": "2302.30.00",
+      "net_mt": 18.2225,
+      "packages": 985,
+      "package_net_kg": 18.5,
+      "gross_mt": 18.247,
+      "goods_value_usd": 1122.506,
+      "freight_usd": 7.289,
+      "invoice_total_usd": 1129.795,
+      "shipping_bill_alias": "SB-6307250",
+      "shipping_bill_date_relative_day": 23,
+      "export_checklist_date_relative_day": 30,
+      "export_checklist_vehicle_entries": 2,
+      "export_checklist_packages": 985,
+      "export_checklist_gross_mt": 18.247,
+      "RODTEP_status_as_of_2021_12_20": "PENDING_WITH_CUSTOMS",
+      "RODTEP_fob_usd": 1122.506,
+      "RODTEP_amount_inr": 823.9
+    }
+  ],
+  "separate_invoice_153C_record": {
+    "source": "RODTEP pending list email dated 20-Dec-2021",
+    "invoice_alias": "153C",
+    "invoice_date_relative_day": 10,
+    "commodity": "wheat bran",
+    "shipping_bill_alias": "SB-5993591",
+    "shipping_bill_date_relative_day": 11,
+    "fob_usd": 3076.92,
+    "RODTEP_status_as_of_2021_12_20": "PENDING_WITH_CUSTOMS",
+    "original_invoice_attachment_observed": false,
+    "relation_to_email_subject": "The 06-Dec-2021 email subject says INVOICE-153C but the attached four-page PDF is invoice 153E. The pending list separately records a 153C shipment under SB-5993591."
+  },
+  "cross_document_reconciliation": {
+    "invoice_153D_checklist_package_count_matches_invoice": true,
+    "invoice_153D_checklist_gross_mt": 50.025,
+    "invoice_153D_invoice_gross_mt": 50.0175,
+    "invoice_153D_gross_difference_mt": 0.0075,
+    "invoice_153D_gross_difference_kg": 7.5,
+    "invoice_153E_checklist_package_count_matches_invoice": true,
+    "invoice_153E_checklist_gross_mt_matches_invoice": true,
+    "invoice_153E_gross_difference_mt": 0,
+    "invoice_153E_net_and_freight_arithmetic_passes": true,
+    "invoice_153C_and_153E_are_distinct_records": true,
+    "invoice_153C_original_invoice_attachment_observed": false
+  },
+  "document_observations": {
+    "invoice_153D": {
+      "quantity_text": "99.90 MT",
+      "packages": 2700,
+      "net_kg": 99900,
+      "gross_kg": 100035,
+      "invoice_total_usd": 30969,
+      "export_checklist_rows": "five vehicle entries of 540 packets each",
+      "export_checklist_total_gross_kg": 100050,
+      "discrepancy_kg": 15
+    },
+    "invoice_153E": {
+      "quantity_text": "36.445 MT",
+      "packages": 985,
+      "net_kg": 36445,
+      "gross_kg": 36494,
+      "invoice_total_usd": 11297.95,
+      "export_checklist_rows": "490 packets gross 18.150 MT and 495 packets gross 18.344 MT",
+      "export_checklist_total_gross_kg": 36494
+    },
+    "RODTEP_pending_list": {
+      "email_date": "2021-12-20",
+      "invoice_153D_status": "Pending With Customs",
+      "invoice_153E_status": "Pending With Customs",
+      "separate_invoice_153C_status": "Pending With Customs",
+      "classification": "dated_status_snapshot_not_current_status"
+    },
+    "credit_evidence": {
+      "DC_number_and_date_printed_on_both_invoices": true,
+      "original_documentary_credit_present": false,
+      "total_credit_quantity_or_amount_verified": false
+    }
+  },
+  "findings": [
+    {
+      "id": "F-801",
+      "severity": "medium",
+      "category": "email_subject_attachment_mismatch",
+      "status": "confirmed",
+      "claim": "The email subject says invoice 153C, but the attached PDF is invoice 153E. A separate invoice 153C and shipping bill SB-5993591 appear in the 20-Dec RODTEP pending list.",
+      "action": "LOCATE_AND_MATCH_THE_ACTUAL_INVOICE_153C_PACKET"
+    },
+    {
+      "id": "F-802",
+      "severity": "low",
+      "category": "vehicle_checklist_gross_weight_variance",
+      "status": "observed",
+      "claim": "For invoice 153D, five vehicle checklist entries total 100.050 MT gross, while the invoice and packing list state 100.035 MT gross, a 0.015 MT difference.",
+      "action": "RECONCILE_VEHICLE_WEIGHMENT_SLIPS_AND_FINAL_GROSS_WEIGHT",
+      "caveat": "The difference is 15 kg across the multi-vehicle shipment; no cause is assigned."
+    },
+    {
+      "id": "F-803",
+      "severity": "medium",
+      "category": "documentary_credit_completeness",
+      "status": "not_observed",
+      "claim": "The invoices cite documentary credit DC 0905201010774 dated 04-Nov-2021, but the actual credit copy and its total quantity/value terms were not in the inspected packet.",
+      "action": "LOCATE_THE_BANK_ISSUED_CREDIT_AND_AMENDMENTS"
+    },
+    {
+      "id": "F-804",
+      "severity": "informational",
+      "category": "RODTEP_status_snapshot",
+      "status": "dated_pending_snapshot",
+      "claim": "The 20-Dec-2021 RODTEP pending list marks invoices 153C, 153D and 153E as Pending With Customs.",
+      "action": "RECONCILE_WITH_LATER_EGM_AND_RODTEP_CREDIT_RECORDS",
+      "caveat": "This is a dated historical status, not a claim about current pending status."
+    }
+  ],
+  "checks": {
+    "invoice_153D_package_count": "PASS",
+    "invoice_153D_gross_weight": "SMALL_15_KG_VARIANCE_TO_VEHICLE_CHECKLIST",
+    "invoice_153E_package_and_gross_weight": "PASS",
+    "email_subject_attachment_identity": "FAIL_MISMATCH",
+    "separate_153C_record": "FOUND_IN_RODTEP_LIST; ORIGINAL_PACKET_NOT_FOUND",
+    "documentary_credit_terms": "NOT_AVAILABLE",
+    "RODTEP_status": "PENDING_WITH_CUSTOMS_AS_OF_2021_12_20",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "obtain actual invoice 153C and match it to shipping bill SB-5993591",
+      "reconcile 15 kg gross-weight difference for invoice 153D against original vehicle weighment slips",
+      "obtain the bank-issued documentary credit and amendments",
+      "locate later EGM and RODTEP credit status for all three invoices"
+    ]
+  }
+}
