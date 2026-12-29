@@ -1006,15 +1006,35 @@
         "final bank presentation and drawing ledger",
         "independent adjudication"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-050",
+      "period": "2025-09-16_to_2025-10-02",
+      "document_count": 6,
+      "document_types": [
+        "bank_issued_MT700_LC1512",
+        "revised_PI_subreference_3",
+        "invoice024_email_packet",
+        "invoice025_email_packet",
+        "invoice026_email_packet",
+        "invoice027_fresh_email_packet"
+      ],
+      "status": "four invoices total 274997kg/USD79749.13 against base 250000kg/USD72500; LC allows +10% tolerance ceiling 275000kg/USD79750, so 3kg and USD0.87 headroom remain; invoice027 fresh packet supersedes earlier mail",
+      "public_case": "cases/rwd_exim_050_redacted.json",
+      "open_items": [
+        "confirm complete bank drawing ledger and any other invoice sets against 10% tolerance",
+        "preserve invoice027 superseded version chain",
+        "independent adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 48,
-    "public_case_tests_added": 48,
+    "public_cases_created": 49,
+    "public_case_tests_added": 49,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "RWD-EXIM-049 near-exact LC utilization and combined-email two-invoice attachment mapping fixture/tests added; CI verification pending.",
-    "github_actions_for_new_commits": "RWD-EXIM-049 added from bank-issued MT700, PI and four invoice packets including combined 051/052 email; CI verification pending.",
+    "full_repository_test_suite": "RWD-EXIM-050 2025 LC tolerance ceiling and fresh packet version fixture/tests added; CI verification pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-050 added from bank-issued MT700, revised PI and four 2025 invoice packets; CI verification pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
@@ -1029,5 +1049,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Forty-eight public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-049). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 49 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Forty-nine public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-050). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 50 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
