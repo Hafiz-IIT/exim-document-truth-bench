@@ -1169,15 +1169,37 @@
         "complete bank drawing ledger and any other shipment packets",
         "final bank presentation and independent adjudication"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-058",
+      "period": "2023-09-02_to_2023-12-04",
+      "document_count": 7,
+      "document_types": [
+        "PI_230001-1",
+        "bank_MT700_LC087323011048",
+        "invoice016",
+        "packing_list016",
+        "shipping_bill5779538_final_LEO",
+        "DGFT_license_rate_request_letter",
+        "historical_export_license_statement"
+      ],
+      "status": "invoice/packing/LEO align at 4050 bags, 149850kg net, 150053kg gross and USD46453.50; exporter letter documents license FOB USD315/MT vs current goods USD300/MT+freight10 and customs block; DGFT lower-value approval not in packet",
+      "public_case": "cases/rwd_exim_058_redacted.json",
+      "open_items": [
+        "obtain DGFT approval/permit amendment that allowed this shipment",
+        "human row-level transcription of historical license statement",
+        "bank negotiation evidence",
+        "independent adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 56,
-    "public_case_tests_added": 56,
+    "public_cases_created": 57,
+    "public_case_tests_added": 57,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "RWD-EXIM-057 LC tolerance and invoice014 email label mismatch fixture/tests added; CI verification pending.",
-    "github_actions_for_new_commits": "RWD-EXIM-057 added from bank-issued MT700, PI and five invoice email packets; CI verification pending.",
+    "full_repository_test_suite": "RWD-EXIM-058 2023 export license-vs-LC rate blocker and final LEO document-chain fixture/tests added; CI verification pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-058 added from PI, MT700 LC, invoice, packing list, final shipping bill/LEO, DGFT request letter and license statement; CI verification pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
@@ -1192,5 +1214,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Fifty-six public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-057). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 57 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Fifty-seven public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-058). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 58 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
