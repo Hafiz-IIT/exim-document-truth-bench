@@ -98,10 +98,12 @@ def _derive_line_span(field_name: str, value: str, ocr_text: str) -> tuple[str, 
     anchors = FIELD_ANCHORS[field_name]
     numeric = field_name in {"net_weight_kg", "gross_weight_kg", "quantity", "package_count"}
     matches = []
+    labelled_lines = []
     for line in ocr_text.splitlines():
         normalized_line = _normalized(line).casefold()
         if not any(anchor in normalized_line for anchor in anchors):
             continue
+        labelled_lines.append(normalized_line)
         if numeric:
             try:
                 expected = Decimal(value.replace(",", "").strip())
@@ -120,6 +122,10 @@ def _derive_line_span(field_name: str, value: str, ocr_text: str) -> tuple[str, 
         normalized_value = _normalized(value)
         if normalized_value and normalized_value.casefold() in normalized_line:
             matches.append((line.strip(), value.strip()))
+    # If the OCR contains conflicting duplicate field-labelled lines, do not
+    # accept the one that happens to match the model's suggestion.
+    if len(set(labelled_lines)) > 1:
+        return None
     distinct = {(span, token) for span, token in matches}
     return next(iter(distinct)) if len(distinct) == 1 else None
 
