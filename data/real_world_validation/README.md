@@ -1,5 +1,13 @@
 # Controlled real-document intake
 
+## Current corpus status
+
+- 22 public redacted/transformed case fixtures are registered in `ingestion_manifest.json`, covering source packets from November 2021 through November 2026.
+- The corpus includes positive reconciliations, missing-document cases, cross-reference conflicts, template contamination, stale spreadsheet tabs, and certificate/LC discrepancies.
+- The latest GitHub Actions run passed 196 document-benchmark unit tests and CI. The linked secure-RAG repository passed 84 tests; its current fixture set includes the newer cases.
+- These are document-supported provisional cases, not expert-adjudicated gold labels. A customs-clearance packet is not presumed to be the complete bank-negotiation set. Missing from one email means not observed in that packet, not absent from the wider transaction.
+- Public case values are transformed and pseudonymized; raw source documents and sensitive party/bank identifiers are not committed.
+
 The first inspected source packet is a real export transaction retrieved from the authorized operational mailbox. Seven attached PDFs were opened and reviewed, including scanned page images: documentary credit, commercial invoice, packing list, truck receipt, health certificate, proforma invoice and DGFT export authorization. A second shipment email in the same LC series was also checked to reconcile cumulative licence usage.
 
 **No raw PDFs, party names, addresses, bank/tax identifiers, account numbers, contact details or original document numbers are committed.** The public JSON fixture uses consistently transformed values and pseudonymous identifiers. It preserves the arithmetic relationships and document-form issue without reproducing the commercial record.
