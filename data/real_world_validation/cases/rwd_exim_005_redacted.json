@@ -124,7 +124,7 @@
     "invoice_063_reported_used_mt": 1153.042,
     "invoice_063_reported_balance_mt": 1346.958,
     "issue_date_relative_to_shipment_day": -332,
-    "expiry_date_relative_to_shipment_day": 33,
+    "expiry_date_relative_to_shipment_day": 398,
     "valid_for_invoice_063_date": true,
     "related_invoices": [
       {
@@ -156,7 +156,8 @@
       "invoice_066_reported_used_mt": 1280.9645,
       "status": "UNRESOLVED_INTERMEDIATE_USAGE_OUTLIER",
       "caveat": "The later invoice figure reconciles with the prior cumulative value plus invoices 064 and 065, but invoice 065's own printed cumulative usage is 0.29 transformed MT higher. A full authorization ledger and any omitted shipment/adjustment are needed before assigning cause."
-    }
+    },
+    "reported_usage_timing": "Invoice 063's printed used-quantity figure appears to be the cumulative amount before that shipment, because invoice 064's figure increases by exactly invoice 063's quantity."
   },
   "lc_requirements": {
     "truck_receipt": "original truck receipt plus three non-negotiable copies, marked freight prepaid, consigned to the issuing bank",
