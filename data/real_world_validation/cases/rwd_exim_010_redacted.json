@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-010",
+  "source_class": "real_operational_jute_import_with_customs_and_origin_records",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2023-12_to_2024-01",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice_and_packing_list",
+      "format": "pdf",
+      "pages": 2,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "truck_challan",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "oil_content_test_report",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "Bagerhat_chamber_certificate_of_origin",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "SAFTA_certificate_of_origin",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "Bangladesh_bill_of_entry_export",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "Indian_customs_bill_of_entry",
+      "format": "pdf",
+      "pages": 3,
+      "review": "native_text_extraction_and_high_resolution_page_2_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_ids_tax_ids_and_document_identifiers_removed": true,
+    "weights_and_currency_values_scaled_consistently": true,
+    "entities_and_transaction_identifiers_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and currency values are scaled by 0.5 and 0.1 respectively. Bag/bale/piece counts remain unchanged; per-bag weight is scaled consistently. Customs references and certificate numbers are pseudonymized, while the existence and mismatch relationships are preserved.",
+  "shipment": {
+    "invoice_alias": "JANATA-168",
+    "invoice_date": "2023-12-28",
+    "invoice_date_relative_day": 0,
+    "commodity": "food-grade jute bags",
+    "hs_code_invoice": "63051000",
+    "quantity_bales": 84,
+    "pieces": 33600,
+    "net_kg": 13020,
+    "gross_kg": 13314,
+    "package_weight_kg": 0.3875,
+    "invoice_value_usd": 2520,
+    "truck_challan_alias": "JSL-BH-659",
+    "export_reference_alias": "BD-EXP-8897",
+    "Bangladesh_export_date_relative_day": 2,
+    "SAFTA_certificate_alias": "SAFTA-11731",
+    "SAFTA_issue_relative_day": 0,
+    "chamber_origin_certificate": "Bagerhat_Chamber_CoO",
+    "oil_content_percent_dry_basis": 1.64,
+    "oil_test_lab": "Bangladesh Department of Jute (Inspection), Jute Goods Testing Laboratory, Boyra, Khulna",
+    "Indian_bill_of_entry_alias": "IN-BOE-9489078",
+    "Indian_bill_of_entry_date_relative_day": 4,
+    "Indian_customs_CTH": "63051040"
+  },
+  "cross_document_reconciliation": {
+    "invoice_packing_truck_challan_Bangladesh_export_and_Indian_BOE_match_on_quantity": true,
+    "invoice_packing_truck_challan_Bangladesh_export_and_Indian_BOE_match_on_net_gross_weights": true,
+    "invoice_packing_truck_challan_Bangladesh_export_and_Indian_BOE_match_on_invoice_value": true,
+    "invoice_and_SAFTA_HS_code": "63051000",
+    "Indian_customs_CTH": "63051040",
+    "code_granularity_difference": "REQUIRES_TARIFF_SUBHEADING_REVIEW",
+    "oil_test_result": "1.64 percent dry basis; no acceptance threshold stated in inspected docs"
+  },
+  "customs": {
+    "bill_of_entry_type": "HOME_CONSUMPTION",
+    "bill_of_entry_status": "PRIOR_BILL",
+    "bill_of_entry_date": "2024-01-01",
+    "job_date": "2023-12-31",
+    "assessment_value_inr": 213551.73,
+    "anti_dumping_duty_inr": 30325.37,
+    "igst_inr": 12193.85,
+    "total_duty_payable_inr": 42519.22,
+    "final_payment_receipt_observed": false,
+    "out_of_charge_observed": false
+  },
+  "origin_reference_reconciliation": {
+    "SAFTA_certificate_visible_reference": "SAFTA-11731",
+    "Indian_BOE_info_type_COO_text": "EPB(K)SAFTA11734/28122023",
+    "Indian_BOE_eSANCHIT_SAFTA_DRN": "EPB(K)SAFTA1173",
+    "eSANCHIT_COO_document_type": "CERTIFICATE OF ORIGIN",
+    "eSANCHIT_COO_issuer_party": "Bagerhat_Chamber_of_Commerce",
+    "status": "POTENTIAL_REFERENCE_MISMATCH; ELECTRONIC_SAFTA_ORIGINAL_AND_ENTRY_CORRECTION_NOT_RETRIEVED",
+    "caveat": "The top BOE Info Type field appears to carry SAFTA reference 11734 while the attached certificate visibly shows 11731. The eSANCHIT DRN is truncated to 1173 in the extracted printout. This is not proof that the wrong certificate was used; retrieve the eSANCHIT file and customs entry history."
+  },
+  "findings": [
+    {
+      "id": "F-1001",
+      "severity": "medium",
+      "category": "SAFTA_reference_mismatch",
+      "status": "observed_in_customs_entry",
+      "claim": "The attached SAFTA certificate visibly shows reference 11731, while the Indian Bill of Entry Info Type field shows EPB(K)SAFTA11734/28122023. The eSANCHIT DRN line is truncated and cannot resolve the last digit.",
+      "action": "RETRIEVE_E_SANChIT_SAFTA_DOCUMENT_AND_VERIFY_CUSTOMS_ENTRY_REFERENCE",
+      "caveat": "The discrepancy may be a data-entry or print-field issue; no fraud or origin invalidity is inferred."
+    },
+    {
+      "id": "F-1002",
+      "severity": "low",
+      "category": "tariff_code_crosswalk",
+      "status": "requires_classification_review",
+      "claim": "The invoice and SAFTA certificate use HS 63051000 while the Indian Bill of Entry records CTH 63051040.",
+      "action": "CONFIRM_TARIFF_SUBHEADING_AND_APPLICABLE_PREFERENCE",
+      "caveat": "A more granular customs subheading may explain the difference."
+    },
+    {
+      "id": "F-1003",
+      "severity": "medium",
+      "category": "customs_completion",
+      "status": "assessment_record_only",
+      "claim": "The Bill of Entry is marked Prior Bill and displays assessment and duty payable, but the extracted pages do not establish final payment or out-of-charge.",
+      "action": "LOCATE_PAYMENT_CHALLAN_AND_FINAL_OUT_OF_CHARGE_STATUS"
+    }
+  ],
+  "checks": {
+    "invoice_and_packing_arithmetic": "PASS",
+    "truck_challan_reconciliation": "PASS",
+    "Bangladesh_export_entry_reconciliation": "PASS",
+    "Indian_BOE_quantity_weight_and_value": "PASS",
+    "SAFTA_reference_consistency": "REVIEW_REQUIRED",
+    "tariff_code_crosswalk": "REVIEW_REQUIRED",
+    "customs_payment_and_out_of_charge": "NOT_OBSERVED",
+    "oil_test_acceptance": "NO_THRESHOLD_FOUND",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "retrieve original electronic SAFTA certificate through eSANCHIT and compare reference number",
+      "verify or correct the BOE Info Type certificate reference if required",
+      "confirm tariff classification and preference treatment",
+      "obtain customs payment challan and final out-of-charge evidence"
+    ]
+  }
+}
