@@ -94,5 +94,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Three packets are deeply inspected; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
+  "status_note": "Four packets are deeply inspected; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
 }
