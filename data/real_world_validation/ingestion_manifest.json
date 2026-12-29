@@ -854,15 +854,36 @@
         "retain signed final truck receipts and bank negotiation evidence",
         "independent adjudication"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-042",
+      "period": "2026-11-19_to_2026-11-26",
+      "document_count": 6,
+      "document_types": [
+        "bank_ACKed_MT700",
+        "signed_PI",
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt_copy",
+        "customs_email"
+      ],
+      "status": "LC_PI_invoice_packing values and weights reconcile exactly; truck receipt in customs packet is nonnegotiable copy; LC-required certificate/notification items not in this single email manifest",
+      "public_case": "cases/rwd_exim_042_redacted.json",
+      "open_items": [
+        "verify original truck receipt in final bank presentation",
+        "match required CoO, insurance advice, phytosanitary, radiation, health, fumigation, courier and bank-intimation documents to complete presentation",
+        "obtain bank negotiation and destination customs release records",
+        "independent adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 40,
-    "public_case_tests_added": 40,
+    "public_cases_created": 41,
+    "public_case_tests_added": 41,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "RWD-EXIM-041 near-full LC utilization and superseded invoice packet fixture/tests added; CI verification pending.",
-    "github_actions_for_new_commits": "RWD-EXIM-041 added from 2024 June/July invoice emails, bank-ACKed MT700 and PI evidence; CI verification pending.",
+    "full_repository_test_suite": "RWD-EXIM-042 2026 chickpea bran LC checklist and weight/value reconciliation fixture/tests added; CI verification pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-042 added from bank-ACKed MT700, PI, invoice, packing list and truck receipt; CI verification pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
@@ -877,5 +898,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Forty public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-041). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 41 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Forty-one public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-042). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 42 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
