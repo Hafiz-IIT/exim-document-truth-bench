@@ -23,3 +23,9 @@ The source packet is therefore **not labelled gold**. The current label is a doc
 - Exercising cross-email cumulative authorization reconciliation.
 
 It is not a public release of the source transaction, a representative benchmark, or evidence of production performance.
+
+
+## Additional inspected packets
+
+- `rwd_exim_002_redacted.json`: earlier partial shipment with a non-negotiable truck-receipt copy and an issuer-authority question.
+- `rwd_exim_003_redacted.json`: amended LC, invoice/packing arithmetic, truck receipt, phytosanitary/radiation/health certificates. It records two important evidence-gating cases: **“not above 50 Bq/kg” does not prove the LC's strict “less than 50 Bq/kg” requirement**, and three certificates from the same issuer must be treated as one correlated issuer cluster rather than three independent verifiers. The shipment date is after the original deadline but within the amendment's revised window.
