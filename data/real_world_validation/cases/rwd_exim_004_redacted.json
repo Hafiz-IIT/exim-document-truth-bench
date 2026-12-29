@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-004",
+  "source_class": "real_operational_export_and_workbook_packet",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-12",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice_prior_partial_shipment",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "packing_list_prior_partial_shipment",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "truck_receipt_prior_partial_shipment",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "shipment_workbook",
+      "format": "xlsx",
+      "sheets": 11,
+      "review": "all_sheets_and_relevant_cells_inspected"
+    },
+    {
+      "kind": "truck_receipt_current_partial_shipment",
+      "format": "docx",
+      "pages": 1,
+      "review": "converted_to_pdf_and_visual_page_inspection"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_ids_tax_ids_contact_details_and_document_identifiers_removed": true,
+    "numeric_transaction_values_transformed": true,
+    "entity_names_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities, counts, monetary values and authorization balances are consistently transformed for public release. Identifiers and entity names are pseudonymized. Structural contradictions and arithmetic relationships are preserved.",
+  "shipment_120": {
+    "commodity": "wheat bran, feed grade",
+    "hs_code": "2302.30.00",
+    "net_kg": 25000,
+    "package_count": 500,
+    "package_weight_kg": 50,
+    "gross_kg": 25050,
+    "tare_kg_each": 0.1,
+    "goods_rate_usd_per_kg": 0.375,
+    "freight_rate_usd_per_kg": 0.005,
+    "goods_value_usd": 9375,
+    "freight_usd": 125,
+    "invoice_total_usd": 9500,
+    "invoice_tab_lc_ref": "LC-B",
+    "packing_list_tab_lc_ref": "LC-B",
+    "truck_receipt_docx_lc_ref": "LC-B",
+    "workbook_lc_tab_ref": "LC-A",
+    "source_invoice_date_relative_day": 0
+  },
+  "related_shipment_115": {
+    "net_kg": 41421.5,
+    "invoice_total_usd": 15740.17,
+    "lc_ref": "LC-A",
+    "shipment_date_relative_to_invoice_120": -6,
+    "authorization_usage_before_shipment_120_mt": 1436.301
+  },
+  "authorization": {
+    "authorized_quantity_mt": 2475,
+    "used_after_shipment_115_mt": 1436.301,
+    "used_after_shipment_120_mt": 1477.7225,
+    "balance_after_shipment_120_mt": 997.2775,
+    "incremental_usage_mt": 41.4215,
+    "arithmetic": "1436.301 + 41.4215 = 1477.7225; 2475 - 1477.7225 = 997.2775",
+    "validity_covers_both_shipments": true
+  },
+  "workbook_structure": {
+    "sheet_count": 11,
+    "sheets": [
+      "LC",
+      "INVOICE",
+      "PACKING LIST.",
+      "PACKING LIST",
+      "T.R.1",
+      "TRUCK_RECEIPT",
+      "PHYTO",
+      "HEALTH",
+      "RADIATION",
+      "FUMIGATION",
+      "PACKING"
+    ],
+    "lc_sheet_reference": "LC-A",
+    "invoice_sheet_reference": "LC-B",
+    "margs_packing_list_sheet_reference": "LC-B",
+    "other_exporter_packing_list_sheet_reference": "LC-A",
+    "other_exporter_packing_list_present": true,
+    "t_r_1_sheet_reference": "LC-A",
+    "truck_receipt_sheet_reference": "LC-A",
+    "phyto_sheet_reference": "LC-A",
+    "health_sheet_reference": "LC-A",
+    "radiation_sheet_reference": "LC-A",
+    "fumigation_sheet_reference": "LC-A",
+    "stale_proforma_reference_in_truck_receipt_sheet": true,
+    "stale_reference_description": "older proforma identifier and contract date remain in the TRUCK_RECEIPT worksheet",
+    "formula_errors_in_t_r_1_sheet": [
+      "#REF! in total net weight",
+      " #REF! in total gross weight"
+    ]
+  },
+  "document_observations": {
+    "prior_invoice_115": {
+      "net_kg": 41421.5,
+      "goods_plus_freight_arithmetic": "PASS",
+      "packing_list_and_invoice_arithmetic": "PASS",
+      "truck_receipt_marking": "NON-NEGOTIABLE COPY",
+      "lc_reference": "LC-A"
+    },
+    "current_invoice_120": {
+      "net_kg": 25000,
+      "gross_kg": 25050,
+      "goods_value_usd": 9375,
+      "freight_usd": 125,
+      "total_usd": 9500,
+      "lc_reference": "LC-B",
+      "export_authorization_usage_mt": 1477.7225
+    },
+    "current_packing_list": {
+      "exporter_entity": "Exporter_A",
+      "invoice_reference": "Invoice_120",
+      "lc_reference": "LC-B",
+      "net_kg": 25000,
+      "gross_kg": 25050,
+      "package_count": 500
+    },
+    "duplicate_packing_list_tab": {
+      "exporter_entity": "Exporter_B",
+      "invoice_reference": "Invoice_120",
+      "lc_reference": "LC-A",
+      "net_kg": 25000,
+      "gross_kg": 25050,
+      "status": "MIXED_ENTITY_OR_STALE_WORKSHEET_REQUIRES_REVIEW"
+    },
+    "current_truck_receipt_docx": {
+      "lc_reference": "LC-B",
+      "invoice_reference": "Invoice_120",
+      "negotiability_marking": "NON-NEGOTIABLE COPY",
+      "freight_prepaid_marking_visible": true,
+      "consignee_bank_details_present": true
+    },
+    "workbook_lc_tab": {
+      "lc_reference": "LC-A",
+      "invoice_reference": "Invoice_120",
+      "status": "CONFLICTS_WITH_INVOICE_AND_CURRENT_TRUCK_RECEIPT"
+    },
+    "workbook_truck_receipt_tab": {
+      "lc_reference": "LC-A",
+      "invoice_reference": "Invoice_120",
+      "stale_proforma_reference": true,
+      "status": "CONFLICTING_REFERENCE_AND_STALE_TEMPLATE_CONTENT"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-401",
+      "severity": "critical",
+      "category": "cross_sheet_lc_reference_conflict",
+      "status": "observed",
+      "claim": "The workbook's LC, T.R.1, TRUCK_RECEIPT, PHYTO, HEALTH, RADIATION and FUMIGATION sheets reference LC-A, while its INVOICE and MARGS PACKING LIST sheets and the separate truck-receipt DOCX reference LC-B.",
+      "action": "STOP_AUTOMATED_RELEASE_UNTIL_AUTHORITATIVE_LC_IS_CONFIRMED",
+      "caveat": "The actual LC-B document was not attached; the spreadsheet LC tab is not a substitute for the bank-issued credit."
+    },
+    {
+      "id": "F-402",
+      "severity": "high",
+      "category": "mixed_entity_worksheet",
+      "status": "observed",
+      "claim": "A second packing-list worksheet in the same workbook identifies a different exporter entity while reusing the same invoice reference and LC-A.",
+      "action": "ISOLATE_WORKSHEET_AND_CONFIRM_CORRECT_ENTITY"
+    },
+    {
+      "id": "F-403",
+      "severity": "high",
+      "category": "stale_template_content",
+      "status": "observed",
+      "claim": "The TRUCK_RECEIPT worksheet retains an older proforma reference and contract date unrelated to the current invoice sequence.",
+      "action": "REBUILD_FROM_AUTHORIZED_CURRENT_SOURCE"
+    },
+    {
+      "id": "F-404",
+      "severity": "high",
+      "category": "formula_integrity",
+      "status": "observed",
+      "claim": "The T.R.1 worksheet contains #REF! errors in total net and gross weight cells.",
+      "action": "REPAIR_FORMULAS_AND_RECALCULATE_BEFORE_USE"
+    },
+    {
+      "id": "F-405",
+      "severity": "high",
+      "category": "documentary_form_mismatch",
+      "status": "observed_in_current_docx",
+      "claim": "The truck-receipt DOCX is visibly marked NON-NEGOTIABLE COPY despite being addressed to the bank and carrying a freight-prepaid stamp.",
+      "action": "REQUEST_ORIGINAL_NEGOTIABLE_RECEIPT_OR_CHECK_LC_TERMS"
+    },
+    {
+      "id": "F-406",
+      "severity": "medium",
+      "category": "authorization_ledger_reconciliation",
+      "status": "arithmetic_reconciles",
+      "claim": "The change in cumulative used quantity between the prior and current invoice records equals the prior shipment quantity after transformation.",
+      "action": "KEEP_CROSS_INVOICE_LINK_AND_VERIFY_FULL_LEDGER"
+    }
+  ],
+  "checks": {
+    "invoice_goods_plus_freight": "PASS",
+    "package_count_and_net_weight": "PASS",
+    "net_to_gross_tare": "PASS",
+    "cross_email_authorization_usage_delta": "PASS",
+    "workbook_lc_reference_consistency": "FAIL",
+    "workbook_entity_consistency": "FAIL",
+    "workbook_stale_reference_screen": "FAIL",
+    "workbook_formula_integrity": "FAIL",
+    "truck_receipt_negotiability": "FAIL_FOR_INSPECTED_COPY",
+    "authoritative_lc_b_available": "NO",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "obtain the actual bank-issued LC-B copy and confirm the authoritative LC reference",
+      "confirm whether the second packing-list tab belongs to a different transaction",
+      "repair or exclude stale workbook sheets and #REF! formulas",
+      "locate the original negotiable truck receipt",
+      "confirm the authorization ledger against all shipments under the same authorization"
+    ]
+  }
+}
