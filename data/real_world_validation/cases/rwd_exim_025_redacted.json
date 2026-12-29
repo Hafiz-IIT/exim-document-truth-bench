@@ -25,7 +25,7 @@
     },
     {
       "kind": "shipment_A_MT700",
-      "alias": "LC-25010509",
+      "alias": "LC-A",
       "date": "2025-09-08",
       "review": "native_text_review"
     },
@@ -49,13 +49,13 @@
     },
     {
       "kind": "shipment_B_MT700",
-      "alias": "LC-25011481",
+      "alias": "LC-B",
       "date": "2025-09-10",
       "review": "native_text_review"
     },
     {
       "kind": "shipment_B_MT799_correction",
-      "alias": "LC-25011481-CORR",
+      "alias": "LC-B-CORR",
       "date": "2025-09-11",
       "review": "native_text_review"
     }
@@ -74,7 +74,7 @@
       "invoice_alias": "INV-A",
       "invoice_number": "INV-ALPHA-021",
       "invoice_date": "2025-09-10",
-      "lc_alias": "LC-25010509",
+      "lc_alias": "LC-A",
       "lc_date": "2025-09-08",
       "lc_issuing_bank_alias": "Bank-A",
       "lc_amount_usd": 7250,
@@ -114,7 +114,7 @@
       "invoice_alias": "INV-B",
       "invoice_number": "INV-ALPHA-021",
       "invoice_date": "2025-09-11",
-      "lc_alias": "LC-25011481",
+      "lc_alias": "LC-B",
       "lc_date": "2025-09-10",
       "lc_issuing_bank_alias": "Bank-B",
       "lc_amount_usd": 7250,
