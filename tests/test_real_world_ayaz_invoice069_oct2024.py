@@ -33,6 +33,17 @@ class AyazInvoice069ProformaConflictTests(unittest.TestCase):
         self.assertEqual(len(manifest["attachments_observed"]), 3)
         self.assertEqual(set(manifest["unattached_from_this_message"]), {"LC_copy", "proforma_invoice"})
 
+
+    def test_prior_invoice_chain_visually_reconciles_to_same_pi_rate(self):
+        pi = self.case["referenced_pi"]
+        prior = pi["prior_shipments"]
+        self.assertEqual([x["bags"] for x in prior], [1866, 1500, 1500])
+        self.assertEqual([x["quantity_kg"] for x in prior], [69042, 75000, 75000])
+        self.assertAlmostEqual(sum(x["quantity_kg"] for x in prior), 219042)
+        self.assertAlmostEqual(sum(x["invoice_value_usd"] for x in prior), 65712.60)
+        self.assertTrue(all(x["goods_rate_usd_per_kg"] == 0.295 for x in prior))
+        self.assertAlmostEqual(pi["quantity_kg"] - pi["prior_shipments_total_quantity_kg"], 8095.8)
+
     def test_invoice_069_lc_terms_are_not_inferred(self):
         receipt = self.case["reconciliations"]["receipt_form"]
         self.assertEqual(receipt["status"], "DO_NOT_INFER_INVOICE_069_LC_NONCOMPLIANCE_WITHOUT_ITS_MT700")
