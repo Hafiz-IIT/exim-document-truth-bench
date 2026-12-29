@@ -529,18 +529,39 @@
         "retrieve official DGFT authorization and utilization ledger to resolve printed issue-date and cumulative-usage differences",
         "obtain independent domain reviewer adjudication"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-026",
+      "period": "2025-10",
+      "document_count": 5,
+      "document_types": [
+        "commercial_invoice_original_version",
+        "commercial_invoice_reissued_version",
+        "packing_list",
+        "truck_receipt",
+        "MT700"
+      ],
+      "status": "two invoice versions visually compared; fresh invoice changes freight line by USD 0.01 source value while total remains unchanged and displayed arithmetic reconciles; shipment weights reconcile; attached truck receipt is NON-NEGOTIABLE COPY despite LC original plus three copies requirement",
+      "public_case": "cases/rwd_exim_026_redacted.json",
+      "open_items": [
+        "verify which invoice version was actually submitted to negotiating bank",
+        "obtain original truck receipt plus three required copies and bank presentation record",
+        "reconstruct complete authorization utilization ledger across all linked partial shipments",
+        "obtain independent domain reviewer adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 24,
-    "public_case_tests_added": 24,
+    "public_cases_created": 25,
+    "public_case_tests_added": 25,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "GitHub Actions passed 206 unit tests on run 52600096915; RWD-EXIM-025 tests added and CI pending",
-    "github_actions_for_new_commits": "RWD-EXIM-025 duplicate-identifier case and tests committed; CI pending",
+    "full_repository_test_suite": "Previous CI passed 206 tests; RWD-EXIM-025 and RWD-EXIM-026 tests added, current CI pending",
+    "github_actions_for_new_commits": "RWD-EXIM-026 invoice-reissue case and tests committed; CI pending",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
+    "Verify October 2025 invoice 027 reissue version submitted to the bank and obtain the original truck-receipt presentation set.",
     "Resolve September 2025 duplicate TOGE/021 invoice and truck receipt identifiers using original invoice register, transport operator register, official authorization and final bank presentation records.",
     "Inspect VAMA AYAZ invoice 003 related shipment sequence (invoice 001/002/004), verify packing-list OCR candidates and truck receipt image, and search for LC-required certificates and shipment advice.",
     "Continue the sender's 2021-present business-document stream; inspect attachment contents, not just filenames.",
@@ -549,5 +570,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Twenty-four public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-025). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 25 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Twenty-five public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-026). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 26 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
