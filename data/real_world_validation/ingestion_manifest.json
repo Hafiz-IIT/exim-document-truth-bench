@@ -781,15 +781,53 @@
         "obtain destination customs release record if final import completion is claimed",
         "independent adjudication"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-038",
+      "period": "2024-06-03_to_2024-06-06",
+      "document_count": 4,
+      "document_types": [
+        "two_invoice_email_packets",
+        "bank_ACKed_MT700",
+        "scanned_PI"
+      ],
+      "status": "two shipments total 149998kg/USD50249.34 against 150000kg/USD50250 LC/PI; 2kg and USD0.66 remain",
+      "public_case": "cases/rwd_exim_038_redacted.json",
+      "open_items": [
+        "confirm final bank negotiation and any other drawings",
+        "destination customs release evidence",
+        "independent adjudication"
+      ]
+    },
+    {
+      "case_id": "RWD-EXIM-039",
+      "period": "2024-06-25_to_2024-06-26",
+      "document_count": 7,
+      "document_types": [
+        "three_invoice035_related_email_records",
+        "invoice035_signed_scan",
+        "invoice036_email_and_scan",
+        "invoice037_fresh_email_and_scan",
+        "bank_ACKed_MT700",
+        "PI"
+      ],
+      "status": "invoice035 email says USD33500 while signed scan says USD33100; scan matches LC/PI rate; one related email subject/body mismatch describes invoice034; invoice037 fresh packet supersedes earlier",
+      "public_case": "cases/rwd_exim_039_redacted.json",
+      "open_items": [
+        "confirm final invoice035 value in bank presentation",
+        "resolve misthreaded invoice034 email and preserve superseded versions",
+        "bank negotiation and customs release records",
+        "independent adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 36,
-    "public_case_tests_added": 36,
+    "public_cases_created": 38,
+    "public_case_tests_added": 38,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "RWD-EXIM-037 contract-to-SWIFT-to-bank-realisation payment chain fixture and tests added; CI verification pending.",
-    "github_actions_for_new_commits": "RWD-EXIM-037 added from signed contract, buyer-accepted PI, MT103 ACK, invoice, packing list, truck receipt and bank inward-remittance advice; CI verification pending.",
+    "full_repository_test_suite": "RWD-EXIM-038 near-exact LC utilization and RWD-EXIM-039 invoice email-vs-signed-scan conflict fixtures/tests added; CI verification pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-038/039 added from 2024 June invoice emails, bank-ACKed MT700, PI and scanned invoice evidence; CI verification pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
@@ -804,5 +842,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Thirty-six public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-037). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 37 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Thirty-eight public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-039). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 39 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
