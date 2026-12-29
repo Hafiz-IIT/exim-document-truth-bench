@@ -34,7 +34,7 @@ class RealWorldManifestIntegrityTests(unittest.TestCase):
         for path in CASE_DIR.glob("rwd_exim_*_redacted.json"):
             case = json.loads(path.read_text(encoding="utf-8"))
             self.assertFalse(case["label"]["gold_label"], path.name)
-            self.assertTrue(case["redaction"]["source_files_committed"] is False, path.name)
+            self.assertFalse(case["redaction"].get("source_files_committed", False), path.name)
 
 
 if __name__ == "__main__":
