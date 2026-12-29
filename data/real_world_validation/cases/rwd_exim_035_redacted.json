@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-035",
+  "source_class": "real_operational_2025_two_partial_shipments_lc_tolerance_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-10",
+  "source_documents": [
+    {
+      "kind": "invoice_028_email_packet",
+      "alias": "INV-KAPPA-028",
+      "date": "2025-10-11",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_029_email_packet",
+      "alias": "INV-KAPPA-029",
+      "date": "2025-10-14",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700_ACK",
+      "alias": "LC-KAPPA-1632",
+      "date": "2025-10-07",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "scanned_proforma_invoice_sub_pi_1",
+      "alias": "PI-KAPPA-026-1",
+      "date": "2025-09-24",
+      "review": "page_image_visually_reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD totals are scaled by 0.1; parties and identifiers are pseudonymized. Unit rates, dates and tolerance percentages are preserved.",
+  "credit": {
+    "lc_alias": "LC-KAPPA-1632",
+    "issue_date": "2025-10-07",
+    "amount_usd": 55100,
+    "quantity_kg": 190000,
+    "goods_rate_usd_per_kg": 0.285,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.29,
+    "partial_shipments_allowed": true,
+    "tolerance_percent": 10,
+    "allowed_quantity_with_tolerance_kg": 209000,
+    "allowed_amount_with_tolerance_usd": 60610,
+    "latest_shipment": "2025-12-02",
+    "expiry": "2026-01-04",
+    "pi_alias": "PI-KAPPA-026-1",
+    "pi_date": "2025-09-24",
+    "master_pi_date": "2024-11-11",
+    "pi_quantity_kg": 190000,
+    "pi_goods_value_usd": 54150,
+    "pi_freight_usd": 950,
+    "pi_total_usd": 55100
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-KAPPA-028",
+      "invoice_number": "TOGE/028/2025-26",
+      "date": "2025-10-11",
+      "quantity_kg": 100048,
+      "value_usd": 29013.92
+    },
+    {
+      "invoice_alias": "INV-KAPPA-029",
+      "invoice_number": "TOGE/029/2025-26",
+      "date": "2025-10-14",
+      "quantity_kg": 102012,
+      "value_usd": 29583.48
+    }
+  ],
+  "aggregate_quantity_kg": 202060,
+  "aggregate_value_usd": 58597.4,
+  "remaining_to_tolerance_quantity_kg": 6940,
+  "remaining_to_tolerance_value_usd": 2012.6,
+  "reconciliation": {
+    "quantity": "100,048 + 102,012 = 202,060 kg against 209,000 kg tolerance ceiling; remaining 6,940 kg.",
+    "value": "USD 29,013.92 + USD 29,583.48 = USD 58,597.40 against USD 60,610 tolerance ceiling; remaining USD 2,012.60.",
+    "pricing": "Both invoice values reconcile at USD 0.285/kg goods plus USD 0.005/kg freight."
+  },
+  "findings": [
+    {
+      "id": "F-3501",
+      "severity": "medium",
+      "category": "near_tolerance_ceiling",
+      "status": "within_tolerance_with_remaining_headroom",
+      "claim": "The two invoice emails total 202,060 kg/USD 58,597.40 against a 190,000 kg/USD 55,100 MT700 with explicit ±10% tolerance. The total is within the 209,000 kg/USD 60,610 ceiling, leaving 6,940 kg and USD 2,012.60.",
+      "action": "CHECK_ANY_FURTHER_DRAWINGS_OR_ADJUSTMENTS_BEFORE_FINAL_CREDIT_UTILIZATION"
+    },
+    {
+      "id": "F-3502",
+      "severity": "informational",
+      "category": "invoice_rate_arithmetic",
+      "status": "both_invoice_values_reconcile",
+      "claim": "Both invoice email values equal quantity multiplied by USD 0.285/kg goods plus USD 0.005/kg freight, rounded to cents.",
+      "action": "RETAIN_AS_A_POSITIVE_PARTIAL_SHIPMENT_CONTROL_CASE"
+    }
+  ],
+  "scope": "The review covers two distinct invoice email packets, the bank-issued MT700 ACK and scanned PI subreference /1. Exact LC-number search returned these two invoice threads in the inspected date range. The two shipments total 202,060 kg/USD 58,597.40 against the explicit +10% tolerance ceiling of 209,000 kg/USD 60,610. The located sequence is within tolerance with remaining headroom; final bank presentation, any other drawings and payment remain unverified.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
