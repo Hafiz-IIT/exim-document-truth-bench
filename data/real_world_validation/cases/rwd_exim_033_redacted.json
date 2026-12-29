@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-033",
+  "source_class": "real_operational_2025_three_lc_four_pi_subchain_invoice_reuse_and_tolerance_allocation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-09",
+  "source_documents": [
+    {
+      "kind": "invoice_019_020_021_023_email_packets",
+      "alias": "INV-THETA-019-023",
+      "date_range": "2025-09-08_to_2025-09-16",
+      "review": "four_email_bodies_and_attachment_manifests_reviewed"
+    },
+    {
+      "kind": "invoice_021_022_email_packets",
+      "alias": "INV-THETA-021B-022",
+      "date_range": "2025-09-11_to_2025-09-15",
+      "review": "two_email_bodies_and_attachment_manifests_reviewed"
+    },
+    {
+      "kind": "LC_0509_MT700_message_preparation_report",
+      "alias": "LC-THETA-0509",
+      "date": "2025-09-08",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "LC_11481_bank_SWIFT_MT700_ACK_and_FIN799_correction",
+      "alias": "LC-THETA-11481",
+      "date": "2025-09-10_to_2025-09-11",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "LC_11512_bank_SWIFT_MT700_ACK",
+      "alias": "LC-THETA-11512",
+      "date": "2025-09-16",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "three_PI_subreferences",
+      "alias": "PI-THETA-042-1-2-3",
+      "date_range": "2025-09-08_to_2025-09-15",
+      "review": "attachment_manifests_and_PI_3_page_image_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD amounts are scaled by 0.1 in public case. Rates, dates, invoice sequence numbers and tolerance percentages are preserved. Public values are not source values.",
+  "common_terms": {
+    "product": "WHEAT BRAN (ANIMAL FEED GRADE)",
+    "goods_rate_usd_per_kg": 0.285,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.29,
+    "partial_shipments_allowed": true,
+    "lc_and_pi_baseline_per_chain": {
+      "quantity_kg": 250000,
+      "amount_usd": 72500
+    },
+    "tolerance_percent": 10
+  },
+  "chains": [
+    {
+      "lc_alias": "LC-THETA-0509",
+      "issue_date": "2025-09-08",
+      "source_record_type": "MT700 message-preparation report; network ACK not included in reviewed attachment",
+      "pi_alias": "PI-THETA-042-1",
+      "pi_date": "2025-09-08",
+      "invoices": [
+        {
+          "alias": "INV-THETA-019",
+          "invoice_number": "TOGE/019/2025-26",
+          "date": "2025-09-08",
+          "quantity_kg": 121000,
+          "value_usd": 35090
+        },
+        {
+          "alias": "INV-THETA-020",
+          "invoice_number": "TOGE/020/2025-26",
+          "date": "2025-09-09",
+          "quantity_kg": 71692,
+          "value_usd": 20790.68
+        },
+        {
+          "alias": "INV-THETA-021-A",
+          "invoice_number": "TOGE/021/2025-26",
+          "date": "2025-09-10",
+          "quantity_kg": 75024,
+          "value_usd": 21756.96,
+          "invoice_number_reuse_group": "TOGE-021-REUSED"
+        },
+        {
+          "alias": "INV-THETA-023",
+          "invoice_number": "TOGE/023/2025-26",
+          "date": "2025-09-16",
+          "quantity_kg": 75024,
+          "value_usd": 21756.96
+        }
+      ],
+      "aggregate_quantity_kg": 342740,
+      "aggregate_value_usd": 99394.6,
+      "allowed_with_10pct_tolerance_quantity_kg": 275000,
+      "allowed_with_10pct_tolerance_value_usd": 79750,
+      "excess_beyond_tolerance_quantity_kg": 67740,
+      "excess_beyond_tolerance_value_usd": 19644.6,
+      "without_021_quantity_kg": 267716,
+      "without_021_value_usd": 77637.64,
+      "conditional_assessment": "If all four listed invoice records, including INV-THETA-021-A, are allocated to this credit, the total exceeds the original 250,000 kg/USD 72,500 baseline and its stated +10% tolerance. If the repeated invoice-number 021 record is a misallocation/replacement rather than a separate drawing, the other three records total 267,716 kg/USD 77,637.64, within the 10% ceiling. The LC copy attached is a message-preparation report, not a network-ACKed final issue copy."
+    },
+    {
+      "lc_alias": "LC-THETA-11481",
+      "issue_date": "2025-09-10",
+      "source_record_type": "bank-issued SWIFT MT700 ACK",
+      "pi_alias": "PI-THETA-042-2",
+      "pi_date": "2025-09-09",
+      "correction": {
+        "date": "2025-09-11",
+        "message_type": "FIN799",
+        "action": "correct master PI reference from MEC/P/042/24-25/2 to MEC/P/042/24-25"
+      },
+      "invoices": [
+        {
+          "alias": "INV-THETA-021-B",
+          "invoice_number": "TOGE/021/2025-26",
+          "date": "2025-09-11",
+          "quantity_kg": 177048,
+          "value_usd": 51343.92,
+          "invoice_number_reuse_group": "TOGE-021-REUSED"
+        },
+        {
+          "alias": "INV-THETA-022",
+          "invoice_number": "TOGE/022/2025-26",
+          "date": "2025-09-15",
+          "quantity_kg": 67414,
+          "value_usd": 19550.06
+        }
+      ],
+      "aggregate_quantity_kg": 244462,
+      "aggregate_value_usd": 70893.98,
+      "allowed_with_10pct_tolerance_quantity_kg": 275000,
+      "allowed_with_10pct_tolerance_value_usd": 79750,
+      "remaining_to_base_quantity_kg": 5538,
+      "remaining_to_base_value_usd": 1606.02,
+      "conditional_assessment": "The two listed invoice emails total 244,462 kg/USD 70,893.98 against 250,000 kg/USD 72,500, within the baseline before tolerance. Invoice number TOGE/021/2025-26 is reused for a different date, quantity, value and LC from INV-THETA-021-A; both email records are distinct, but the numbering collision must be resolved against signed invoice originals and bank presentation."
+    },
+    {
+      "lc_alias": "LC-THETA-11512",
+      "issue_date": "2025-09-16",
+      "source_record_type": "bank-issued SWIFT MT700 ACK",
+      "pi_alias": "PI-THETA-042-3",
+      "pi_date": "2025-09-15",
+      "invoices": [
+        {
+          "alias": "INV-THETA-024",
+          "invoice_number": "TOGE/024/2025-26",
+          "date": "2025-09-20",
+          "quantity_kg": 50000,
+          "value_usd": 14500
+        },
+        {
+          "alias": "INV-THETA-025",
+          "invoice_number": "TOGE/025/2025-26",
+          "date": "2025-09-22",
+          "quantity_kg": 50024,
+          "value_usd": 14506.96
+        },
+        {
+          "alias": "INV-THETA-026",
+          "invoice_number": "TOGE/026/2025-26",
+          "date": "2025-09-24",
+          "quantity_kg": 100048,
+          "value_usd": 29013.92
+        },
+        {
+          "alias": "INV-THETA-027",
+          "invoice_number": "TOGE/027/2025-26",
+          "date": "2025-10-02",
+          "quantity_kg": 74925,
+          "value_usd": 21728.25
+        }
+      ],
+      "aggregate_quantity_kg": 274997,
+      "aggregate_value_usd": 79749.13,
+      "allowed_with_10pct_tolerance_quantity_kg": 275000,
+      "allowed_with_10pct_tolerance_value_usd": 79750,
+      "remaining_to_tolerance_quantity_kg": 3,
+      "remaining_to_tolerance_value_usd": 0.87,
+      "conditional_assessment": "The four located invoice records total 274,997 kg/USD 79,749.13, which is within the explicitly stated ±10% tolerance ceiling of 275,000 kg/USD 79,750 by only 3 kg and USD 0.87. This is not an overrun in the inspected invoice sequence, but it is a near-ceiling allocation and any other presentation, debit/credit note or rounding treatment could change the final result."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-3301",
+      "severity": "high",
+      "category": "conditional_lc_tolerance_allocation",
+      "status": "conditional_on_duplicate_invoice_021_resolution_and_complete_allocation",
+      "claim": "For LC-THETA-0509, four invoice emails total 342,740 kg/USD 99,394.60, above the +10% tolerance ceiling of 275,000 kg/USD 79,750 by 67,740 kg/USD 19,644.60 if all four are distinct drawings. Excluding the reused TOGE/021 identifier yields 267,716 kg/USD 77,637.64, within tolerance. The reused TOGE/021 invoice number appears under two different LCs with different dates, quantities and values. The LC attachment for 0509 is a preparation report rather than a network ACK.",
+      "action": "OBTAIN_SIGNED_ORIGINALS_AND_FINAL_BANK_PRESENTATION_ALLOCATION_FOR_BOTH_TO_GE_021_RECORDS; VERIFY_0509_FINAL_SWIFT_ISSUE_AND_ANY_AMENDMENTS"
+    },
+    {
+      "id": "F-3302",
+      "severity": "medium",
+      "category": "invoice_identifier_collision",
+      "status": "confirmed_email_level_identifier_reuse",
+      "claim": "TOGE/021/2025-26 appears on 10-Sep-2025 for 75,024 kg/USD 21,756.96 under LC-THETA-0509 and again on 11-Sep-2025 for 177,048 kg/USD 51,343.92 under LC-THETA-11481. The distinct dates, quantities, values, LC references and PI subreferences mean this is a confirmed identifier collision in the email records, not proof of duplicate billing or fraud.",
+      "action": "CHECK_SIGNED_INVOICE_NUMBERS_AND_ACCOUNTING_REGISTER; CORRECT_OR_EXPLAIN_REUSED_INVOICE_ID"
+    },
+    {
+      "id": "F-3303",
+      "severity": "informational",
+      "category": "lc_correction_pi_versioning",
+      "status": "bank_acknowledged_FIN799_correction",
+      "claim": "For LC-THETA-11481, the bank-ACKed FIN799 dated 11-Sep corrects the master PI reference in field 45A by removing the trailing /2. The invoice packet carries the corrected LC copy and the PI subreference /2.",
+      "action": "PRESERVE_CORRECTION_WITH_THE_CREDIT_CHAIN"
+    },
+    {
+      "id": "F-3304",
+      "severity": "high",
+      "category": "near_tolerance_ceiling",
+      "status": "within_tolerance_by_3kg_and_0_87_usd",
+      "claim": "LC-THETA-11512's four located invoices total 274,997 kg/USD 79,749.13, within its 10% tolerance maximum of 275,000 kg/USD 79,750 by only 3 kg and USD 0.87.",
+      "action": "RECONCILE_FINAL_BANK_PRESENTATION_AND_ANY_ADDITIONAL_DRAWINGS_OR_ADJUSTMENTS"
+    }
+  ],
+  "scope": "The review covers twelve invoice email threads across three September 2025 documentary-credit chains, the LC-0509 MT700 preparation report, bank-ACKed MT700 copies for LC-11481 and LC-11512, one bank-ACKed FIN799 correction for LC-11481, and PI references /1, /2 and /3 (PI /3 visually reviewed). Search by exact LC references returned four invoice threads for 0509, two for 11481 and four for 11512. The invoice number TOGE/021/2025-26 is reused across two LC chains with materially different data. The 0509 potential tolerance exceedance depends on resolving that collision and verifying final credit allocation. The 11512 sequence is within tolerance by a very narrow margin. No final bank negotiation/payment, customs release or fraud conclusion.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_not_independently_adjudicated"
+  }
+}
