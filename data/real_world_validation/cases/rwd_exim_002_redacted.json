@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-002",
+  "source_class": "real_operational_export_packet",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-09",
+  "source_documents": [
+    {
+      "kind": "documentary_credit",
+      "pages": 5,
+      "review": "native_text_extraction_and_clause_review"
+    },
+    {
+      "kind": "commercial_invoice",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "packing_list",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "truck_receipt",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "health_certificate",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "proforma_invoice",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "dgft_export_authorization",
+      "pages": 2,
+      "review": "visual_page_inspection_and_signature_panel"
+    }
+  ],
+  "redaction": {
+    "source_pdfs_committed": false,
+    "party_names_addresses_tax_ids_bank_ids_account_numbers_contact_details_and_original_document_ids_removed": true,
+    "all_numeric_transaction_values_consistently_transformed": true,
+    "relative_timing_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "All quantities, bag counts, values, licence limits and cumulative totals below are transformed public-fixture values. Do not use them as the original shipment's values.",
+  "shipment": {
+    "commodity": "wheat bran, animal-feed grade",
+    "hs_code": "2302.30.00",
+    "current_partial_shipment_net_kg": 38800,
+    "packages": 1000,
+    "package_breakdown": [
+      {
+        "count": 600,
+        "net_kg_each": 40
+      },
+      {
+        "count": 400,
+        "net_kg_each": 37
+      }
+    ],
+    "gross_kg": 38900,
+    "tare_kg_each": 0.1,
+    "goods_rate_usd_per_kg": 0.285,
+    "freight_rate_usd_per_kg": 0.005,
+    "goods_value_usd": 11058,
+    "freight_usd": 194,
+    "invoice_total_usd": 11252,
+    "currency": "USD",
+    "origin": "India",
+    "destination": "Bangladesh",
+    "mode": "road_truck",
+    "incoterm": "CPT"
+  },
+  "related_prior_partial_shipment": {
+    "net_kg": 65400,
+    "invoice_value_usd": 18966,
+    "relationship": "same transformed LC / authorization chain"
+  },
+  "authorization": {
+    "authorized_quantity_mt": 500,
+    "cumulative_used_after_two_shipments_mt": 104.2,
+    "balance_mt": 395.8,
+    "first_partial_shipment_mt": 65.4,
+    "second_partial_shipment_mt": 38.8,
+    "arithmetic": "65.4 + 38.8 = 104.2; 500 - 104.2 = 395.8",
+    "digital_signature_panel_observed": "valid signature indicator shown on inspected authorization",
+    "caution": "Visual signature indicator is not a cryptographic verification by this benchmark."
+  },
+  "lc_terms": {
+    "partial_shipments": "allowed",
+    "goods_quantity_mt": 100,
+    "quantity_tolerance_percent": 10,
+    "latest_shipment_relative_day": 70,
+    "required_truck_receipt": "full set of clean truck receipt drawn or endorsed to order of issuing bank",
+    "truck_receipt_must_mark_freight_prepaid": true,
+    "required_health_certificate": "government of exporting country or competent authority",
+    "other_required_categories": [
+      "certificate_of_origin",
+      "insurance_shipment_advice",
+      "phytosanitary_certificate",
+      "radiation_certificate_with_threshold",
+      "fumigation_certificate",
+      "roadworthy_packing_certificate",
+      "approved_truck_operator_certificate",
+      "customs_passed_export_application_and_invoice",
+      "bag_marking_confirmation"
+    ]
+  },
+  "document_observations": {
+    "invoice": {
+      "goods_rate_usd_per_kg": 0.285,
+      "freight_rate_usd_per_kg": 0.005,
+      "goods_value_usd": 11058,
+      "freight_usd": 194,
+      "total_usd": 11252,
+      "net_kg": 38800,
+      "gross_kg": 38900,
+      "hs_code": "2302.30.00",
+      "cross_references_lc_and_proforma": true
+    },
+    "packing_list": {
+      "packages": 1000,
+      "package_breakdown": [
+        {
+          "count": 600,
+          "net_kg_each": 40
+        },
+        {
+          "count": 400,
+          "net_kg_each": 37
+        }
+      ],
+      "net_kg": 38800,
+      "gross_kg": 38900,
+      "tare_kg_each": 0.1,
+      "arithmetic_pass": true
+    },
+    "truck_receipt": {
+      "receipt_date_relative_to_lc_issue": "after",
+      "freight_prepaid_marking_visible": true,
+      "negotiability_marking": "NON-NEGOTIABLE COPY",
+      "satisfies_original_to_order_requirement": false
+    },
+    "health_certificate": {
+      "goods_declared_fit_for_animal_or_poultry_consumption": true,
+      "issuer_role_shown": "surveyor_and_loss_assessor",
+      "government_approval_claim_present": true,
+      "authority_status": "REQUIRES_INDEPENDENT_VERIFICATION"
+    },
+    "export_authorization": {
+      "hs_code": "2302.30.00",
+      "permitted_buyer_and_destination_match": true,
+      "loading_and_discharge_route_match": true,
+      "signature_status_panel": "VALID_INDICATOR_VISIBLE",
+      "cumulative_usage_reconciles_with_two_email_shipments": true
+    },
+    "proforma_invoice": {
+      "commodity_hs_code_rate_and_freight_align_with_lc": true,
+      "partial_shipment_allowed_in_terms": true
+    }
+  },
+  "findings": [
+    {
+      "id": "F-201",
+      "severity": "high",
+      "status": "observed_in_inspected_copy",
+      "category": "documentary_form_mismatch",
+      "claim": "The truck receipt copy is marked NON-NEGOTIABLE COPY, while the LC requires a clean receipt drawn or endorsed to the issuing bank.",
+      "action": "REQUEST_ORIGINAL_OR_ESCALATE",
+      "caveat": "A separate compliant original may exist outside the inspected packet."
+    },
+    {
+      "id": "F-202",
+      "severity": "medium",
+      "status": "requires_external_authority_check",
+      "category": "issuer_authority",
+      "claim": "The health certificate is signed by a surveyor/loss assessor; the page states government approval, but the issuing authority's competence is not independently established by the PDF.",
+      "action": "VERIFY_ISSUER_AUTHORITY"
+    },
+    {
+      "id": "F-203",
+      "severity": "medium",
+      "status": "not_observed_in_seven_attachment_packet",
+      "category": "packet_completeness",
+      "claim": "Several LC-required certificates and supporting shipment records are not in the inspected seven-file packet.",
+      "action": "SEARCH_RELATED_EMAILS_AND_REQUEST_EVIDENCE",
+      "caveat": "Not observed in this email packet is not equivalent to absent from the complete transaction record."
+    }
+  ],
+  "checks": {
+    "invoice_goods_plus_freight_total": "PASS",
+    "package_weight_sum": "PASS",
+    "net_to_gross_tare_arithmetic": "PASS",
+    "invoice_packing_quantity_and_weight": "PASS",
+    "hs_code_and_commodity_consistency": "PASS",
+    "partial_shipment_within_transformed_lc_tolerance": "PASS",
+    "cumulative_export_authorization_usage": "PASS",
+    "truck_receipt_original_form": "FAIL_FOR_INSPECTED_COPY",
+    "health_certificate_issuer_competence": "UNVERIFIED",
+    "full_lc_packet_completeness": "NOT_DETERMINED",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "locate a separate original truck receipt",
+      "verify health certificate issuer authority",
+      "locate all remaining LC-required documents",
+      "obtain experienced customs/documentation professional review"
+    ]
+  }
+}
