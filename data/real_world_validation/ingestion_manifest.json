@@ -329,11 +329,30 @@
         "obtain CoO, insurance shipment advice, phytosanitary, radiation, health and fumigation certificates",
         "obtain beneficiary compliance certificates, courier receipt, customs/transport/package marking evidence"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-016",
+      "period": "2025-12",
+      "document_count": 6,
+      "document_types": [
+        "commercial_invoice",
+        "SWIFT_MT700",
+        "SWIFT_FIN799_correction",
+        "packing_list",
+        "proforma_invoice",
+        "truck_receipt"
+      ],
+      "status": "invoice_packing_truck_PI_and_LC_reconcile; FIN799 correction explicitly deletes erroneous 22-Nov-2025 date from field 45A and is network-ACKed; DGFT authorization valid on invoice date; original truck receipt set and remaining LC docs not in customs packet",
+      "public_case": "cases/rwd_exim_016_redacted.json",
+      "open_items": [
+        "obtain original truck receipt plus three copies",
+        "obtain CoO, insurance advice, phytosanitary, radiation, health, fumigation, take-back, contaminant/GMO, package marking, courier, customs and IBA transport evidence"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 15,
-    "public_case_tests_added": 15,
+    "public_cases_created": 16,
+    "public_case_tests_added": 16,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -347,5 +366,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Fifteen source-derived packets have been reviewed across 2021–2026. This is an incremental corpus; mailbox-wide extraction and final negotiation-set adjudication remain in progress."
+  "status_note": "Sixteen source-derived packets have been reviewed across 2021–2026. This is an incremental corpus, not a claim that all Gmail attachments have been exhausted."
 }
