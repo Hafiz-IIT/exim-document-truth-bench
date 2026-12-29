@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-045",
+  "source_class": "real_operational_2024_lc_three_partial_wheat_bran_shipments_email_invoice_number_mismatch",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-06-27_to_2024-08-01",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-PI-0256",
+      "date": "2024-06-27",
+      "review": "PDF text extraction and LC field review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-PI-023-23-24-8",
+      "date": "2023-10-12",
+      "review": "attachment page image reviewed"
+    },
+    {
+      "kind": "invoice_045_email_packet",
+      "alias": "INV-PI-045",
+      "date": "2024-07-27",
+      "review": "full email body and attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_046_email_packet",
+      "alias": "INV-PI-046",
+      "date": "2024-07-29",
+      "review": "full email body and attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_049_email_packet",
+      "alias": "INV-PI-049",
+      "date": "2024-08-01",
+      "review": "full email body and attachment manifest reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD amounts scaled by 0.1; dates, rates and invoice numbers preserved; parties and LC identifiers pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-PI-0256",
+    "issue_date": "2024-06-27",
+    "network_status": "bank-issued MT700 PDF in packet",
+    "amount_usd": 50250,
+    "quantity_kg": 150000,
+    "goods_rate_usd_per_kg": 0.33,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.335,
+    "partial_shipments_allowed": true,
+    "latest_shipment": "2024-09-02",
+    "pi_alias": "PI-PI-023-23-24-8",
+    "pi_date": "2023-10-12",
+    "pi_quantity_kg": 150000,
+    "pi_goods_value_usd": 49500,
+    "pi_freight_usd": 750,
+    "pi_total_usd": 50250
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-PI-045",
+      "email_subject_invoice_number": "045",
+      "email_body_invoice_number": "MEC/044/2024-25",
+      "date": "2024-07-27",
+      "quantity_kg": 60014,
+      "value_usd": 20104.69
+    },
+    {
+      "invoice_alias": "INV-PI-046",
+      "email_subject_invoice_number": "046",
+      "email_body_invoice_number": "MEC/046/2024-25",
+      "date": "2024-07-29",
+      "quantity_kg": 45150,
+      "value_usd": 15125.25
+    },
+    {
+      "invoice_alias": "INV-PI-049",
+      "email_subject_invoice_number": "049",
+      "email_body_invoice_number": "MEC/049/2024-25",
+      "date": "2024-08-01",
+      "quantity_kg": 42650,
+      "value_usd": 14287.75
+    }
+  ],
+  "aggregate_quantity_kg": 147814,
+  "aggregate_value_usd": 49517.69,
+  "remaining_quantity_kg": 2186,
+  "remaining_value_usd": 732.31,
+  "reconciliation": {
+    "quantity": "60,014 + 45,150 + 42,650 = 147,814 kg against 150,000 kg LC/PI; 2,186 kg remains.",
+    "value": "USD 20,104.69 + USD 15,125.25 + USD 14,287.75 = USD 49,517.69 against USD 50,250; USD 732.31 remains.",
+    "pricing": "All three invoice values reconcile at USD 0.330/kg goods plus USD 0.005/kg freight."
+  },
+  "findings": [
+    {
+      "id": "F-4501",
+      "severity": "high",
+      "category": "invoice_email_subject_body_identifier_mismatch",
+      "status": "invoice045_subject_vs_body_reference_conflict",
+      "claim": "The 27-Jul customs email subject identifies invoice 045 and its body says the attached invoice is No. 045, but the body then states the invoice reference MEC/044/2024-25 dated 27.07.2024. Quantity 60,014 kg and USD 20,104.69 reconcile to the LC rate, but the invoice-number field is inconsistent and may be a copied template error or a wrong attachment reference.",
+      "action": "VERIFY_ACTUAL_COMMERCIAL_INVOICE_NUMBER_AND_FINAL_BANK_PRESENTATION"
+    },
+    {
+      "id": "F-4502",
+      "severity": "informational",
+      "category": "cumulative_lc_pi_partial_shipment_reconciliation",
+      "status": "reconciled_with_remaining_balance",
+      "claim": "Three distinct invoice packets total 147,814 kg/USD 49,517.69 against LC/PI 150,000 kg/USD 50,250, leaving 2,186 kg/USD 732.31. All amounts match the LC unit price.",
+      "action": "RETAIN_AS_NEAR_FULL_CREDIT_UTILIZATION_CONTROL"
+    }
+  ],
+  "scope": "Reviewed bank-issued MT700, PI and three invoice email packets 045, 046 and 049. Credit specifies 150,000 kg/USD 50,250 at USD 0.335/kg CPT. Invoice values reconcile cumulatively, but invoice 045's email body contains an inconsistent invoice reference MEC/044 despite subject and shipment details being 045. Final bank presentation and customs release are not verified.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
