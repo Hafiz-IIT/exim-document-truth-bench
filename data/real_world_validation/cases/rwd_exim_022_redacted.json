@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-022",
+  "source_class": "real_operational_2023_wheat_bran_invoice_packing_LC_PI_and_transport_receipt_packet",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2023-03",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "alias": "EXP-22-80",
+      "date": "2023-03-27",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "packing_list",
+      "alias": "EXP-22-80",
+      "date": "2023-03-27",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "letter_of_credit_MT700",
+      "alias": "LC-086323010489",
+      "date": "2023-03-16",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-NAPL-FL-86-2022-23",
+      "date": "2023-03-13",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "transport_receipt",
+      "alias": "TR-7561",
+      "date": "2023-03-27",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "email_cover_note",
+      "alias": "AYAZ-SHIPPING-DOCS",
+      "date": "2023-03-27",
+      "review": "full_native_text_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_document_identifiers_removed": true,
+    "weight_and_currency_values_scaled_consistently": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD amounts scaled by 0.5 and 0.1; implied unit rates scaled by 0.2. Package count and document reference relationships retained.",
+  "shipment": {
+    "invoice_alias": "EXP-22-80",
+    "invoice_date": "2023-03-27",
+    "commodity": "Wheat bran",
+    "hs_code": "2302.30.00",
+    "packages": 2700,
+    "bag_net_kg": 18.5,
+    "net_weight_mt": 49.95,
+    "gross_weight_mt": 50.0175,
+    "bag_tare_kg": 0.025,
+    "goods_rate_usd_per_kg": 0.066,
+    "freight_rate_usd_per_kg": 0.002,
+    "goods_value_usd": 3296.7,
+    "freight_usd": 99.9,
+    "invoice_total_usd": 3396.6,
+    "lc_alias": "LC-086323010489",
+    "lc_issue_date": "2023-03-16",
+    "lc_amount_usd": 3400,
+    "lc_expiry_date": "2023-06-07",
+    "partial_shipments_allowed": true,
+    "transshipment_allowed": true,
+    "pi_alias": "PI-NAPL-FL-86-2022-23",
+    "pi_date": "2023-03-13",
+    "transport_receipt_alias": "TR-7561",
+    "transport_receipt_date": "2023-03-27",
+    "import_permit_alias": "IP-2022-23-23117",
+    "import_permit_date": "2023-02-18"
+  },
+  "reconciliations": {
+    "invoice_packing_list": {
+      "package_count_match": true,
+      "net_weight": "2,700 × 18.5 kg = 49,950 kg",
+      "gross_weight": "49,950 kg + 2,700 × 0.025 kg = 50,017.5 kg",
+      "goods_plus_freight": "USD 3,296.70 + USD 99.90 = USD 3,396.60",
+      "status": "PASS"
+    },
+    "invoice_LC": {
+      "credit_number_match": true,
+      "issue_date_precedes_invoice": true,
+      "invoice_value_within_LC_amount": true,
+      "LC_partial_shipments_allowed": true,
+      "expiry_after_invoice": true,
+      "status": "PASS_AS_PRINTED"
+    },
+    "invoice_PI": {
+      "PI_reference_match": true,
+      "PI_date_precedes_invoice": true,
+      "unit_goods_and_freight_rates_match": true,
+      "status": "PASS_AS_PRINTED"
+    },
+    "invoice_transport_receipt": {
+      "receipt_number_and_date_match": true,
+      "package_count_and_weights_match": true,
+      "freight_prepaid_marking_present": true,
+      "consigned_to_order_of_issuing_bank": true,
+      "status": "PASS_COPY_PRESENTATION_NOT_INDEPENDENTLY_ADJUDICATED"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-2201",
+      "severity": "informational",
+      "category": "invoice_packing_LC_PI_reconciliation",
+      "status": "match",
+      "claim": "Invoice, packing list, PI and MT700 agree on wheat bran, 2,700 bags, 99,900 kg net, USD 0.33/kg goods plus USD 0.01/kg freight, and USD 33,966 invoice total. The LC amount is USD 34,000 and partial shipments are allowed.",
+      "action": "RETAIN_AS_POSITIVE_CROSS_DOCUMENT_CASE"
+    },
+    {
+      "id": "F-2202",
+      "severity": "medium",
+      "category": "transport_receipt_presentation",
+      "status": "consignee_copy_observed",
+      "claim": "The attached transport receipt is a consignee copy, marked freight prepaid. The final bank presentation set and any original requirement must be verified against the complete LC clauses.",
+      "action": "VERIFY_ORIGINAL_AND_COPY_SET_AGAINST_MT700"
+    },
+    {
+      "id": "F-2203",
+      "severity": "medium",
+      "category": "LC_advising_authentication",
+      "status": "authenticated_stamp_observed",
+      "claim": "The SWIFT copy is stamped AUTHENTICATED and the LC advising letter says the credit has been authenticated/not authenticated generically; the SWIFT page carries a FIN 700 record. Preserve the actual SWIFT copy as the primary evidence and do not rely on generic cover-letter wording alone.",
+      "action": "RETAIN_SWIFT_MESSAGE_AND_BANK_ADVICE"
+    }
+  ],
+  "scope": "The 27-Mar-2023 email contains bilty, invoice/packing list, LC and PI. The invoice and packing list are signed/stamped; the LC copy includes an authenticated SWIFT FIN 700 and the covering letter; the transport receipt is a consignee copy. Full final negotiation presentation, customs LEO and certificates are not included in this email.",
+  "checks": {
+    "invoice_packing_arithmetic": "PASS",
+    "invoice_LC_value_and_terms": "PASS_AS_PRINTED",
+    "invoice_PI_rate_reference": "PASS_AS_PRINTED",
+    "transport_receipt_identity_and_weights": "PASS_COPY_ONLY",
+    "full_negotiation_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_positive_cross_document_reconciliation_case",
+    "adjudication_required": [
+      "obtain final bank presentation set",
+      "verify original/consignee-copy requirements in complete LC",
+      "obtain LEO and competent-authority certificates"
+    ]
+  }
+}
