@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-056",
+  "source_class": "real_operational_2025_lc_010611_six_unique_invoice_packets_duplicate_invoice007_email_tolerance_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-04-16_to_2025-04-21",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-OMICRON-0611",
+      "date": "2025-04-16",
+      "review": "PDF text extraction and field-level LC review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-OMICRON-005-24-25-3",
+      "date": "2024-10-19",
+      "review": "attachment reviewed"
+    },
+    {
+      "kind": "invoice_006_email_packet",
+      "alias": "INV-OMICRON-006",
+      "date": "2025-04-16",
+      "review": "full email body and five-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_007_email_packet_version_a",
+      "alias": "INV-OMICRON-007-A",
+      "date": "2025-04-17",
+      "review": "full email body and five-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_007_email_packet_version_b",
+      "alias": "INV-OMICRON-007-B",
+      "date": "2025-04-17",
+      "review": "full email body and five-attachment manifest reviewed; body fields identical to version A"
+    },
+    {
+      "kind": "invoice_008_email_packet",
+      "alias": "INV-OMICRON-008",
+      "date": "2025-04-17",
+      "review": "full email body and five-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_009_email_packet",
+      "alias": "INV-OMICRON-009",
+      "date": "2025-04-19",
+      "review": "full email body and five-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_010_email_packet",
+      "alias": "INV-OMICRON-010",
+      "date": "2025-04-19",
+      "review": "full email body and five-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_011_email_packet",
+      "alias": "INV-OMICRON-011",
+      "date": "2025-04-21",
+      "review": "full email body and five-attachment manifest reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD amounts scaled by 0.1; rates, dates and invoice identifiers preserved; parties and LC identifiers pseudonymized. Duplicate invoice 007 emails counted once as a shipment.",
+  "credit": {
+    "lc_alias": "LC-OMICRON-0611",
+    "issue_date": "2025-04-16",
+    "network_status": "bank-issued MT700 PDF in packet",
+    "amount_usd": 162500,
+    "quantity_kg": 500000,
+    "goods_rate_usd_per_kg": 0.32,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.325,
+    "partial_shipments_allowed": true,
+    "quantity_value_tolerance_percent": 10,
+    "latest_shipment": "2025-07-15",
+    "pi_alias": "PI-OMICRON-005-24-25-3",
+    "pi_date": "2024-10-19",
+    "pi_quantity_kg": 500000,
+    "pi_goods_value_usd": 160000,
+    "pi_freight_usd": 2500,
+    "pi_total_usd": 162500
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-OMICRON-006",
+      "date": "2025-04-16",
+      "quantity_kg": 112850,
+      "value_usd": 36676.25
+    },
+    {
+      "invoice_alias": "INV-OMICRON-007",
+      "date": "2025-04-17",
+      "quantity_kg": 48026,
+      "value_usd": 15608.45,
+      "email_packet_count": 2,
+      "duplicate_email_bodies_identical": true
+    },
+    {
+      "invoice_alias": "INV-OMICRON-008",
+      "date": "2025-04-17",
+      "quantity_kg": 148500,
+      "value_usd": 48262.5
+    },
+    {
+      "invoice_alias": "INV-OMICRON-009",
+      "date": "2025-04-19",
+      "quantity_kg": 50024,
+      "value_usd": 16257.8
+    },
+    {
+      "invoice_alias": "INV-OMICRON-010",
+      "date": "2025-04-19",
+      "quantity_kg": 48000,
+      "value_usd": 15600
+    },
+    {
+      "invoice_alias": "INV-OMICRON-011",
+      "date": "2025-04-21",
+      "quantity_kg": 124024,
+      "value_usd": 40307.8
+    }
+  ],
+  "aggregate_quantity_kg": 531424,
+  "aggregate_value_usd": 172712.8,
+  "quantity_tolerance_ceiling_kg": 550000,
+  "value_tolerance_ceiling_usd": 178750,
+  "remaining_to_tolerance_quantity_kg": 18576,
+  "remaining_to_tolerance_value_usd": 6037.2,
+  "reconciliation": {
+    "quantity": "112,850 + 48,026 + 148,500 + 50,024 + 48,000 + 124,024 = 531,424 kg against 500,000 kg base; +10% ceiling 550,000 kg; within tolerance by 18,576 kg.",
+    "value": "USD 36,676.25 + USD 15,608.45 + USD 48,262.50 + USD 16,257.80 + USD 15,600 + USD 40,307.80 = USD 172,712.80 against USD 162,500 base; +10% ceiling USD 178,750; within tolerance by USD 6,037.20.",
+    "pricing": "All six unique invoice values reconcile at USD 0.320/kg FCA goods plus USD 0.005/kg freight = USD 0.325/kg total."
+  },
+  "findings": [
+    {
+      "id": "F-5601",
+      "severity": "high",
+      "category": "cumulative_lc_tolerance_reconciliation",
+      "status": "six_unique_shipments_within_explicit_10pct_tolerance",
+      "claim": "The MT700 specifies 500,000 kg/USD 162,500 and allows ±10% quantity/value tolerance. Six unique invoice records total 531,424 kg/USD 172,712.80, below +10% ceilings 550,000 kg/USD 178,750. This is within stated tolerance on the reviewed terms, subject to full bank drawing ledger and any other shipment packets.",
+      "action": "RECONCILE_ALL_DRAWINGS_AND_CONFIRM_TOLERANCE_APPLICATION"
+    },
+    {
+      "id": "F-5602",
+      "severity": "high",
+      "category": "duplicate_invoice007_email_packet",
+      "status": "two_threads_same_invoice_same_date_same_body_and_values",
+      "claim": "Two separate Gmail threads carry invoice 007 with the same quantity 48,026 kg, invoice value USD 15,608.45, invoice number TOGE/007/2025-26, date 17-Apr-2025 and same five-document checklist. The duplicate email record must not be counted as a second shipment; attachment-level hashes and final packet version should be retained.",
+      "action": "DEDUPLICATE_BY_INVOICE_ID_AND_DOCUMENT_FINGERPRINT_WITH_PROVENANCE"
+    },
+    {
+      "id": "F-5603",
+      "severity": "medium",
+      "category": "document_packet_requirements",
+      "status": "core_five_documents_listed",
+      "claim": "Each email lists commercial invoice, packing list, truck receipt, LC copy and PI. Full LC documentary presentation and final bank negotiation are not in the inspected email packets.",
+      "action": "MAP_ALL_REQUIRED_LC_DOCUMENTS_TO_FINAL_PRESENTATION_SET"
+    }
+  ],
+  "scope": "Reviewed bank-issued MT700 LC 086325010611, PI /3 and six unique invoice email packets 006-011. Invoice 007 is present in two separate email threads with identical subject/body values and is counted once. Six unique invoices total 531,424 kg/USD 172,712.80, within explicit +10% tolerance ceilings 550,000 kg/USD 178,750. Final bank negotiation and customs release are not asserted.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
