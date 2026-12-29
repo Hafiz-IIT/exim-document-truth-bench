@@ -42,7 +42,7 @@ class RealWorld2021LCSeriesTests(unittest.TestCase):
     def test_supplier_purchase_bills_reconcile_to_invoice_006(self):
         supplier = self.case["shipments"][1]["supplier_purchase_bills"]
         self.assertEqual(sum(supplier["package_counts"]), self.case["shipments"][1]["packages"])
-        self.assertAlmostEqual(sum(supplier["quantity_quintals"]) / 20, self.case["shipments"][1]["net_mt"])
+        self.assertAlmostEqual(sum(supplier["quantity_quintals"]) / 10, self.case["shipments"][1]["net_mt"])
 
     def test_copy_receipts_and_draft_origins_are_not_overstated(self):
         obs = self.case["document_observations"]
