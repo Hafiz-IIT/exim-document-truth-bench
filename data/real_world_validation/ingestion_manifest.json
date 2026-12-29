@@ -642,15 +642,59 @@
         "obtain bank negotiation outcome and customs release evidence",
         "independent domain adjudication"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-031",
+      "period": "2026-05-17_to_2026-05-18",
+      "document_count": 9,
+      "document_types": [
+        "invoice_email",
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt_copy",
+        "bank_MT700_ACK",
+        "MT707_message_preparation_report",
+        "original_PI",
+        "revised_PI",
+        "certificate_of_origin_followup_email"
+      ],
+      "status": "MT700_original_ACK_plus_MT707_preparation_report_and_revised_PI; invoice reconciles at amended_goods_rate_0.251_plus_freight_0.005; truck receipt copy in customs packet; amendment network ACK and insurer addendum remain unverified",
+      "public_case": "cases/rwd_exim_031_redacted.json",
+      "open_items": [
+        "verify MT707 network ACK and final bank amendment copy",
+        "obtain insurer-issued marine insurance addendum",
+        "verify original/full truck receipt presentation and bank negotiation",
+        "inspect CoO attachment and independent adjudication"
+      ]
+    },
+    {
+      "case_id": "RWD-EXIM-032",
+      "period": "2026-05-21",
+      "document_count": 6,
+      "document_types": [
+        "invoice_email",
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt_copy",
+        "SWIFT_MT700_message_preparation_report",
+        "proforma_invoice"
+      ],
+      "status": "invoice and packing list arithmetic reconcile to PI and SWIFT MT700 preparation fields; truck receipt copy in customs packet; final network ACK and bank presentation not established",
+      "public_case": "cases/rwd_exim_032_redacted.json",
+      "open_items": [
+        "obtain final network-ACKed MT700 copy",
+        "verify original/full truck receipt presentation and bank negotiation",
+        "independent adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 29,
-    "public_case_tests_added": 29,
+    "public_cases_created": 31,
+    "public_case_tests_added": 31,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "RWD-EXIM-030 amendment-aware two-shipment reconciliation fixture and tests added; CI verification pending.",
-    "github_actions_for_new_commits": "RWD-EXIM-030 added from 2 invoice/packing/truck packets, MT700, FIN799, FIN707 amendment and scanned PI; CI verification pending.",
+    "full_repository_test_suite": "RWD-EXIM-031 and RWD-EXIM-032 amendment-aware and positive partial-shipment fixtures added; CI verification pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-031 and 032 added from May-2026 invoice, packing, truck, LC/MT707, PI and CoO email evidence; CI verification pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
@@ -665,5 +709,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Twenty-nine public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-030). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 30 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Thirty-one public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-032). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 32 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
