@@ -176,14 +176,94 @@
       "status": "CONFIRMED_COLLISION_CAUSE_UNRESOLVED"
     },
     "authorization_progression": {
-      "shipment_A_used_mt_transformed": 26.7716,
-      "shipment_B_used_mt_transformed": 64.07,
-      "delta_used_mt_transformed": 37.2984,
-      "shipment_B_quantity_mt_transformed": 17.7048,
-      "unexplained_delta_mt_transformed": 19.5936,
-      "issue_date_conflict": "The same authorization identifier is printed with issue date 28-Mar-2025 on Shipment-A and 07-Sep-2023 on Shipment-B; validity end date is the same.",
-      "arithmetic": "Each invoice's used quantity plus balance equals 100.0000 MT transformed.",
-      "status": "PER_INVOICE_ARITHMETIC_PASS; CROSS_INVOICE_USAGE_AND_ISSUE_DATE_CONFLICT_UNRESOLVED"
+      "sequence": [
+        {
+          "invoice_alias": "INV-ALPHA-021-A",
+          "date": "2025-09-10",
+          "authorization_issue_date_printed": "2025-03-28",
+          "shipment_mt_transformed": 7.5024,
+          "cumulative_used_mt_transformed": 26.7716
+        },
+        {
+          "invoice_alias": "INV-ALPHA-021-B",
+          "date": "2025-09-11",
+          "authorization_issue_date_printed": "2023-09-07",
+          "shipment_mt_transformed": 17.7048,
+          "cumulative_used_mt_transformed": 64.07
+        },
+        {
+          "invoice_alias": "INV-C-024",
+          "date": "2025-09-20",
+          "authorization_issue_date_printed": "2025-03-28",
+          "shipment_mt_transformed": 5,
+          "cumulative_used_mt_transformed": 55.7627
+        },
+        {
+          "invoice_alias": "INV-C-025",
+          "date": "2025-09-22",
+          "authorization_issue_date_printed": "2025-03-28",
+          "shipment_mt_transformed": 5.0024,
+          "cumulative_used_mt_transformed": 61.2202
+        },
+        {
+          "invoice_alias": "INV-C-026",
+          "date": "2025-09-24",
+          "authorization_issue_date_printed": "2025-03-28",
+          "shipment_mt_transformed": 10.0048,
+          "cumulative_used_mt_transformed": 71.225
+        },
+        {
+          "invoice_alias": "INV-BETA-027",
+          "date": "2025-10-02",
+          "authorization_issue_date_printed": "2025-03-28",
+          "shipment_mt_transformed": 7.4925,
+          "cumulative_used_mt_transformed": 78.7175
+        }
+      ],
+      "observed_deltas": [
+        {
+          "from": "INV-ALPHA-021-A",
+          "to": "INV-ALPHA-021-B",
+          "delta_used_mt_transformed": 37.2984,
+          "shipment_mt_transformed": 17.7048,
+          "difference_mt_transformed": 19.5936,
+          "issue_date_change": true
+        },
+        {
+          "from": "INV-ALPHA-021-B",
+          "to": "INV-C-024",
+          "delta_used_mt_transformed": -8.3073,
+          "shipment_mt_transformed": 5,
+          "difference_mt_transformed": -13.3073,
+          "issue_date_change": true
+        },
+        {
+          "from": "INV-C-024",
+          "to": "INV-C-025",
+          "delta_used_mt_transformed": 5.4575,
+          "shipment_mt_transformed": 5.0024,
+          "difference_mt_transformed": 0.4551,
+          "issue_date_change": false
+        },
+        {
+          "from": "INV-C-025",
+          "to": "INV-C-026",
+          "delta_used_mt_transformed": 10.0048,
+          "shipment_mt_transformed": 10.0048,
+          "difference_mt_transformed": 0,
+          "issue_date_change": false
+        },
+        {
+          "from": "INV-C-026",
+          "to": "INV-BETA-027",
+          "delta_used_mt_transformed": 7.4925,
+          "shipment_mt_transformed": 7.4925,
+          "difference_mt_transformed": 0,
+          "issue_date_change": false
+        }
+      ],
+      "interpretation": "The two invoice-021 packets print the same authorization identifier but different issue dates and sharply different cumulative usage. Subsequent invoices 024–027 print the 2025-03-28 issue date. The used quantity regresses from invoice-021-B to invoice-024, so those figures cannot be treated as one monotonic ledger without first verifying the authorization version. Within the 2025-03-28 sequence, invoice 024 to 025 has a 0.4551 transformed MT unexplained increment; invoice 025 to 026 and 026 to 027 reconcile exactly to their shipment quantities.",
+      "status": "AUTHORIZATION_VERSION_CONFLICT_AND_LEDGER_GAPS_CONFIRMED_IN_PRINTED_DOCUMENTS; CAUSE_UNRESOLVED"
     },
     "lc_document_form": {
       "shipment_A": "LC 0000181225010509 requires full set of clean truck receipts drawn or endorsed to the order of Standard Bank PLC. The attached receipt is a non-negotiable copy.",
@@ -221,8 +301,8 @@
       "severity": "medium",
       "category": "authorization_ledger_progression",
       "status": "unresolved",
-      "claim": "The same authorization number is printed with different issue dates on the two invoices. The cumulative used quantity increases by 37.2984 transformed MT while Shipment-B contributes 17.7048 transformed MT, leaving a 19.5936 transformed MT difference unexplained by the two packets.",
-      "action": "OBTAIN_OFFICIAL_DGFT_AUTHORIZATION_AND_FULL_UTILIZATION_LEDGER"
+      "claim": "The same authorization identifier is printed with issue date 2025-03-28 on shipment A and invoices 024–027, but 2023-09-07 on shipment B. Cumulative used quantity regresses from 64.0700 to 55.7627 transformed MT between shipment B and invoice 024. Within the 2025-03-28 sequence, invoice 024 to 025 has a 0.4551 transformed MT unexplained increment; invoice 025 to 026 and 026 to 027 reconcile exactly.",
+      "action": "OBTAIN_OFFICIAL_DGFT_AUTHORIZATION_AND_COMPLETE_UTILIZATION_LEDGER_FOR_BOTH_PRINTED_ISSUE_DATES"
     },
     {
       "id": "F-2505",
@@ -251,7 +331,8 @@
       "obtain transport operator's register and verify whether receipt number TR-ALPHA-115 was legitimately reused or corrected",
       "obtain the full original truck-receipt sets and final bank presentation records for both credits",
       "retrieve official DGFT authorization and full utilization ledger; resolve printed issue-date difference",
-      "obtain independent domain reviewer adjudication"
+      "obtain independent domain reviewer adjudication",
+      "verify whether the two printed authorization issue dates refer to one corrected authorization or separate records, then reconcile invoices 021-A, 021-B and 024–027 against the official utilization ledger"
     ]
   }
 }
