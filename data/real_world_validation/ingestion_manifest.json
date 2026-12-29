@@ -552,8 +552,8 @@
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 26,
-    "public_case_tests_added": 26,
+    "public_cases_created": 25,
+    "public_case_tests_added": 25,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "Previous CI passed 206 tests; RWD-EXIM-025 and RWD-EXIM-026 regression tests added; latest CI pending.",
