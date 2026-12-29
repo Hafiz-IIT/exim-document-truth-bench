@@ -32,7 +32,7 @@ class RealWorldDerivedAmendmentAndCertificateTests(unittest.TestCase):
     def test_not_above_does_not_prove_strictly_less(self):
         radiation = self.case["document_observations"]["radiation_certificate"]
         self.assertEqual(radiation["wording_of_result"], "not above 50 Bq/kg")
-        self.assertEqual(radiation["lc_threshold_wording"], "strictly less than 50 Bq/kg")
+        self.assertEqual(radiation["lc_threshold_wording"], "less than 50 Bq/kg")
         self.assertFalse(radiation["strict_lc_threshold_proven"])
 
     def test_certificates_from_same_issuer_are_not_independent(self):
