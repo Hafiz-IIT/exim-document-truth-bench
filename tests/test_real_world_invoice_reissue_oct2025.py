@@ -31,7 +31,7 @@ class InvoiceReissueOct2025Tests(unittest.TestCase):
     def test_authorization_arithmetic_is_not_overstated(self):
         s = self.case["shipment"]
         self.assertAlmostEqual(s["authorization_used_mt"] + s["authorization_balance_mt"], s["authorization_total_mt"], places=8)
-        self.assertEqual(self.case["reconciliations"]["authorization"]["status"], "PER_INVOICE_ARITHMETIC_PASS; FULL_CROSS_INVOICE_LEDGER_NOT_RECONSTRUCTED")
+        self.assertEqual(self.case["reconciliations"]["authorization"]["status"], "PER_INVOICE_ARITHMETIC_PASS; CURRENT_INCREMENT_RECONCILES; EARLIER_CROSS_INVOICE_LEDGER_GAPS_REMAIN_OPEN")
 
 
 if __name__ == "__main__":
