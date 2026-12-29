@@ -28,7 +28,7 @@ class RealWorldManifestIntegrityTests(unittest.TestCase):
             for path in fixtures
         }
         self.assertEqual(fixture_ids, registered)
-        self.assertEqual(len(fixtures), 36)
+        self.assertEqual(len(fixtures), 38)
 
     def test_real_source_fixtures_are_not_gold_labelled(self):
         for path in CASE_DIR.glob("rwd_exim_*_redacted.json"):
