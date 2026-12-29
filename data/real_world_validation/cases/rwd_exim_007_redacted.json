@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-007",
+  "source_class": "real_operational_cross_border_import_two_invoice_series",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2021-12",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice_02_and_packing_list",
+      "format": "pdf",
+      "pages": 2,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "truck_challan_02",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "SAFTA_certificate_of_origin_02",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "oil_content_test_report_02",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "Bangladesh_bill_of_entry_export_02",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "Indian_customs_bill_of_entry_02",
+      "format": "pdf",
+      "pages": 3,
+      "review": "native_text_extraction_and_page_review"
+    },
+    {
+      "kind": "commercial_invoice_03_and_packing_list",
+      "format": "pdf",
+      "pages": 2,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "truck_challan_03",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "SAFTA_certificate_of_origin_03",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "oil_content_test_report_03",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "Bangladesh_bill_of_entry_export_03",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "Indian_customs_bill_of_entry_03",
+      "format": "pdf",
+      "pages": 3,
+      "review": "native_text_extraction_and_page_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_ids_tax_ids_contact_details_and_document_identifiers_removed": true,
+    "weights_and_currency_values_scaled_consistently": true,
+    "entity_names_and_transaction_identifiers_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and currency values are scaled by 0.5 and 0.1 respectively; bag and piece counts remain unchanged, while per-bag weight is scaled to preserve arithmetic. Document references are pseudonymized. Source document dates and cross-document relationships are preserved.",
+  "shipments": [
+    {
+      "invoice_alias": "02",
+      "invoice_date_relative_day": 0,
+      "exporter": "Bangladesh_jute_mill_A",
+      "buyer_and_importer": "India_importer_A",
+      "notify_party": "India_importer_A",
+      "goods": "sacking binola food-grade jute bags",
+      "hs_code_invoice": "6305.10.00",
+      "quantity_bales": 42,
+      "pieces": 16800,
+      "weight_per_bag_kg": 0.415,
+      "net_kg": 6972,
+      "gross_kg": 7224,
+      "invoice_value_usd": 1797.6,
+      "truck_receipt_alias": "JSL-BH-75",
+      "truck_receipt_date_relative_day": 5,
+      "SAFTA_certificate_alias": "SAFTA-6189",
+      "SAFTA_issue_relative_day": 4,
+      "oil_content_percent_dry_basis": 1.92,
+      "oil_test_lab": "Bangladesh Department of Jute (Inspection), Jute Goods Testing Laboratory, Boyra, Khulna",
+      "oil_test_date_relative_day": 4,
+      "Bangladesh_export_reference": "BD-EXP-6723",
+      "Bangladesh_export_date_relative_day": 5,
+      "Indian_bill_of_entry_alias": "IN-BOE-200048",
+      "Indian_bill_of_entry_date_relative_day": 6,
+      "Indian_customs_net_kg": 6972,
+      "Indian_customs_gross_kg": 7224,
+      "Indian_customs_invoice_value_usd": 1797.6,
+      "Indian_customs_CTH": "63051040",
+      "status": "cross_document_fields_reconcile"
+    },
+    {
+      "invoice_alias": "03",
+      "invoice_date_relative_day": 0,
+      "exporter": "Bangladesh_jute_mill_A",
+      "buyer_and_importer": "India_importer_A",
+      "notify_party": "India_importer_A",
+      "goods": "sacking binola food-grade jute bags",
+      "hs_code_invoice": "6305.10.00",
+      "quantity_bales": 42,
+      "pieces": 16800,
+      "weight_per_bag_kg": 0.415,
+      "net_kg": 6972,
+      "gross_kg": 7224,
+      "invoice_value_usd": 1797.6,
+      "truck_receipt_alias": "JSL-BH-76",
+      "truck_receipt_date_relative_day": 5,
+      "SAFTA_certificate_alias": "SAFTA-6188",
+      "SAFTA_issue_relative_day": 4,
+      "oil_content_percent_dry_basis": 1.86,
+      "oil_test_lab": "Bangladesh Department of Jute (Inspection), Jute Goods Testing Laboratory, Boyra, Khulna",
+      "oil_test_date_relative_day": 4,
+      "Bangladesh_export_reference": "BD-EXP-6724",
+      "Bangladesh_export_date_relative_day": 5,
+      "Indian_bill_of_entry_alias": "IN-BOE-200049",
+      "Indian_bill_of_entry_date_relative_day": 6,
+      "Indian_customs_net_kg": 6972,
+      "Indian_customs_gross_kg": 7224,
+      "Indian_customs_invoice_value_usd": 1797.6,
+      "Indian_customs_CTH": "63051040",
+      "status": "cross_document_fields_reconcile"
+    }
+  ],
+  "cross_document_reconciliation": {
+    "total_bales": 84,
+    "total_pieces": 33600,
+    "total_net_kg": 13944,
+    "total_gross_kg": 14448,
+    "total_invoice_value_usd": 3595.2,
+    "invoice_packing_truck_SAFTA_export_and_import_customs_records_agree_on_quantity_and_invoice_identity": true,
+    "separate_customs_job_numbers_and_manifest_references_support_two_distinct_entries": true,
+    "classification_crosswalk": {
+      "invoice_code": "6305.10.00",
+      "SAFTA_code": "63051000",
+      "Indian_customs_CTH": "63051040",
+      "status": "CODE_GRANULARITY_DIFFERENCE_REQUIRES_TARIFF_CLASSIFICATION_REVIEW",
+      "note": "The codes are not identical across documents; no conclusion is made here that the classification is incorrect."
+    }
+  },
+  "document_observations": {
+    "shipment_02": {
+      "invoice_and_packing_net_gross_and_piece_count_match": true,
+      "truck_receipt_matches_invoice_packing_and_import_BOE": true,
+      "SAFTA_certificate_issued_and_matches_invoice": true,
+      "Bangladesh_export_entry_matches_invoice_and_package_weight": true,
+      "Indian_customs_BOE_matches_invoice_value_net_gross_and_package_count": true,
+      "oil_test_result": "1.92 percent on dry-weight basis"
+    },
+    "shipment_03": {
+      "invoice_and_packing_net_gross_and_piece_count_match": true,
+      "truck_receipt_matches_invoice_packing_and_import_BOE": true,
+      "SAFTA_certificate_issued_and_matches_invoice": true,
+      "Bangladesh_export_entry_matches_invoice_and_package_weight": true,
+      "Indian_customs_BOE_matches_invoice_value_net_gross_and_package_count": true,
+      "oil_test_result": "1.86 percent on dry-weight basis"
+    },
+    "customs_assessment": {
+      "shipment_02_job_number": "IN-BOE-200048",
+      "shipment_03_job_number": "IN-BOE-200049",
+      "both_import_bills_of_entry_date_relative_day": 6,
+      "both_importers_and_ports_match_reviewed_documents": true,
+      "assessment_value_and_duty_fields_present": true,
+      "payment_receipt_and_final_out_of_charge_status": "NOT_FULLY_RECONCILED_FROM_EXTRACTED_PAGES"
+    },
+    "origin_and_quality": {
+      "SAFTA_certificates_are_issued_by_Bangladesh_export_promotion_bureau": true,
+      "oil_tests_are_from_government_department_of_jute_testing_laboratory": true,
+      "oil_test_results_differ_between_two_invoices": true,
+      "no_acceptance_threshold_for_oil_content_is_stated_in_the_reviewed_invoice_or_test_report": "NOT_STATED"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-701",
+      "severity": "low",
+      "category": "tariff_code_crosswalk",
+      "status": "requires_classification_review",
+      "claim": "Invoice and SAFTA documents use code 6305.10.00/63051000, while the Indian Bill of Entry records CTH 63051040.",
+      "action": "CONFIRM_TARIFF_CLASSIFICATION_AND_APPLICABLE_SUBHEADING",
+      "caveat": "Different code granularity may explain the difference; the source documents alone do not establish misclassification."
+    },
+    {
+      "id": "F-702",
+      "severity": "medium",
+      "category": "customs_completion_evidence",
+      "status": "partially_observed",
+      "claim": "Indian Bills of Entry and assessment/duty calculations are present for both consignments, but payment receipts and final out-of-charge status were not fully reconciled from the extracted pages.",
+      "action": "LOCATE_PAYMENT_CHALLANS_AND_FINAL_OUT_OF_CHARGE_EVIDENCE"
+    },
+    {
+      "id": "F-703",
+      "severity": "informational",
+      "category": "independent_quality_measurement",
+      "status": "observed",
+      "claim": "The government jute laboratory reports oil content of 1.92 percent and 1.86 percent on a dry-weight basis for the two separate invoice lots.",
+      "action": "RETAIN_LOT_SPECIFIC_TEST_REPORTS",
+      "caveat": "No contractual acceptance threshold was identified in the reviewed invoice or test report; do not infer pass/fail."
+    }
+  ],
+  "checks": {
+    "invoice_packing_arithmetic": "PASS",
+    "truck_challan_reconciliation": "PASS",
+    "SAFTA_origin_document_reconciliation": "PASS",
+    "Bangladesh_export_entry_reconciliation": "PASS",
+    "Indian_import_BOE_reconciliation": "PASS",
+    "two_lot_identity_separation": "PASS",
+    "tariff_code_crosswalk": "REVIEW_REQUIRED",
+    "customs_payment_and_out_of_charge": "NOT_DETERMINED",
+    "oil_content_acceptance": "NO_THRESHOLD_FOUND",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "confirm tariff subheading treatment for 63051000 versus 63051040",
+      "obtain payment challans and final out-of-charge evidence for both Bills of Entry",
+      "have a customs classification professional confirm whether the code variation is legitimate"
+    ]
+  }
+}
