@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-060",
+  "source_class": "real_operational_2023_lc_pi_three_partial_shipments_final_leo_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2023-10-12_to_2023-11-07",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-NU-0916",
+      "date": "2023-10-12",
+      "review": "six-page scan OCR and page-image review"
+    },
+    {
+      "kind": "commercial_proforma_invoice",
+      "alias": "PI-NU-230001-1",
+      "date": "2023-09-02",
+      "review": "two-page scan OCR and visual review"
+    },
+    {
+      "kind": "commercial_invoice_and_final_LEO",
+      "alias": "INV-NU-011-SB4985520",
+      "date": "2023-10-30",
+      "review": "invoice text extraction and six-page final LEO review"
+    },
+    {
+      "kind": "commercial_invoice_and_final_LEO",
+      "alias": "INV-NU-012-SB5028303",
+      "date": "2023-10-31",
+      "review": "invoice text extraction and six-page final LEO review"
+    },
+    {
+      "kind": "commercial_invoice_and_final_LEO",
+      "alias": "INV-NU-013-SB5188964",
+      "date": "2023-11-06",
+      "review": "invoice text extraction and six-page final LEO review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD totals scaled by 0.1; invoice and shipping bill aliases pseudonymized. Use LEO net weights rather than statement OCR gross/rounded quantities.",
+  "credit": {
+    "lc_alias": "LC-NU-0916",
+    "issue_date": "2023-10-12",
+    "network_status": "bank-issued SWIFT MT700 OCR and page-image review",
+    "amount_usd": 93000,
+    "quantity_kg": 300000,
+    "goods_rate_usd_per_kg": 0.3,
+    "freight_rate_usd_per_kg": 0.01,
+    "combined_rate_usd_per_kg": 0.31,
+    "partial_shipments_allowed": true,
+    "latest_shipment": "2023-12-19",
+    "expiry": "2024-01-09",
+    "pi_alias": "PI-NU-230001-1",
+    "pi_date": "2023-09-02",
+    "pi_quantity_kg": 300000,
+    "pi_goods_value_usd": 90000,
+    "pi_freight_usd": 3000,
+    "pi_total_usd": 93000
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-NU-011",
+      "date": "2023-10-30",
+      "shipping_bill_number": "4985520",
+      "net_quantity_kg": 124986,
+      "gross_quantity_kg": 125154.9,
+      "invoice_value_usd": 38745.66,
+      "leo_status": "final_LEO_in_pdf"
+    },
+    {
+      "invoice_alias": "INV-NU-012",
+      "date": "2023-10-31",
+      "shipping_bill_number": "5028303",
+      "net_quantity_kg": 87986,
+      "gross_quantity_kg": 88104.9,
+      "invoice_value_usd": 27275.66,
+      "leo_status": "final_LEO_in_pdf"
+    },
+    {
+      "invoice_alias": "INV-NU-013",
+      "date": "2023-11-06",
+      "shipping_bill_number": "5188964",
+      "net_quantity_kg": 79920,
+      "invoice_value_usd": 24775.2,
+      "leo_status": "final_LEO_in_pdf"
+    }
+  ],
+  "aggregate_quantity_kg": 292892,
+  "aggregate_value_usd": 90796.52,
+  "remaining_quantity_kg": 7108,
+  "remaining_value_usd": 2203.48,
+  "reconciliation": {
+    "quantity": "124,986 + 87,986 + 79,920 = 292,892 kg against 300,000 kg LC/PI; 7,108 kg remains.",
+    "value": "USD 38,745.66 + USD 27,275.66 + USD 24,775.20 = USD 90,796.52 against USD 93,000; USD 2,203.48 remains.",
+    "pricing": "All invoice totals reconcile at USD 0.300/kg goods plus USD 0.010/kg freight = USD 0.310/kg total."
+  },
+  "findings": [
+    {
+      "id": "F-6001",
+      "severity": "informational",
+      "category": "near_full_lc_pi_three_partial_shipments_final_leo",
+      "status": "reconciled_with_remaining_balance",
+      "claim": "Three final LEO-backed export shipments total 292,892 kg/USD 90,796.52 against LC/PI 300,000 kg/USD 93,000, leaving 7,108 kg/USD 2,203.48. All invoice totals reconcile to USD 0.310/kg.",
+      "action": "RETAIN_AS_NEAR_FULL_LC_UTILIZATION_WITH_FINAL_CUSTOMS_EVIDENCE"
+    },
+    {
+      "id": "F-6002",
+      "severity": "medium",
+      "category": "net_vs_gross_weight_extraction",
+      "status": "leo_net_weights_used_for_credit_quantity",
+      "claim": "The LEO pages report net weights 124,986, 87,986 and 79,920 kg, while gross weights are 125,154.90, 88,104.90 and the third LEO's gross field must be preserved separately. The export-license historical statement appears to list rounded/gross shipment weights in some rows; credit utilization should use LC-relevant invoice net quantity and avoid mixing net/gross.",
+      "action": "KEEP_NET_GROSS_WEIGHT_FIELDS_SEPARATE_AND_RECONCILE_TO_INVOICE_PACKING_LIST"
+    },
+    {
+      "id": "F-6003",
+      "severity": "medium",
+      "category": "license_rate_vs_lc_price_context",
+      "status": "commercial_rate_and_license_rate_are_distinct",
+      "claim": "The LC/PI commercial total rate is USD 0.310/kg (USD 300/MT goods + USD 10/MT freight), while the export license FOB rate is USD 315/MT. The December DGFT request letter explains a broader license/LC rate mismatch. This case has final LEO records, but the specific DGFT approval resolving the license rate is not in the packet.",
+      "action": "LINK_LICENSE_AMENDMENT_OR_DGFT_APPROVAL_TO_EXPORT_BILL"
+    }
+  ],
+  "scope": "Reviewed bank-issued LC 087323010916, PI NAPL/FL/23/2023-24/1, invoices 011-013 and their final LEO shipping bills 4985520, 5028303 and 5188964. The three records reconcile cumulatively to within 7,108 kg/USD 2,203.48 of LC/PI totals. LEOs show net and gross weights; net quantity used for LC reconciliation. Final customs LEOs are present; bank negotiation and DGFT license-rate approval are not asserted.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
