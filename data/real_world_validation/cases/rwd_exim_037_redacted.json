@@ -66,7 +66,7 @@
     "unit_price_usd_per_mt": 365,
     "total_contract_value_usd": 9855,
     "payment_terms": "100% advance via TT",
-    "delivery": "CPT Bhомra Port by road",
+    "delivery": "CPT Bhomra Port by road",
     "shipment_period_days": 45,
     "signatures": "exporter_and_buyer_signatures_visually_present"
   },
@@ -98,7 +98,17 @@
     "gross_inr": 854029.37,
     "bank_and_tax_charges_inr": 1212.63,
     "net_inr_credit": 852816.74,
-    "arithmetic": "854,029.37 - 1,212.63 = 852,816.74"
+    "arithmetic": "9855 × 86.6595 = INR 854,029.37 (rounded); listed charge components sum INR 1,212.64; gross minus net INR 854,029.37 - 852,816.74 = INR 1,212.63; 0.01 INR line-item rounding discrepancy.",
+    "charge_components_inr": {
+      "bank_commission": 300,
+      "sgst_utgst": 27,
+      "cgst": 27,
+      "sgst_conversion": 429.32,
+      "cgst_conversion": 429.32,
+      "component_sum": 1212.64,
+      "gross_minus_net": 1212.63,
+      "rounding_difference": 0.01
+    }
   },
   "shipment": {
     "invoice_alias": "INV-MU-006",
@@ -167,9 +177,9 @@
       "id": "F-3703",
       "severity": "informational",
       "category": "bank_fx_and_fee_reconciliation",
-      "status": "bank_advice_arithmetic_reconciles",
-      "claim": "The bank inward-remittance advice records USD 9,855 at INR 86.6595, gross INR 854,029.37, total bank/tax charges INR 1,212.63 and net INR credit INR 852,816.74; gross less charges equals net credit.",
-      "action": "RETAIN_BANK_ADVICE_AS_SEPARATE_FX_AND_FEE_EVIDENCE"
+      "status": "bank_gross_net_reconciles_with_0_01_inr_charge_line_rounding_difference",
+      "claim": "The bank inward-remittance advice records USD 9,855 at INR 86.6595, gross INR 854,029.37 and net INR credit INR 852,816.74, so gross less net is INR 1,212.63. The five displayed charge/tax line items sum to INR 1,212.64, leaving a one-paise rounding difference in the printed breakdown.",
+      "action": "RETAIN_ADVICE_AND_NOTE_ONE_PAISE_LINE_ITEM_ROUNDING_DIFFERENCE"
     },
     {
       "id": "F-3704",
