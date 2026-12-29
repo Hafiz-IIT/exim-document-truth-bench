@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-051",
+  "source_class": "real_operational_2025_2026_lc_amendment_two_partial_shipments_and_invoice_pi_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-12-07_to_2026-02-15",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-OMICRON-2036",
+      "date": "2025-12-07",
+      "review": "PDF text extraction and LC field review"
+    },
+    {
+      "kind": "LC_correction_message",
+      "alias": "CORR-OMICRON-2036",
+      "date": "2025-12-09",
+      "review": "attachment reviewed; content fields to be fully extracted in follow-up"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-OMICRON-005A-25-26-2",
+      "date": "2025-12-06",
+      "review": "email attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_009_email_packet",
+      "alias": "INV-OMICRON-009",
+      "date": "2025-12-09",
+      "review": "full email body and six-attachment manifest reviewed"
+    },
+    {
+      "kind": "SWIFT_MT707_amendment_01",
+      "alias": "AMD-OMICRON-2036-01",
+      "date": "2026-02-09",
+      "review": "PDF text extraction and amendment fields reviewed"
+    },
+    {
+      "kind": "invoice_011_email_packet",
+      "alias": "INV-OMICRON-011",
+      "date": "2026-02-15",
+      "review": "full email body and seven-attachment manifest reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD amounts scaled by 0.1; rates, dates, invoice numbers and amendment identifiers preserved; parties and LC identifiers pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-OMICRON-2036",
+    "issue_date": "2025-12-07",
+    "network_status": "bank-issued MT700 PDF in packet",
+    "amount_usd": 39750,
+    "quantity_kg": 150000,
+    "goods_rate_usd_per_kg": 0.26,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.265,
+    "partial_shipments_allowed": true,
+    "quantity_value_tolerance_percent": 10,
+    "original_latest_shipment": "2026-01-13",
+    "amendment_01_date": "2026-02-09",
+    "amended_latest_shipment": "2026-02-23",
+    "amended_expiry": "2026-03-16",
+    "pi_alias": "PI-OMICRON-005A-25-26-2",
+    "pi_date": "2025-12-06",
+    "pi_quantity_kg": 150000,
+    "pi_goods_value_usd": 39000,
+    "pi_freight_usd": 750,
+    "pi_total_usd": 39750
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-OMICRON-009",
+      "date": "2025-12-09",
+      "quantity_kg": 75000,
+      "value_usd": 19875
+    },
+    {
+      "invoice_alias": "INV-OMICRON-011",
+      "date": "2026-02-15",
+      "quantity_kg": 69810,
+      "value_usd": 18499.65
+    }
+  ],
+  "aggregate_quantity_kg": 144810,
+  "aggregate_value_usd": 38374.65,
+  "remaining_quantity_kg": 5190,
+  "remaining_value_usd": 1375.35,
+  "reconciliation": {
+    "quantity": "75,000 + 69,810 = 144,810 kg against 150,000 kg LC/PI; 5,190 kg remains.",
+    "value": "USD 19,875 + USD 18,499.65 = USD 38,374.65 against USD 39,750; USD 1,375.35 remains.",
+    "pricing": "Both invoice values reconcile at USD 0.260/kg goods plus USD 0.005/kg freight = USD 0.265/kg total."
+  },
+  "findings": [
+    {
+      "id": "F-5101",
+      "severity": "informational",
+      "category": "two_partial_shipments_lc_pi_reconciliation",
+      "status": "reconciled_with_remaining_balance",
+      "claim": "Invoice 009 and 011 total 144,810 kg/USD 38,374.65 against LC/PI 150,000 kg/USD 39,750, leaving 5,190 kg/USD 1,375.35. Both invoice values match the stated goods and freight rates.",
+      "action": "RETAIN_AS_CUMULATIVE_LC_UTILIZATION_CONTROL"
+    },
+    {
+      "id": "F-5102",
+      "severity": "high",
+      "category": "shipment_date_amendment_chain",
+      "status": "invoice011_after_original_latest_shipment_date_but_before_MT707_amended_date",
+      "claim": "The original MT700 latest shipment date is 13-Jan-2026. Invoice 011 is dated 15-Feb-2026, after that original date. The attached MT707 Amendment No. 01 dated 09-Feb-2026 extends latest shipment to 23-Feb-2026 and expiry to 16-Mar-2026, making the invoice date fall within the amended shipment window. This is a clear example where the amendment is required to interpret the shipment timeline correctly.",
+      "action": "BIND_INVOICE_TIMELINE_TO_LATEST_BANK_AMENDMENT_AND_RETAIN_ORIGINAL_TERMS_FOR_AUDIT"
+    },
+    {
+      "id": "F-5103",
+      "severity": "medium",
+      "category": "bank_amendment_document_presence",
+      "status": "amendment_present_in_invoice011_packet_but_not_invoice009_packet",
+      "claim": "Invoice 011's seven-attachment manifest includes LC amendment No. 01 and correction message, while invoice 009's six-attachment manifest includes original LC and correction but no amendment. The later amendment is relevant to the subsequent shipment; packet-level absence does not prove it was unavailable to earlier parties.",
+      "action": "ENSURE_FINAL_PRESENTATION_SET_INCLUDES_APPLICABLE_AMENDMENT_AND_ACKNOWLEDGMENT"
+    }
+  ],
+  "scope": "Reviewed bank-issued MT700 LC 086325012036, correction-message attachment manifest, PI, invoice 009 and 011 email bodies/manifests, and bank-issued MT707 Amendment 01. Values and quantities reconcile. The original LC shipment date was 13-Jan-2026, but invoice 011 dated 15-Feb-2026 falls within MT707 amendment's extended shipment date 23-Feb-2026 and expiry 16-Mar-2026. Amendment chain is essential to correct interpretation. Correction message content has not yet been fully field-extracted, and final bank presentation/negotiation and destination customs release are not asserted.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
