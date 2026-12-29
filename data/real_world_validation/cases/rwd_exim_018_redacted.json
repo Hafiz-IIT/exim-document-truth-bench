@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-018",
+  "source_class": "real_operational_wheat_bran_partial_shipment_with_cross_invoice_export_authorization_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-12",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "filename_alias": "MEC-115-2024-25",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "packing_list",
+      "filename_alias": "MEC-115-2024-25",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "truck_receipt",
+      "filename_alias": "TR-224172",
+      "pages": 1,
+      "review": "visual_page_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_document_identifiers_removed": true,
+    "weights_and_currency_values_scaled_consistently": true,
+    "entities_and_transaction_identifiers_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and quantities are scaled by 0.5 and USD values by 0.1. Package counts, dates, rates and cross-invoice authorization progression are preserved. Public values are not source values.",
+  "documentary_credit": {
+    "alias": "DC-AYAZ-12162",
+    "issue_date": "2024-12-22",
+    "amount_usd": 7600,
+    "amount_original_usd": 76000,
+    "credit_copy_attached": false,
+    "source": "email subject and invoice/packing references; original MT700 not located in targeted mailbox search"
+  },
+  "shipment": {
+    "invoice_alias": "MEC-115-2024-25",
+    "invoice_date": "2024-12-23",
+    "commodity": "Wheat bran (feed grade)",
+    "HS_code_BD": "2302.30.00",
+    "HS_code_IND": "2302.30.00",
+    "quantity_mt": 41.4215,
+    "packages": 2239,
+    "package_type": "PP bags, 37 kg net each",
+    "net_weight_mt": 41.4215,
+    "gross_weight_mt": 41.53345,
+    "bag_tare_kg": 0.05,
+    "goods_value_usd": 3106.613,
+    "freight_usd": 41.421,
+    "invoice_total_usd": 3148.034,
+    "goods_rate_usd_per_kg": 0.375,
+    "freight_rate_usd_per_kg": 0.005,
+    "truck_receipt_alias": "TR-224172",
+    "truck_receipt_date": "2024-12-23",
+    "truck_receipt_copy_status": "NON_NEGOTIABLE_COPY",
+    "loading_location": "Basirhat, West Bengal, India",
+    "port_of_loading": "Ghojadanga, West Bengal, India",
+    "destination": "Bhomra Port, Bangladesh",
+    "import_permit_alias": "IP-2024-25-11638",
+    "import_permit_date": "2024-11-04",
+    "insurance_cover_note_alias": "CIPLC-NB-MC-3317-12-2024",
+    "insurance_cover_note_date": "2024-12-19",
+    "proforma_invoice_alias": "MEC-P-013-24-25-7",
+    "proforma_invoice_date": "2024-05-22",
+    "export_authorization_alias": "EA-0151008466",
+    "export_authorization_issue_date": "2023-05-04",
+    "export_authorization_validity_to": "2025-05-04",
+    "export_authorization_total_mt": 2475,
+    "export_authorization_used_mt": 1436.301,
+    "export_authorization_balance_mt": 1038.699
+  },
+  "cross_document_reconciliation": {
+    "invoice_packing_list": {
+      "package_count_match": true,
+      "package_weight_calculation": "2,239 × 18.5 kg transformed bag weight = 41,421.5 kg net",
+      "net_weight_match": true,
+      "gross_weight_match": true,
+      "tare_calculation": "41.4215 MT net + 2,239 bags × 0.05 kg transformed tare = 41.53345 MT gross",
+      "goods_plus_freight_equals_invoice_total": true
+    },
+    "invoice_truck_receipt": {
+      "receipt_number_and_date_match": true,
+      "package_count_match": true,
+      "net_and_gross_weight_match": true,
+      "freight_prepaid_marking_present": true,
+      "consigned_to_issuing_bank": true,
+      "notify_applicant_and_bank": true,
+      "receipt_copy_status": "NON_NEGOTIABLE_COPY"
+    },
+    "invoice_proforma_and_LC": {
+      "goods_rate_matches": true,
+      "freight_rate_matches": true,
+      "total_rate_matches": true,
+      "invoice_amount_matches_goods_plus_freight": true,
+      "invoice_value_below_stated_credit_amount": true,
+      "original_MT700_not_observed": true
+    },
+    "export_authorization_sequence_with_invoice_120": {
+      "invoice_115_reported_used_mt": 1436.301,
+      "invoice_115_reported_balance_mt": 1038.699,
+      "invoice_120_reported_used_mt": 1477.7225,
+      "invoice_120_reported_balance_mt": 997.2775,
+      "increase_in_used_mt": 41.4215,
+      "invoice_115_shipment_mt": 41.4215,
+      "progression_matches_exactly": true,
+      "authorization_total_mt": 2475,
+      "invoice_115_used_plus_balance_mt": 2475,
+      "invoice_120_used_plus_balance_mt": 2475
+    }
+  },
+  "document_observations": {
+    "invoice": "MEC/115/2024-25 dated 23-Dec-2024 records 2,239 bags × 37 kg, net 82,843 kg, gross 83,066.90 kg, 0.10 kg original tare per bag; goods USD 31,066.13 at USD 0.375/kg, freight USD 414.21 at USD 0.005/kg, total USD 31,480.34. It references LC 086324012162 dated 22-Dec-2024 and PI MEC/P/013/24-25/7 dated 22-May-2024.",
+    "packing_list": "Matches invoice on 2,239 bags, 82,843 kg net, 83,066.90 kg gross, 0.10 kg/bag tare, truck receipt 224172 dated 23-Dec-2024, import permit 2024-25-11638 dated 04-Nov-2024 and insurance cover note CIPLC/NB/MC-3317/12/2024 dated 19-Dec-2024. Packing list is signed.",
+    "truck_receipt": "Jain Parivahan receipt 224172 dated 23-Dec-2024 is marked NON-NEGOTIABLE COPY and FREIGHT PREPAID, consigned to Islami Bank Bangladesh PLC, Chawk Mugaltuly Branch, and notifies AYAZ and the issuing bank.",
+    "email": "The email body lists five attachments (invoice, packing list, truck receipt, LC copy, PI), but only three attachments were actually present. Targeted Gmail search found no original MT700 for LC 086324012162 or the PI MEC/P/013/24-25/7.",
+    "export_authorization": "Invoice prints authorization 0151008466 dated 04-May-2023 valid through 04-May-2025, total 4,950 MT, used 2,872.602 MT and balance 2,077.398 MT. The values sum exactly. Related invoice 120 dated 29-Dec-2024 reports used 2,955.445 MT and balance 1,994.555 MT; the increase in used quantity is exactly 82.843 MT, matching invoice 115. Both invoice dates are within authorization validity.",
+    "scope": "The email packet contains only signed invoice, signed packing list and non-negotiable truck receipt. The original LC, PI, full negotiation set and customs-passed export/import evidence are not attached."
+  },
+  "findings": [
+    {
+      "id": "F-1801",
+      "severity": "medium",
+      "category": "LC_and_PI_attachment_completeness",
+      "status": "listed_but_not_attached",
+      "claim": "The email body lists an LC copy and PI, but the actual email has only three attachments: invoice, packing list and truck receipt. The LC number/date/amount are visible in the email and invoice, but the MT700 and PI were not found in the targeted search.",
+      "action": "LOCATE_ORIGINAL_MT700_AND_PROFORMA_INVOICE"
+    },
+    {
+      "id": "F-1802",
+      "severity": "medium",
+      "category": "truck_receipt_presentation",
+      "status": "non_negotiable_copy",
+      "claim": "Truck receipt 224172 is marked NON-NEGOTIABLE COPY. The original MT700 is missing, so the exact original/copy set requirement cannot be independently checked.",
+      "action": "LOCATE_ORIGINAL_TRUCK_RECEIPT_AND_VERIFY_MT700_REQUIREMENTS"
+    }
+  ],
+  "checks": {
+    "invoice_packing_list_quantity_weights_and_arithmetic": "PASS",
+    "invoice_truck_receipt_identity_and_weights": "PASS_COPY_ONLY",
+    "invoice_PI_and_LC_rate_reconciliation": "PASS_AS_PRINTED; ORIGINAL_MT700_NOT_OBSERVED",
+    "authorization_arithmetic": "PASS",
+    "authorization_usage_progression_to_invoice_120": "PASS_EXACT_82_843_MT_DELTA",
+    "complete_LC_negotiation_set": "NOT_OBSERVED",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "related_case_ids": [
+    "RWD-EXIM-017"
+  ],
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "obtain original MT700 and PI",
+      "obtain original truck receipt and verify credit presentation requirements",
+      "locate certificates, shipment advice and customs evidence"
+    ]
+  }
+}
