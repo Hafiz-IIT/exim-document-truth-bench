@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-030",
+  "source_class": "real_operational_2025_2026_swift_lc_correction_amendment_two_partial_shipments_and_documentary_arithmetic",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-12_to_2026-02",
+  "source_documents": [
+    {
+      "kind": "invoice_009_email_and_scanned_invoice_packing_list_truck_receipt",
+      "alias": "INV-DELTA-009",
+      "date": "2025-12-09",
+      "review": "email_body_and_all_three_scanned_document_images_visually_reviewed"
+    },
+    {
+      "kind": "invoice_011_email_and_scanned_invoice_packing_list_truck_receipt",
+      "alias": "INV-DELTA-011",
+      "date": "2026-02-15",
+      "review": "email_body_and_all_three_scanned_document_images_visually_reviewed"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700_ACK",
+      "alias": "LC-DELTA-2036",
+      "date": "2025-12-07",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "bank_issued_SWIFT_FIN799_correction",
+      "alias": "LC-DELTA-2036-CORR",
+      "date": "2025-12-09",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "bank_issued_SWIFT_FIN707_amendment_01",
+      "alias": "LC-DELTA-2036-AM01",
+      "date": "2026-02-09",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "scanned_proforma_invoice_sub_pi_2",
+      "alias": "PI-DELTA-005A-2",
+      "date": "2025-12-06",
+      "review": "page_image_visually_reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD amounts are scaled by 0.1; identifiers and parties are pseudonymized. Unit rates, dates and package counts are preserved. Public values are not source values.",
+  "credit": {
+    "lc_alias": "LC-DELTA-2036",
+    "issue_date": "2025-12-07",
+    "source_lc_amount_usd": 39750,
+    "transformed_lc_amount_usd": 3975,
+    "source_lc_quantity_kg": 150000,
+    "transformed_lc_quantity_kg": 15000,
+    "goods_rate_usd_per_kg": 0.26,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.265,
+    "partial_shipments_allowed": true,
+    "latest_shipment_original": "2026-01-13",
+    "expiry_original": "2026-02-03",
+    "correction": {
+      "date": "2025-12-09",
+      "message_type": "FIN799",
+      "action": "delete literal DATE: 22/11/2025 from field 45A",
+      "status": "bank_network_acknowledged"
+    },
+    "amendment_01": {
+      "date": "2026-02-09",
+      "message_type": "FIN707",
+      "expiry_new": "2026-03-16",
+      "latest_shipment_new": "2026-02-23",
+      "other_terms": "ALL OTHER TERMS AND CONDITIONS REMAIN UNCHANGED",
+      "status": "bank_network_acknowledged"
+    },
+    "tolerance_percent": 10,
+    "pi_alias": "PI-DELTA-005A-2",
+    "pi_date": "2025-12-06",
+    "master_pi_date": "2025-04-08",
+    "pi_source_quantity_kg": 150000,
+    "pi_source_goods_value_usd": 39000,
+    "pi_source_freight_usd": 750,
+    "pi_source_total_usd": 39750,
+    "required_docs_include_original_truck_receipt_plus_3_non_negotiable_copies": true
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-DELTA-009",
+      "date": "2025-12-09",
+      "source_quantity_kg": 75000,
+      "transformed_quantity_kg": 7500,
+      "source_goods_value_usd": 19500,
+      "source_freight_usd": 375,
+      "source_total_usd": 19875,
+      "transformed_total_usd": 1987.5,
+      "bags": 1500,
+      "bag_weight_kg": 50,
+      "net_weight_kg": 75000,
+      "gross_weight_kg": 75150,
+      "truck_receipt_alias": "TR-DELTA-009",
+      "truck_receipt_date": "2025-12-09",
+      "truck_receipt_copy_marked_non_negotiable": true
+    },
+    {
+      "invoice_alias": "INV-DELTA-011",
+      "date": "2026-02-15",
+      "source_quantity_kg": 69810,
+      "transformed_quantity_kg": 6981,
+      "source_goods_value_usd": 18150.6,
+      "source_freight_usd": 349.05,
+      "source_total_usd": 18499.65,
+      "transformed_total_usd": 1849.965,
+      "bags": 1830,
+      "bag_breakdown": [
+        {
+          "bags": 1130,
+          "bag_weight_kg": 37,
+          "net_weight_kg": 41810
+        },
+        {
+          "bags": 700,
+          "bag_weight_kg": 40,
+          "net_weight_kg": 28000
+        }
+      ],
+      "net_weight_kg": 69810,
+      "gross_weight_kg": 69993,
+      "truck_receipt_alias": "TR-DELTA-011",
+      "truck_receipt_date": "2026-02-15",
+      "truck_receipt_copy_marked_non_negotiable": true
+    }
+  ],
+  "aggregate_source_quantity_kg": 144810,
+  "transformed_quantity_kg": 14481,
+  "aggregate_source_invoice_value_usd": 38374.65,
+  "transformed_invoice_value_usd": 3837.465,
+  "remaining_source_quantity_kg": 5190,
+  "remaining_source_value_usd": 1375.35,
+  "arithmetic_checks": {
+    "invoice_009": "1500 bags × 50 kg = 75,000 kg; USD 19,500 goods + USD 375 freight = USD 19,875; quantity × USD 0.265/kg = USD 19,875.",
+    "invoice_011": "1,130 × 37 kg + 700 × 40 kg = 69,810 kg; USD 18,150.60 goods + USD 349.05 freight = USD 18,499.65; quantity × USD 0.265/kg = USD 18,499.65.",
+    "cumulative": "75,000 + 69,810 = 144,810 kg; USD 19,875 + USD 18,499.65 = USD 38,374.65. Both are below the original PI/LC baseline of 150,000 kg / USD 39,750, before considering the stated ±10% tolerance.",
+    "truck_receipts": "Both scanned truck receipt attachments are explicitly marked NON-NEGOTIABLE COPY. The LC requires an original truck receipt plus three non-negotiable copies marked FREIGHT PREPAID and consigned to the issuing bank. These email packets were sent for customs-clearance documentation; the inspected mailbox attachments do not establish whether the original was later lodged with the bank."
+  },
+  "findings": [
+    {
+      "id": "F-3001",
+      "severity": "high",
+      "category": "lc_amendment_temporal_consistency",
+      "status": "reconciled_by_bank_swift_amendment",
+      "claim": "Invoice 011 shipment is dated 15-Feb-2026, after the original MT700 latest shipment date of 13-Jan-2026 and original expiry of 03-Feb-2026. The bank-issued FIN707 Amendment 01 dated 09-Feb-2026 extends latest shipment to 23-Feb-2026 and expiry to 16-Mar-2026, so the shipment date falls within the amended dates. Do not flag it as late against the amended credit.",
+      "action": "RETAIN_MT707_AMENDMENT_01_WITH_THE_LC_AND_INVOICE_011_PACKET"
+    },
+    {
+      "id": "F-3002",
+      "severity": "informational",
+      "category": "lc_correction_field45a",
+      "status": "confirmed_bank_correction",
+      "claim": "The bank-issued FIN799 dated 09-Dec-2025 instructs deletion of the literal DATE: 22/11/2025 from field 45A. Both invoice packets identify the correction message.",
+      "action": "ENSURE_DOWNSTREAM_DOCUMENT_TEMPLATES_USE_THE_CORRECTED_FIELD45A_DESCRIPTION"
+    },
+    {
+      "id": "F-3003",
+      "severity": "informational",
+      "category": "cumulative_lc_pi_partial_shipment_reconciliation",
+      "status": "reconciled_with_unutilized_balance",
+      "claim": "The two located invoice records total 144,810 kg and USD 38,374.65 against the 150,000 kg / USD 39,750 PI and LC baseline, leaving 5,190 kg and USD 1,375.35 unutilized before any tolerance. Each invoice reconciles at USD 0.260/kg goods plus USD 0.005/kg freight.",
+      "action": "RECONCILE_ANY_OTHER_PRESENTATIONS_OR_REVERSALS_BEFORE_FINAL_CREDIT_UTILIZATION"
+    },
+    {
+      "id": "F-3004",
+      "severity": "medium",
+      "category": "truck_receipt_original_vs_copy",
+      "status": "observed_copy_in_customs_packet_original_presentation_unverified",
+      "claim": "Both inspected email packets contain truck receipt images marked NON-NEGOTIABLE COPY. The MT700 requires one original plus three non-negotiable copies marked FREIGHT PREPAID and consigned to the issuing bank. The customs-clearance email packet is not proof that the original was absent from the later bank presentation.",
+      "action": "VERIFY_ORIGINAL_TRUCK_RECEIPT_AND_THREE_COPIES_IN_THE_FINAL_BANK_PRESENTATION_SET"
+    }
+  ],
+  "scope": "The review covers two customs-clearance email packets (invoice 009 and invoice 011), six scanned commercial/packing/truck documents, one bank-issued MT700 ACK, one FIN799 correction and one FIN707 Amendment 01, plus the scanned PI sub-reference. The two invoices reconcile arithmetically and cumulatively remain below the original PI/LC baseline. The second shipment would be late under the original dates but is within the bank-acknowledged amendment. Both email packets' truck receipt copies are non-negotiable copies; whether the original was subsequently presented to the bank remains unverified. This is not a bank-negotiation or customs-release confirmation.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
