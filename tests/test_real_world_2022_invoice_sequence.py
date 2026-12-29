@@ -41,7 +41,7 @@ class RealWorld2022AuthorizationSequenceTests(unittest.TestCase):
             ledger["status"],
             "ONE_INTERMEDIATE_0.29_MT_USAGE_OUTLIER; LATER_INVOICES_066_AND_067_RECONCILE",
         )
-        self.assertIn("cause remains unassigned", ledger["caveat"])
+        self.assertIn("before assigning cause", ledger["caveat"])
 
     def test_invoice_067_customs_fields_are_consistent(self):
         d = self.case["document_observations"]["related_invoice_067"]
