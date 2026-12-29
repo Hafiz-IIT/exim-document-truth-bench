@@ -71,3 +71,6 @@ DGFT authenticity verification is available through the official UDIN service. T
 
 
 - `rwd_exim_015_redacted.json`: November 2026 Muddassir chick-pea-bran shipment TOGE/003/2026-27. Invoice, packing list, truck receipt, PI and MT700 reconcile on 2,400 bags, 60,000 kg net, 60,240 kg gross, USD 25,800 goods plus USD 300 freight, total USD 26,100. The truck receipt cites PI TOGE/P/013/26-27 dated 19-Nov-2026, not the later commercial invoice number; this is correct document-type referencing, not a mismatch. The receipt is a non-negotiable copy while the LC requires the original. Full LC certificates and customs evidence are not present in this customs-clearance packet.
+
+
+- `rwd_exim_016_redacted.json`: December 2025 AYAZ wheat-bran invoice MEC/009/2025-26, 1,500 bags, 75,000 kg net and 75,150 kg gross. Invoice, packing list, truck receipt and PI/LC partial-shipment arithmetic reconcile. The original MT700 field 45A included an erroneous date 22-Nov-2025; a FIN799 correction dated 09-Dec-2025 explicitly deletes that date and has a network ACK. The DGFT authorization 0151027798 was valid through 07-Mar-2026 on this invoice date. The truck receipt supplied is a non-negotiable copy while the LC requires an original plus three copies; the remaining LC certificates are not in this customs-clearance packet.
