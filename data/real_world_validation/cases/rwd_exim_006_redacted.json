@@ -1,0 +1,452 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-006",
+  "source_class": "real_operational_three_partial_shipment_LC_series",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2021-12_to_2022-02",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice_005",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "packing_list_005",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "truck_receipt_005",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "certificate_of_origin_005",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection; marked_DRAFT"
+    },
+    {
+      "kind": "phytosanitary_certificate_005",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "fumigation_certificate_005",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "radiation_certificate_005",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "documentary_credit",
+      "format": "pdf",
+      "pages": 4,
+      "review": "native_text_extraction_and_clause_review"
+    },
+    {
+      "kind": "proforma_invoice_006",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "commercial_invoice_006",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "packing_list_006",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "truck_receipt_006",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "certificate_of_origin_006",
+      "format": "pdf",
+      "pages": 1,
+      "review": "native_text_extraction_and_visual_review; marked_DRAFT"
+    },
+    {
+      "kind": "phytosanitary_certificate_006",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "radiation_certificate_006",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "fumigation_certificate_006",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "purchase_bills_10931_to_10934",
+      "format": "pdf_and_images",
+      "pages": 4,
+      "review": "native_text_extraction; all_four_supplier_bills_reviewed"
+    },
+    {
+      "kind": "customs_shipping_bill_and_LEO_006",
+      "format": "pdf",
+      "pages": 5,
+      "review": "native_text_extraction_and_customs_event_review"
+    },
+    {
+      "kind": "commercial_invoice_007",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "packing_list_007",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "truck_receipt_007",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "certificate_of_origin_007",
+      "format": "pdf",
+      "pages": 1,
+      "review": "native_text_extraction_and_visual_review; marked_DRAFT"
+    },
+    {
+      "kind": "phytosanitary_certificate_007",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "radiation_certificate_007",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "fumigation_certificate_007",
+      "format": "pdf",
+      "pages": 1,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "purchase_bills_8596_8597_8618",
+      "format": "images",
+      "pages": 3,
+      "review": "visual_page_inspection"
+    },
+    {
+      "kind": "customs_shipping_bill_and_LEO_007",
+      "format": "pdf",
+      "pages": 5,
+      "review": "native_text_extraction_and_customs_event_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_ids_tax_ids_account_numbers_phone_numbers_and_document_identifiers_removed": true,
+    "transaction_quantities_package_weights_and_currency_values_scaled_consistently": true,
+    "entities_and_identifiers_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Shipment quantities, package unit weights, gross weights, bag counts where needed, currency values and LC values are transformed consistently for public release. Relative dates, invoice-to-LC links, document wording, arithmetic relationships, missing-document states and cross-shipment totals are preserved. Values in this fixture must not be interpreted as original commercial values.",
+  "lc": {
+    "lc_alias": "LC-2021-A",
+    "issue_relative_day": 0,
+    "expiry_relative_day": 89,
+    "latest_shipment_relative_day": 68,
+    "amount_usd": 6200,
+    "goods_quantity_mt": 100,
+    "tolerance_percent": 10,
+    "partial_shipments": "allowed",
+    "presentation_period_days": 30,
+    "required_truck_receipt": "full set of original clean truck receipt drawn to order of issuing bank, showing freight prepaid and notify details",
+    "required_certificate_of_origin": "from concerned chamber of commerce or government-approved organization",
+    "required_phytosanitary": "issued by competent authority with import permit, origin, fumigation and soil-free declarations",
+    "other_required_categories": [
+      "beneficiary signed draft in duplicate",
+      "beneficiary signed invoice in octuplicate with freight shown separately",
+      "shipment advice to insurer within seven days and copy accompanying originals",
+      "non-negotiable shipping documents emailed to applicant within seven days plus compliance certificate and email receipt",
+      "customs-passed Indian export application",
+      "Bangladesh customs-passed exchange-control copy of import application/invoice",
+      "Bangladesh-customs-certified original invoice",
+      "separate beneficiary freight certificate",
+      "truck operator IBA approval certificate",
+      "beneficiary certificate for importer package markings on at least two percent of packages"
+    ]
+  },
+  "shipments": [
+    {
+      "invoice_alias": "005",
+      "invoice_date_relative_day": 1,
+      "shipment_date_relative_day": 1,
+      "net_mt": 29.6925,
+      "packages": 1605,
+      "package_weight_kg": 18.5,
+      "net_kg": 29692.5,
+      "gross_kg": 29853,
+      "tare_kg_each": 0.1,
+      "goods_value_usd": 1817.181,
+      "freight_usd": 23.754,
+      "invoice_total_usd": 1840.935,
+      "truck_receipt_alias": "TR-005",
+      "truck_receipt_date_relative_day": 1,
+      "customs_shipping_bill_observed": false,
+      "customs_LEO_observed": false,
+      "customs_status": "NOT_OBSERVED_IN_SEARCHED_PACKET_OR_TARGETED_MAILBOX_SEARCH"
+    },
+    {
+      "invoice_alias": "006",
+      "invoice_date_relative_day": 19,
+      "shipment_date_relative_day": 19,
+      "net_mt": 40,
+      "packages": 1600,
+      "package_weight_kg": 25,
+      "net_kg": 40000,
+      "gross_kg": 40160,
+      "tare_kg_each": 0.1,
+      "goods_value_usd": 2448,
+      "freight_usd": 32,
+      "invoice_total_usd": 2480,
+      "truck_receipt_alias": "TR-006",
+      "truck_receipt_date_relative_day": 19,
+      "customs_shipping_bill_alias": "SB-006",
+      "customs_shipping_bill_date_relative_day": 25,
+      "customs_LEO_observed": true,
+      "customs_LEO_date_relative_day": 34,
+      "customs_BRC_realisation_relative_day": 307,
+      "supplier_purchase_bills": {
+        "count": 4,
+        "bill_aliases": [
+          "PB-10931",
+          "PB-10932",
+          "PB-10933",
+          "PB-10934"
+        ],
+        "package_counts": [
+          420,
+          420,
+          360,
+          400
+        ],
+        "quantity_quintals": [
+          210,
+          210,
+          180,
+          200
+        ],
+        "total_packages": 1600,
+        "total_quintals": 800,
+        "total_mt": 40
+      }
+    },
+    {
+      "invoice_alias": "007",
+      "invoice_date_relative_day": 36,
+      "shipment_date_relative_day": 36,
+      "net_mt": 29.97,
+      "packages": 1620,
+      "package_weight_kg": 18.5,
+      "net_kg": 29970,
+      "gross_kg": 30132,
+      "tare_kg_each": 0.1,
+      "goods_value_usd": 1834.164,
+      "freight_usd": 23.976,
+      "invoice_total_usd": 1858.14,
+      "truck_receipt_alias": "TR-007",
+      "truck_receipt_date_relative_day": 36,
+      "customs_shipping_bill_alias": "SB-007",
+      "customs_shipping_bill_date_relative_day": 47,
+      "customs_LEO_observed": true,
+      "customs_LEO_date_relative_day": 49,
+      "customs_BRC_realisation_relative_day": 337,
+      "supplier_purchase_bills": {
+        "count": 3,
+        "bill_aliases": [
+          "PB-8596",
+          "PB-8597",
+          "PB-8618"
+        ],
+        "note": "The three purchase-bill images are attached in the email packet; their complete aggregate weight reconciliation is not asserted here."
+      }
+    }
+  ],
+  "cross_shipment_reconciliation": {
+    "total_net_mt": 99.6625,
+    "lc_quantity_mt": 100,
+    "lc_tolerance_percent": 10,
+    "lc_maximum_quantity_mt": 110,
+    "total_invoice_value_usd": 6179.075,
+    "lc_amount_usd": 6200,
+    "quantity_arithmetic": "29.6925 + 40 + 29.97 = 99.6625 MT",
+    "value_arithmetic": "1840.935 + 2480 + 1858.14 = 6179.075 USD",
+    "status": "WITHIN_STATED_LC_QUANTITY_AND_VALUE_LIMITS",
+    "remaining_quantity_to_base_lc_mt": 0.3375,
+    "remaining_value_to_lc_amount_usd": 20.925
+  },
+  "document_observations": {
+    "invoice_and_packing": {
+      "all_three_invoice_packing_pairs_agree_on_quantity_and_package_count": true,
+      "net_to_gross_tare_arithmetic_passes": true,
+      "goods_plus_freight_equals_invoice_total": true,
+      "hs_code_consistent": "2302.30.00"
+    },
+    "truck_receipts": {
+      "all_three_inspected_receipts_marked": "NON-NEGOTIABLE COPY",
+      "freight_prepaid_marking_visible": true,
+      "drawn_to_order_of_issuing_bank_details_visible": true,
+      "original_clean_receipts_present_in_inspected_packets": false,
+      "lc_requires_original_clean_receipt": true,
+      "status": "COPY_PRESENT_ORIGINAL_NOT_OBSERVED_IN_INSPECTED_PACKETS",
+      "caveat": "A separate compliant original may exist outside the inspected messages or physical file."
+    },
+    "certificate_of_origin": {
+      "all_three_attached_copies_marked": "DRAFT",
+      "application_or_draft_status_visible": true,
+      "final_issued_certificate_observed": false,
+      "lc_requires_final_certificate_from_chamber_or_government_approved_organization": true,
+      "status": "FINAL_CERTIFICATE_NOT_OBSERVED_IN_INSPECTED_PACKETS",
+      "caveat": "A final certificate may have been issued or delivered separately; the draft alone does not establish completion."
+    },
+    "phytosanitary_and_fumigation": {
+      "phytosanitary_import_permit_and_origin_declarations_present": true,
+      "fumigation_and_soil_free_declarations_present": true,
+      "same_named_surveyor_loss_assessor_issuer_on_phyto_and_fumigation": true,
+      "issuer_claims_government_approval": true,
+      "independent_competent_authority_verification": "NOT_PERFORMED",
+      "status": "DOCUMENT_TEXT_PRESENT; ISSUER_AUTHORITY_REQUIRES_EXTERNAL_VERIFICATION"
+    },
+    "radiation": {
+      "reported_result": "less than 10 Bq/kg for Caesium-134 and Caesium-137",
+      "same_issuer_as_phyto_and_fumigation": true,
+      "lc_requires_radiation_certificate": false,
+      "classification": "ADDITIONAL_SUPPORTING_DOCUMENT; NOT_A_STATED_LC_REQUIREMENT_IN_THE_REVIEWED_CREDIT"
+    },
+    "customs": {
+      "invoice_005_export_application_and_LEO": "NOT_OBSERVED",
+      "invoice_006_shipping_bill_and_LEO": "OBSERVED; shipping bill dated 22-Jan-2022, LEO dated 31-Jan-2022",
+      "invoice_007_shipping_bill_and_LEO": "OBSERVED; shipping bill dated 13-Feb-2022, LEO dated 15-Feb-2022",
+      "official_customs_signature_verification": "NOT_INDEPENDENTLY_PERFORMED"
+    },
+    "email_reference_typo": {
+      "invoice_006_forwarded_email_body_contains": "LC number with an extra digit 3",
+      "invoice_006_commercial_invoice_CoO_and_customs_record_show": "LC-2021-A",
+      "status": "RESOLVED_TO_PRIMARY_DOCUMENT_REFERENCE; retain email typo as provenance note"
+    },
+    "shipment_advice_and_other_LC_evidence": {
+      "shipment_advice_to_insurer_and_applicant_within_seven_days": "NOT_OBSERVED_IN_INSPECTED_PACKETS",
+      "applicant_email_delivery_receipt_and_compliance_certificate": "NOT_OBSERVED",
+      "beneficiary_signed_draft_in_duplicate": "NOT_OBSERVED",
+      "separate_freight_certificate": "NOT_OBSERVED",
+      "IBA_truck_operator_approval_certificate": "NOT_OBSERVED",
+      "importer_package_marking_certificate": "NOT_OBSERVED",
+      "Bangladesh_customs_passed_import_invoice": "NOT_OBSERVED"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-601",
+      "severity": "high",
+      "category": "original_transport_document",
+      "status": "observed_copy_only",
+      "claim": "Each inspected truck receipt is marked NON-NEGOTIABLE COPY, while the credit requires a full set of original clean truck receipts drawn to the order of the issuing bank.",
+      "action": "LOCATE_ORIGINAL_CLEAN_TRUCK_RECEIPTS",
+      "caveat": "The original may exist outside the inspected packets."
+    },
+    {
+      "id": "F-602",
+      "severity": "high",
+      "category": "certificate_of_origin_draft",
+      "status": "observed_draft_only",
+      "claim": "The three attached certificates of origin are visibly marked DRAFT, while the credit requires a certificate from the chamber of commerce or a government-approved organization.",
+      "action": "LOCATE_FINAL_ISSUED_CERTIFICATE_OF_ORIGIN",
+      "caveat": "A final issued certificate may exist in another email or physical file."
+    },
+    {
+      "id": "F-603",
+      "severity": "high",
+      "category": "issuer_authority",
+      "status": "requires_external_verification",
+      "claim": "The phytosanitary and fumigation certificates are signed by a surveyor/loss assessor who claims government approval; the credit requires a competent-authority phytosanitary certificate. The inspected PDFs do not independently establish the issuer's authority or scope.",
+      "action": "VERIFY_ISSUER_AUTHORITY_AND_SCOPE"
+    },
+    {
+      "id": "F-604",
+      "severity": "medium",
+      "category": "packet_completeness",
+      "status": "not_observed_in_inspected_packets",
+      "claim": "Shipment advice and proof of timely dispatch, applicant email receipt, beneficiary draft, separate freight certificate, IBA truck-operator approval, importer package-marking certificate and Bangladesh customs-passed import evidence were not observed in the inspected packets.",
+      "action": "SEARCH_RELATED_EMAILS_AND_REQUEST_EVIDENCE",
+      "caveat": "Not observed in the inspected packets is not proof of absence from the complete transaction file."
+    },
+    {
+      "id": "F-605",
+      "severity": "medium",
+      "category": "customs_record_coverage",
+      "status": "partial",
+      "claim": "Customs shipping-bill and LEO records were found for invoices 006 and 007, but not for invoice 005 in the searched mailbox and inspected attachments.",
+      "action": "LOCATE_INVOICE_005_SHIPPING_BILL_AND_LEO",
+      "caveat": "The record may be stored under a different subject or document identifier."
+    },
+    {
+      "id": "F-606",
+      "severity": "low",
+      "category": "email_reference_typo",
+      "status": "resolved_by_primary_document_consistency",
+      "claim": "The forwarded email body for invoice 006 contains an LC number with an extra digit, while the invoice, certificate-of-origin draft and customs record carry the same LC reference as the original credit.",
+      "action": "RETAIN_AS_SOURCE_METADATA_TYPO; USE_PRIMARY_DOCUMENTS_FOR_REFERENCE_MATCH"
+    }
+  ],
+  "checks": {
+    "three_invoice_goods_plus_freight": "PASS",
+    "three_invoice_packing_weight_arithmetic": "PASS",
+    "aggregate_lc_quantity_and_value": "PASS_WITHIN_LIMITS",
+    "shipment_dates_within_lc_window": "PASS",
+    "invoice_005_customs_LEO": "NOT_OBSERVED",
+    "invoice_006_and_007_customs_LEO": "OBSERVED",
+    "original_truck_receipt": "NOT_OBSERVED_IN_INSPECTED_PACKETS",
+    "final_certificate_of_origin": "NOT_OBSERVED_IN_INSPECTED_PACKETS",
+    "phytosanitary_issuer_authority": "UNVERIFIED",
+    "LC_shipment_advice_and_supporting_evidence": "NOT_DETERMINED",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "locate all three original clean truck receipts",
+      "locate final issued certificates of origin for all three shipments",
+      "verify phytosanitary issuer authority and scope",
+      "locate shipment advice, email dispatch evidence, IBA operator approval, package-marking certificate and Bangladesh customs-passed invoice",
+      "locate invoice 005 shipping bill and LEO",
+      "obtain independent review by an experienced customs/documentation professional"
+    ]
+  }
+}
