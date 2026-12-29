@@ -82,6 +82,18 @@
       "format": "pdf",
       "pages": 5,
       "review": "invoice_page_visual_review"
+    },
+    {
+      "kind": "related_invoice_067",
+      "format": "pdf",
+      "pages": 1,
+      "review": "invoice_page_visual_review"
+    },
+    {
+      "kind": "related_invoice_067_customs_checklist_and_LEO",
+      "format": "pdf",
+      "pages": 6,
+      "review": "visual_page_review_and_customs_EDI_cross_check"
     }
   ],
   "redaction": {
@@ -144,6 +156,15 @@
         "net_mt": 13.1905,
         "reported_used_mt": 1280.9645,
         "shipment_day": 23
+      },
+      {
+        "invoice_alias": "067",
+        "net_mt": 13.1905,
+        "reported_used_mt": 1294.155,
+        "shipment_day": 24,
+        "linked_customs_shipping_bill_alias": "SB-067",
+        "customs_shipping_bill_date_relative_to_invoice": 1,
+        "customs_LEO_date_relative_to_invoice": 2
       }
     ],
     "ledger_analysis": {
@@ -154,8 +175,12 @@
       "invoice_065_intermediate_excess_mt": 0.29,
       "after_invoice_065_expected_used_mt": 1280.9645,
       "invoice_066_reported_used_mt": 1280.9645,
-      "status": "UNRESOLVED_INTERMEDIATE_USAGE_OUTLIER",
-      "caveat": "The later invoice figure reconciles with the prior cumulative value plus invoices 064 and 065, but invoice 065's own printed cumulative usage is 0.29 transformed MT higher. A full authorization ledger and any omitted shipment/adjustment are needed before assigning cause."
+      "status": "ONE_INTERMEDIATE_0.29_MT_USAGE_OUTLIER; LATER_INVOICES_066_AND_067_RECONCILE",
+      "caveat": "The later invoice figure reconciles with the prior cumulative value plus invoices 064 and 065, but invoice 065's own printed cumulative usage is 0.29 transformed MT higher. A full authorization ledger and any omitted shipment/adjustment are needed before assigning cause. Invoice 067's reported cumulative usage then increases by exactly invoice 066's quantity, and the value is consistent with invoice 066's reported cumulative usage plus invoice 066's quantity.",
+      "after_invoice_066_expected_used_mt": 1294.155,
+      "invoice_067_reported_used_mt": 1294.155,
+      "invoice_067_delta_mt": 13.1905,
+      "invoice_067_delta_matches_invoice_066_quantity": true
     },
     "reported_usage_timing": "Invoice 063's printed used-quantity figure appears to be the cumulative amount before that shipment, because invoice 064's figure increases by exactly invoice 063's quantity."
   },
@@ -228,6 +253,28 @@
       "package_count_and_gross_weight_match": true,
       "invoice_number_and_amount_match": true,
       "customs_signature_panel": "digitally signed by customs system; official cryptographic verification not separately performed"
+    },
+    "related_invoice_067": {
+      "invoice_alias": "067",
+      "invoice_date_relative_to_invoice_063": 23,
+      "net_mt": 13.1905,
+      "package_count": 713,
+      "package_weight_kg": 18.5,
+      "gross_kg": 13261.8,
+      "goods_value_usd": 4036.295,
+      "freight_usd": 52.76,
+      "invoice_total_usd": 4089.055,
+      "lc_alias": "LC-E",
+      "lc_issue_relative_day": 26,
+      "customs_shipping_bill_alias": "SB-067",
+      "customs_shipping_bill_date_relative_day": 24,
+      "customs_LEO_relative_day": 25,
+      "truck_receipt_alias": "TR-067",
+      "truck_receipt_date_relative_day": 23,
+      "truck_receipt_copy_marking": "NOT_ESTABLISHED_FROM_INSPECTED_067_DOCUMENT_SET",
+      "authorization_reported_used_mt": 1294.155,
+      "authorization_balance_mt": 1205.845,
+      "notes": "Values transformed at the same 0.5 quantity and 0.1 currency scales used in this fixture. The customs LEO and commercial invoice show 26.381 MT and USD 8,178.11 before transformation."
     }
   },
   "findings": [
@@ -270,8 +317,9 @@
       "severity": "medium",
       "category": "authorization_ledger_outlier",
       "status": "observed_sequence_inconsistency",
-      "claim": "Invoice 065's reported cumulative authorization usage is 0.29 transformed MT higher than the value implied by invoice 064's reported usage plus invoice 064's shipment quantity; invoice 066's later reported value reconciles with the expected cumulative sequence.",
-      "action": "RECONCILE_FULL_AUTHORIZATION_LEDGER_AND_OMITTED_ADJUSTMENTS"
+      "claim": "Invoice 065's reported cumulative authorization usage is 0.29 transformed MT higher than the value implied by invoice 064's reported usage plus invoice 064's shipment quantity. Invoice 066's reported value reconciles to the expected cumulative sequence, and invoice 067's reported value then increases by exactly invoice 066's quantity.",
+      "action": "RECONCILE_FULL_AUTHORIZATION_LEDGER_AND_OMITTED_ADJUSTMENTS",
+      "caveat": "The 0.29 transformed MT difference is localized to invoice 065's printed cumulative usage. The subsequent 066 and 067 values follow the arithmetic sequence implied by the preceding invoice and shipment quantities. Cause remains unassigned pending the complete authorization ledger and any omitted shipment/adjustment."
     }
   ],
   "checks": {
@@ -284,7 +332,7 @@
     "certificate_issuer_authority": "UNVERIFIED",
     "certificate_independence": "ONE_SHARED_ISSUER_CLUSTER",
     "original_truck_receipt_in_packet": "NOT_OBSERVED",
-    "authorization_usage_sequence": "UNRESOLVED_0.29_MT_OUTLIER",
+    "authorization_usage_sequence": "ONE_INTERMEDIATE_0.29_MT_OUTLIER; LATER_066_AND_067_RECONCILE",
     "full_LC_packet_completeness": "NOT_DETERMINED",
     "overall_documentary_compliance": "NOT_DETERMINED"
   },
@@ -296,7 +344,8 @@
       "verify the certificate issuer's authority and scope",
       "locate the original truck receipt",
       "locate missing shipment-advice, customs and IBA operator evidence",
-      "reconcile the 0.29 MT cumulative authorization outlier against all shipments and adjustments"
+      "reconcile the 0.29 MT cumulative authorization outlier against all shipments and adjustments",
+      "obtain invoice 067's original and supporting transport documents if a complete cross-shipment document set is required"
     ]
   }
 }
