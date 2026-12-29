@@ -43,6 +43,14 @@ class VamaSep2026Invoice003Tests(unittest.TestCase):
         self.assertIn("VISUALLY", finding["action"])
 
 
+
+    def test_linked_invoice_004_authorization_delta_reconciles_but_prior_gap_remains(self):
+        sequence = self.case["reconciliations"]["authorization"]["cross_invoice_progression"]
+        self.assertAlmostEqual(sequence["cumulative_used_after_invoice_004_mt_transformed"] - sequence["cumulative_used_after_invoice_003_mt_transformed"], sequence["invoice_004_shipment_mt_transformed"], places=8)
+        self.assertAlmostEqual(sequence["invoice_002_shipment_mt_transformed"] + sequence["invoice_003_shipment_mt_transformed"], 37.5069, places=8)
+        self.assertAlmostEqual(sequence["cumulative_used_after_invoice_003_mt_transformed"] - 37.5069, 9.9999, places=8)
+        self.assertEqual(sequence["status"], "INVOICE_003_TO_004_CUMULATIVE_DELTA_RECONCILES; EARLIER_USAGE_GAP_UNRESOLVED")
+
     def test_truck_receipt_is_visually_reviewed_but_non_negotiable_copy(self):
         receipt = self.case["reconciliations"]["transport_receipt"]
         self.assertEqual(receipt["status"], "CONTENT_REVIEWED_NON_NEGOTIABLE_COPY")
