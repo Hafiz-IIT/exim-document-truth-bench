@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-025",
+  "source_class": "real_operational_2025_two_distinct_ayaz_shipments_reusing_invoice_and_truck_receipt_identifiers",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-09",
+  "source_documents": [
+    {
+      "kind": "shipment_A_commercial_invoice",
+      "alias": "TOGE-021-A",
+      "date": "2025-09-10",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "shipment_A_packing_list",
+      "alias": "TOGE-021-A-PL",
+      "date": "2025-09-10",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "shipment_A_truck_receipt",
+      "alias": "TR-225115-A",
+      "date": "2025-09-10",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "shipment_A_MT700",
+      "alias": "LC-25010509",
+      "date": "2025-09-08",
+      "review": "native_text_review"
+    },
+    {
+      "kind": "shipment_B_commercial_invoice",
+      "alias": "TOGE-021-B",
+      "date": "2025-09-11",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "shipment_B_packing_list",
+      "alias": "TOGE-021-B-PL",
+      "date": "2025-09-11",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "shipment_B_truck_receipt",
+      "alias": "TR-225115-B",
+      "date": "2025-09-11",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "shipment_B_MT700",
+      "alias": "LC-25011481",
+      "date": "2025-09-10",
+      "review": "native_text_review"
+    },
+    {
+      "kind": "shipment_B_MT799_correction",
+      "alias": "LC-25011481-CORR",
+      "date": "2025-09-11",
+      "review": "native_text_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_document_identifiers_and_account_details_removed": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Shipment weights and USD values scaled by 0.1; package counts, dates, LC issue dates, invoice number collision and truck receipt number collision preserved. Public values are transformed and are not source values.",
+  "shipments": [
+    {
+      "alias": "Shipment-A",
+      "invoice_alias": "TOGE-021-A",
+      "invoice_number": "TOGE/021/2025-26",
+      "invoice_date": "2025-09-10",
+      "lc_alias": "LC-25010509",
+      "lc_date": "2025-09-08",
+      "lc_issuing_bank_alias": "Bank-A",
+      "lc_amount_usd": 7250,
+      "lc_quantity_kg": 25000,
+      "proforma_invoice_alias": "PI-042-24-25-1",
+      "packages": 1852,
+      "package_mix": [
+        {
+          "bags": 1352,
+          "net_kg_each": 3.7
+        },
+        {
+          "bags": 500,
+          "net_kg_each": 5
+        }
+      ],
+      "net_weight_kg": 7502.4,
+      "gross_weight_kg": 7520.92,
+      "goods_rate_usd_per_kg": 0.285,
+      "freight_rate_usd_per_kg": 0.005,
+      "goods_value_usd": 2138.184,
+      "freight_usd": 37.512,
+      "invoice_total_usd": 2175.696,
+      "truck_receipt_alias": "TR-225115-A",
+      "truck_receipt_number": "225115",
+      "truck_receipt_date": "2025-09-10",
+      "truck_receipt_form": "NON-NEGOTIABLE COPY",
+      "export_authorization_alias": "AUTH-0151027802",
+      "authorization_issue_date_printed": "2025-03-28",
+      "authorization_valid_until": "2026-03-07",
+      "authorization_total_mt": 100,
+      "authorization_used_mt": 26.7716,
+      "authorization_balance_mt": 73.2284
+    },
+    {
+      "alias": "Shipment-B",
+      "invoice_alias": "TOGE-021-B",
+      "invoice_number": "TOGE/021/2025-26",
+      "invoice_date": "2025-09-11",
+      "lc_alias": "LC-25011481",
+      "lc_date": "2025-09-10",
+      "lc_issuing_bank_alias": "Bank-B",
+      "lc_amount_usd": 7250,
+      "lc_quantity_kg": 25000,
+      "proforma_invoice_alias": "PI-042-24-25-2",
+      "packages": 4244,
+      "package_mix": [
+        {
+          "bags": 2704,
+          "net_kg_each": 3.7
+        },
+        {
+          "bags": 1540,
+          "net_kg_each": 5
+        }
+      ],
+      "net_weight_kg": 17704.8,
+      "gross_weight_kg": 17747.24,
+      "goods_rate_usd_per_kg": 0.285,
+      "freight_rate_usd_per_kg": 0.005,
+      "goods_value_usd": 5045.868,
+      "freight_usd": 88.524,
+      "invoice_total_usd": 5134.392,
+      "truck_receipt_alias": "TR-225115-B",
+      "truck_receipt_number": "225115",
+      "truck_receipt_date": "2025-09-11",
+      "truck_receipt_form": "NON-NEGOTIABLE COPY",
+      "export_authorization_alias": "AUTH-0151027802",
+      "authorization_issue_date_printed": "2023-09-07",
+      "authorization_valid_until": "2026-03-07",
+      "authorization_total_mt": 100,
+      "authorization_used_mt": 64.07,
+      "authorization_balance_mt": 35.93
+    }
+  ],
+  "reconciliations": {
+    "shipment_A": {
+      "package_count": "1352 + 500 = 1852",
+      "net_weight": "1352×3.7 + 500×5.0 = 7502.4 kg transformed",
+      "gross_weight": "7520.92 kg transformed; tare difference 18.52 kg transformed",
+      "goods_plus_freight": "USD 2138.184 + USD 37.512 = USD 2175.696 transformed",
+      "lc_match": "Invoice, packing list and MT700 agree on LC alias, issue date, commodity, HS code, rate and shipment date.",
+      "receipt": "Truck receipt 225115 dated 10-Sep-2025 matches Shipment-A fields but is marked NON-NEGOTIABLE COPY; LC requires full set of clean receipts.",
+      "status": "INTERNAL_ARITHMETIC_AND_REVIEWED_LC_FIELDS_RECONCILE; RECEIPT_FORM_OPEN"
+    },
+    "shipment_B": {
+      "package_count": "2704 + 1540 = 4244",
+      "net_weight": "2704×3.7 + 1540×5.0 = 17704.8 kg transformed",
+      "gross_weight": "17747.24 kg transformed; tare difference 42.44 kg transformed",
+      "goods_plus_freight": "USD 5045.868 + USD 88.524 = USD 5134.392 transformed",
+      "lc_match": "Invoice, packing list and MT700 agree on LC alias, issue date, commodity, HS code, rate and shipment date. The MT799 correction updates the master PI reference in field 45A.",
+      "receipt": "Truck receipt 225115 dated 11-Sep-2025 matches Shipment-B fields but is marked NON-NEGOTIABLE COPY; LC requires original plus three non-negotiable copies.",
+      "status": "INTERNAL_ARITHMETIC_AND_REVIEWED_LC_FIELDS_RECONCILE; RECEIPT_FORM_OPEN"
+    },
+    "identifier_collision": {
+      "invoice_number": "Both separate invoice packets use TOGE/021/2025-26 but have different dates, quantities, values, LC numbers, issuing banks, PI suffixes and shipment receipt dates.",
+      "truck_receipt_number": "Both separate receipt copies use truck receipt number 225115 but have different dates, package counts, net/gross weights, LC references and issuing-bank details.",
+      "interpretation": "This is a confirmed identifier collision across two separately presented shipment packets. The available packet does not establish whether one invoice/receipt was renumbered, reissued or incorrectly duplicated.",
+      "status": "CONFIRMED_COLLISION_CAUSE_UNRESOLVED"
+    },
+    "authorization_progression": {
+      "shipment_A_used_mt_transformed": 26.7716,
+      "shipment_B_used_mt_transformed": 64.07,
+      "delta_used_mt_transformed": 37.2984,
+      "shipment_B_quantity_mt_transformed": 17.7048,
+      "unexplained_delta_mt_transformed": 19.5936,
+      "issue_date_conflict": "The same authorization identifier is printed with issue date 28-Mar-2025 on Shipment-A and 07-Sep-2023 on Shipment-B; validity end date is the same.",
+      "arithmetic": "Each invoice's used quantity plus balance equals 100.0000 MT transformed.",
+      "status": "PER_INVOICE_ARITHMETIC_PASS; CROSS_INVOICE_USAGE_AND_ISSUE_DATE_CONFLICT_UNRESOLVED"
+    },
+    "lc_document_form": {
+      "shipment_A": "LC 0000181225010509 requires full set of clean truck receipts drawn or endorsed to the order of Standard Bank PLC. The attached receipt is a non-negotiable copy.",
+      "shipment_B": "LC 086325011481 requires one original truck receipt plus three non-negotiable copies. The attached receipt is a non-negotiable copy and does not establish the original.",
+      "status": "BOTH_RETRIEVED_RECEIPTS_FAIL_TO_ESTABLISH_REQUIRED_FULL_PRESENTATION_SET"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-2501",
+      "severity": "high",
+      "category": "duplicate_invoice_identifier",
+      "status": "confirmed_collision",
+      "claim": "Two separate September 2025 wheat-bran shipment packets both use invoice number TOGE/021/2025-26, but differ in date, quantity, invoice value, LC number, issuing bank and PI suffix.",
+      "action": "TRACE_ISSUED_INVOICE_REGISTER_AND_CORRECTED_ORIGINALS"
+    },
+    {
+      "id": "F-2502",
+      "severity": "high",
+      "category": "duplicate_transport_identifier",
+      "status": "confirmed_collision",
+      "claim": "Both shipment packets use truck receipt number 225115 on different dates and with materially different shipment weights, LC references and bank-order details.",
+      "action": "VERIFY_RECEIPT_NUMBER_SEQUENCE_WITH_TRANSPORT_OPERATOR_AND_OBTAIN_ORIGINALS"
+    },
+    {
+      "id": "F-2503",
+      "severity": "high",
+      "category": "lc_transport_document_form",
+      "status": "non_negotiable_copy",
+      "claim": "Both attached truck receipts are marked NON-NEGOTIABLE COPY. Shipment-A LC requires a full set of clean receipts drawn or endorsed to the order of its issuing bank; Shipment-B LC requires one original plus three non-negotiable copies.",
+      "action": "OBTAIN_REQUIRED_ORIGINAL_AND_FULL_RECEIPT_SETS_FOR_BOTH_LCS"
+    },
+    {
+      "id": "F-2504",
+      "severity": "medium",
+      "category": "authorization_ledger_progression",
+      "status": "unresolved",
+      "claim": "The same authorization number is printed with different issue dates on the two invoices. The cumulative used quantity increases by 37.2984 transformed MT while Shipment-B contributes 17.7048 transformed MT, leaving a 19.5936 transformed MT difference unexplained by the two packets.",
+      "action": "OBTAIN_OFFICIAL_DGFT_AUTHORIZATION_AND_FULL_UTILIZATION_LEDGER"
+    },
+    {
+      "id": "F-2505",
+      "severity": "informational",
+      "category": "lc_correction_provenance",
+      "status": "correction_observed",
+      "claim": "The second shipment's MT799 correction explicitly changes the master PI reference in field 45A. The corrected invoice/PI reference should be checked against the corrected LC text, not the pre-correction copy.",
+      "action": "RETAIN_MT799_AS_LINKED_CORRECTION_EVIDENCE"
+    }
+  ],
+  "scope": "Two adjacent-day AYAZ wheat-bran shipment packets from the same exporter were visually reviewed, including both invoices, both packing lists, both truck receipts, the first MT700, the second MT700 and the second MT799 correction. The invoices and receipts reuse the same identifiers despite different shipment dates and quantities. Both receipts are non-negotiable copies, while each credit requires a fuller receipt presentation. Both per-invoice authorization arithmetic totals reconcile, but issue-date and cumulative-usage differences remain unresolved. No fraud or deliberate duplication is inferred.",
+  "checks": {
+    "shipment_A_arithmetic": "PASS_TRANSFORMED_VALUES",
+    "shipment_B_arithmetic": "PASS_TRANSFORMED_VALUES",
+    "invoice_identifier_uniqueness": "FAIL_CONFIRMED_COLLISION",
+    "truck_receipt_identifier_uniqueness": "FAIL_CONFIRMED_COLLISION",
+    "receipt_LC_compliance": "NOT_ESTABLISHED_NON_NEGOTIABLE_COPIES",
+    "authorization_cross_invoice_progression": "UNRESOLVED",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "real_source_derived_duplicate_identifier_and_LC_presentation_integrity_case",
+    "adjudication_required": [
+      "compare both invoices to the exporter's original invoice register and issued originals",
+      "obtain transport operator's register and verify whether receipt number 225115 was legitimately reused or corrected",
+      "obtain the full original truck-receipt sets and final bank presentation records for both credits",
+      "retrieve official DGFT authorization and full utilization ledger; resolve printed issue-date difference",
+      "obtain independent domain reviewer adjudication"
+    ]
+  }
+}
