@@ -760,15 +760,36 @@
         "locate missing invoice115 LC/PI attachments",
         "obtain final customs and bank presentation records"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-037",
+      "period": "2025-06-03_to_2025-06-26",
+      "document_count": 7,
+      "document_types": [
+        "signed_export_contract",
+        "buyer_accepted_PI",
+        "bank_ACKed_MT103",
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt_copy",
+        "bank_inward_remittance_advice"
+      ],
+      "status": "USD9855_contract_PI_MT103_bank_realisation_and_invoice_values_reconcile; weight/bag arithmetic reconciles; bank gross-net charges show one-paise line-item rounding difference",
+      "public_case": "cases/rwd_exim_037_redacted.json",
+      "open_items": [
+        "verify original truck receipt if required for bank presentation",
+        "obtain destination customs release record if final import completion is claimed",
+        "independent adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 35,
-    "public_case_tests_added": 35,
+    "public_cases_created": 36,
+    "public_case_tests_added": 36,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "RWD-EXIM-036 11-sheet workbook cross-document consistency fixture and regression tests added; CI verification pending.",
-    "github_actions_for_new_commits": "RWD-EXIM-036 added from full XLSX sheet-by-sheet review and DOCX truck receipt; four formula error cells located; CI verification pending.",
+    "full_repository_test_suite": "RWD-EXIM-037 contract-to-SWIFT-to-bank-realisation payment chain fixture and tests added; CI verification pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-037 added from signed contract, buyer-accepted PI, MT103 ACK, invoice, packing list, truck receipt and bank inward-remittance advice; CI verification pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
@@ -783,5 +804,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Thirty-five public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-036). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 36 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Thirty-six public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-037). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 37 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
