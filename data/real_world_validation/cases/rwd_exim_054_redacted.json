@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-054",
+  "source_class": "real_operational_2025_lc_010510_five_partial_shipments_tolerance_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-03-25_to_2025-04-05",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-OMICRON-0510",
+      "date": "2025-03-25",
+      "review": "PDF text extraction and field-level LC review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-OMICRON-005-24-25-1",
+      "date": "2024-10-19",
+      "review": "attachment reviewed"
+    },
+    {
+      "kind": "invoice_010_email_packet",
+      "alias": "INV-OMICRON-010",
+      "date": "2025-03-26",
+      "review": "full email body reviewed"
+    },
+    {
+      "kind": "invoice_011_email_packet",
+      "alias": "INV-OMICRON-011",
+      "date": "2025-03-26",
+      "review": "full email body reviewed"
+    },
+    {
+      "kind": "invoice_011A_email_packet",
+      "alias": "INV-OMICRON-011A",
+      "date": "2025-03-26",
+      "review": "full email body reviewed"
+    },
+    {
+      "kind": "invoice_002_email_packet",
+      "alias": "INV-OMICRON-002",
+      "date": "2025-04-05",
+      "review": "full email body reviewed"
+    },
+    {
+      "kind": "invoice_003_email_packet",
+      "alias": "INV-OMICRON-003",
+      "date": "2025-04-05",
+      "review": "full email body reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD amounts scaled by 0.1; rates, dates and invoice identifiers preserved; parties and LC identifiers pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-OMICRON-0510",
+    "issue_date": "2025-03-25",
+    "network_status": "bank-issued MT700 PDF in packet",
+    "amount_usd": 150000,
+    "quantity_kg": 500000,
+    "goods_rate_usd_per_kg": 0.295,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.3,
+    "partial_shipments_allowed": true,
+    "quantity_value_tolerance_percent": 10,
+    "latest_shipment": "2025-06-01",
+    "pi_alias": "PI-OMICRON-005-24-25-1",
+    "pi_date": "2024-10-19",
+    "pi_quantity_kg": 500000,
+    "pi_goods_value_usd": 147500,
+    "pi_freight_usd": 2500,
+    "pi_total_usd": 150000
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-OMICRON-010",
+      "date": "2025-03-26",
+      "quantity_kg": 98000,
+      "value_usd": 29400
+    },
+    {
+      "invoice_alias": "INV-OMICRON-011",
+      "date": "2025-03-26",
+      "quantity_kg": 50024,
+      "value_usd": 15007.2
+    },
+    {
+      "invoice_alias": "INV-OMICRON-011A",
+      "date": "2025-03-26",
+      "quantity_kg": 27920,
+      "value_usd": 8376
+    },
+    {
+      "invoice_alias": "INV-OMICRON-002",
+      "date": "2025-04-05",
+      "quantity_kg": 200096,
+      "value_usd": 60028.8
+    },
+    {
+      "invoice_alias": "INV-OMICRON-003",
+      "date": "2025-04-05",
+      "quantity_kg": 138350,
+      "value_usd": 41505
+    }
+  ],
+  "aggregate_quantity_kg": 514390,
+  "aggregate_value_usd": 154317,
+  "quantity_tolerance_ceiling_kg": 550000,
+  "value_tolerance_ceiling_usd": 165000,
+  "remaining_to_tolerance_quantity_kg": 35610,
+  "remaining_to_tolerance_value_usd": 10683,
+  "reconciliation": {
+    "quantity": "98,000 + 50,024 + 27,920 + 200,096 + 138,350 = 514,390 kg against 500,000 kg base; +10% ceiling 550,000 kg; within tolerance by 35,610 kg.",
+    "value": "USD 29,400 + USD 15,007.20 + USD 8,376 + USD 60,028.80 + USD 41,505 = USD 154,317 against USD 150,000 base; +10% ceiling USD 165,000; within tolerance by USD 10,683.",
+    "pricing": "All five invoice values reconcile at USD 0.295/kg FCA goods plus USD 0.005/kg freight = USD 0.300/kg."
+  },
+  "findings": [
+    {
+      "id": "F-5401",
+      "severity": "high",
+      "category": "cumulative_lc_tolerance_reconciliation",
+      "status": "aggregate_above_base_but_within_explicit_10pct_tolerance",
+      "claim": "The MT700 specifies 500,000 kg/USD 150,000 and allows ±10% tolerance in quantity and value. Five invoice packets total 514,390 kg/USD 154,317, above base but below +10% ceilings 550,000 kg/USD 165,000. This is within stated tolerance based on reviewed terms, but complete bank drawing ledger and any other shipment packets must be checked.",
+      "action": "RECONCILE_ALL_DRAWINGS_AND_CONFIRM_TOLERANCE_APPLICATION"
+    },
+    {
+      "id": "F-5402",
+      "severity": "medium",
+      "category": "invoice_011_vs_011A_related_invoice_numbers",
+      "status": "two_separate_email_packets_same_day_distinct_invoice_ids",
+      "claim": "Invoice 011 and invoice 011A are separate email packets dated 26-Mar-2025, with different quantities and values. They are treated as two shipment records; ensure their commercial invoices and truck receipt attachments are separately mapped and not merged or duplicate-counted.",
+      "action": "VERIFY_INVOICE_011_AND_011A_ATTACHMENT_MAPPING_AND_FINAL_DRAWING_RECORD"
+    }
+  ],
+  "scope": "Reviewed bank-issued MT700 LC 086325010510, PI /1 and five invoice email bodies for 010, 011, 011A, 002 and 003. Credit specifies 500,000 kg/USD 150,000 at USD 0.295/kg goods plus USD 0.005/kg freight, with ±10% tolerance. Aggregate quantity/value are above base but within +10% ceilings. Invoice 011 and 011A are distinct same-day records. No final bank negotiation or customs release is asserted.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
