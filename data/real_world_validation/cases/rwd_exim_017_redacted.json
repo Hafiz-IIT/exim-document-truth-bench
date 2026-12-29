@@ -42,10 +42,10 @@
     "invoice_date": "2024-12-29",
     "commodity": "Wheat bran (feed grade)",
     "hs_code": "2302.30.00",
-    "packages": 500,
+    "packages": 1000,
     "bag_net_kg": 25,
-    "net_weight_mt": 12.5,
-    "gross_weight_mt": 12.525,
+    "net_weight_mt": 25,
+    "gross_weight_mt": 25.05,
     "goods_rate_usd_per_kg": 0.075,
     "freight_rate_usd_per_kg": 0.001,
     "invoice_total_usd": 1900,
@@ -61,7 +61,9 @@
     "export_authorization_valid_to": "2025-05-04",
     "export_authorization_total_mt": 2475,
     "export_authorization_used_mt": 1477.7225,
-    "export_authorization_balance_mt": 997.2775
+    "export_authorization_balance_mt": 997.2775,
+    "goods_value_usd": 1875,
+    "freight_usd": 25
   },
   "observed_internal_conflicts": [
     {
@@ -70,46 +72,62 @@
       "field": "letter_of_credit_reference",
       "invoice_sheet": "LC-086324012204 dated 2024-12-29",
       "LC_sheet": "LC-086324012162 dated 2024-12-22",
-      "assessment": "The invoice and LC worksheet point to different credits. The LC worksheet also references an older PI dated 2024-05-22. This must be resolved against the bank-issued SWIFT MT700 and any amendments before the packet is used."
+      "assessment": "The invoice and packing sheets name a new LC 012204, while the LC worksheet and four certificate tabs use LC 012162. No bank-issued MT700 for 012204 was found. The worksheet is not a substitute for the original SWIFT credit."
     },
     {
       "id": "F-1702",
-      "severity": "high",
-      "field": "truck_receipt_sheet_stale_references",
+      "severity": "critical",
+      "field": "truck_receipt_reference_and_completion",
       "invoice_sheet": "TR-224178 dated 2024-12-29",
-      "truck_receipt_sheet": "Old PI dated 2023-10-12; old LC dated 2024-03-31; old LC amount USD 97,500",
-      "assessment": "The embedded TRUCK_RECEIPT sheet contains stale transaction references inconsistent with the current invoice. The DOCX attachment text contains only receipt number 224178 and does not independently resolve the stale sheet content."
+      "truck_receipt_sheet": "Old PI MEC/P/022/23-24/16 dated 2023-10-12; old LC 086324010632 dated 2024-03-31; old LC amount USD 97,500",
+      "assessment": "The embedded truck receipt tab carries stale prior-transaction references. The separate DOCX attachment contains a blank non-negotiable receipt form; only the receipt number 224178 is in extracted text. It does not establish a completed, signed receipt for invoice 120."
     },
     {
       "id": "F-1703",
       "severity": "high",
-      "field": "transport_receipt_template_mixed_entities",
-      "invoice_sheet": "AYAZ wheat-bran invoice and buyer",
-      "T_R_1_sheet": "Different carrier/notify-party and bank-branch details; formulas link to the current invoice but static labels remain from a separate transaction",
-      "assessment": "The T.R.1 sheet combines current linked fields with stale static party and branch data. It is not safe to treat as the final receipt without visual/manual review."
+      "field": "T_R_1_carrier_certificate_party_fields",
+      "invoice_sheet": "AYAZ wheat-bran invoice and Chawk Mugaltuly issuing bank",
+      "T_R_1_sheet": "Different bank branch (Khatungonj/Chattogram) and notify party Rampur Syndicate; old PI/LC references",
+      "assessment": "The T.R.1 sheet contains an IBA-approved-carrier statement but has static party/branch and LC/PI details from another transaction. It cannot safely serve as an IBA truck-operator certificate for invoice 120 without correction and reissue."
     },
     {
       "id": "F-1704",
       "severity": "high",
-      "field": "duplicate_packing_list_sheets",
-      "current_sheet": "PACKING LIST. has current invoice 120, AYAZ and 1,000 bags",
-      "other_sheet": "PACKING LIST contains IMPEXO VENTURES LLP and an unrelated transaction with broken #REF! formulas",
-      "assessment": "The workbook contains a second unrelated packing-list template, including broken references. A consumer selecting the wrong sheet could export the wrong party/LC details."
+      "field": "certificate_tabs_not_finally_issued",
+      "invoice_sheet": "Invoice 120 declares LC 012204",
+      "certificate_tabs": "PHYTO, HEALTH, RADIATION and FUMIGATION tabs all reference LC 012162 and have no visible issuer identity, certificate number, signature or stamp",
+      "assessment": "These are unsigned workbook-generated drafts, not evidence of issued competent-authority certificates. The radiation text says 'significantly less than 50 Bq/kg' but gives no measured result. Health text says fit for human consumption rather than expressly animal/poultry consumption. The phyto sheet does not reproduce import permit 2024-25-11638."
     },
     {
       "id": "F-1705",
+      "severity": "high",
+      "field": "duplicate_packing_list_sheets",
+      "current_sheet": "PACKING LIST. contains current invoice 120, AYAZ and 1,000 bags",
+      "other_sheet": "PACKING LIST contains IMPEXO VENTURES LLP and an unrelated transaction with broken #REF! formulas",
+      "assessment": "The workbook has a second unrelated packing-list tab. A consumer exporting the wrong tab could disclose another company's data or issue a false document."
+    },
+    {
+      "id": "F-1706",
+      "severity": "high",
+      "field": "invoice_and_packing_list_execution",
+      "current_sheet": "INVOICE and PACKING LIST. show correct shipment data",
+      "observed": "Invoice is watermarked DUPLICATE INVOICE and both current invoice/packing pages have blank signature areas in the supplied workbook render",
+      "assessment": "The supplied workbook pages are unsigned copies/drafts; do not treat them as executed commercial invoice or packing list originals."
+    },
+    {
+      "id": "F-1707",
       "severity": "medium",
-      "field": "authorization_validity",
-      "value": "EA-0151008466 valid through 2025-05-04",
-      "assessment": "The invoice is dated 2024-12-29, within the stated authorization validity. Quantity/value balance arithmetic is internally consistent in the invoice text but should be reconciled with the original authorization and usage ledger."
+      "field": "export_authorization_validity_and_usage",
+      "value": "EA-0151008466 valid through 2025-05-04; used 2,955.445 MT; balance 1,994.555 MT",
+      "assessment": "Authorization validity covers invoice date 2024-12-29 and printed used/balance figures sum to 4,950 MT. The prior invoice 115 record reports 2,872.602 MT used; the 82.843 MT increase equals invoice 115 exactly, so the sequential authorization usage progression is supported."
     }
   ],
   "workbook_arithmetic": {
-    "invoice_quantity": "1,000 bags × 50 kg = 50,000 kg",
-    "invoice_gross": "50,000 kg + 1,000 × 0.1 kg tare = 50,100 kg",
-    "goods_value": "25,000 kg × USD 0.075/kg = USD 1,875",
-    "freight": "25,000 kg × USD 0.001/kg = USD 25",
-    "invoice_total": "USD 18,750 + USD 250 = USD 19,000",
+    "invoice_quantity": "Transformed public values: 1,000 bags × 25 kg = 25,000 kg net (source: 1,000 × 50 kg = 50,000 kg).",
+    "invoice_gross": "Transformed public values: 25,000 kg + 1,000 × 0.05 kg tare = 25,050 kg gross (source gross 50,100 kg).",
+    "goods_value": "Transformed public values: 25,000 kg × USD 0.075/kg = USD 1,875 (source: 50,000 kg × USD 0.375/kg = USD 18,750).",
+    "freight": "Transformed public values: 25,000 kg × USD 0.001/kg = USD 25 (source: 50,000 kg × USD 0.005/kg = USD 250).",
+    "invoice_total": "Transformed public values: USD 1,875 + USD 25 = USD 1,900 (source total USD 19,000).",
     "packing_list_current_sheet_matches_invoice": true
   },
   "provenance_scope": {
@@ -117,27 +135,33 @@
     "attached_workbook": "Inv_120_B_Ayaz_Wheat Bran_Inv_2204_Islami Bank.xlsx",
     "separate_docx": "TR-MARGS-AYAZ-INV NO. 120-2162_Islami.docx",
     "docx_extracted_text": "224178",
-    "note": "The workbook is formula-driven and contains both current and stale template sheets. Formula values are not equivalent to an independently issued bank/customs document."
+    "note": "The Excel workbook is a multi-sheet, formula-driven working file. The current invoice and packing tabs identify LC 086324012204, but the LC tab and PHYTO/HEALTH/RADIATION/FUMIGATION tabs identify LC 086324012162, and the embedded truck receipt tab identifies still older LC 086324010632 and PI MEC/P/022/23-24/16. The DOCX attachment includes a blank non-negotiable truck receipt form image and extracted text 224178 only. No actual MT700 for LC 012204 was found in the targeted Gmail search. The file is therefore a high-value template-integrity failure case, not a validated final shipment packet."
   },
   "checks": {
-    "current_invoice_arithmetic": "PASS",
-    "current_packing_list_arithmetic": "PASS",
-    "invoice_vs_LC_reference": "FAIL_CONFLICT",
-    "current_vs_embedded_truck_receipt_references": "FAIL_STALE_TEMPLATE_CONTENT",
-    "T_R_1_static_party_fields": "FAIL_REVIEW_REQUIRED",
-    "duplicate_packing_list_sheet": "FAIL_STALE_UNRELATED_SHEET",
+    "current_invoice_arithmetic": "PASS_AS_WORKBOOK_VALUES",
+    "current_packing_list_arithmetic": "PASS_AS_WORKBOOK_VALUES",
+    "invoice_vs_LC_reference": "FAIL_CONFLICT_012204_VS_012162",
+    "current_vs_embedded_truck_receipt_references": "FAIL_STALE_010632_AND_OLD_PI",
+    "T_R_1_static_party_fields": "FAIL_STALE_BANK_BRANCH_AND_NOTIFY_PARTY",
+    "PHYTO_HEALTH_RADIATION_FUMIGATION_issuance": "FAIL_UNSIGNED_AND_LC_REFERENCE_MISMATCH",
+    "duplicate_packing_list_sheet": "FAIL_UNRELATED_PARTY_AND_BROKEN_REF",
+    "invoice_and_packing_execution": "FAIL_UNSIGNED_DUPLICATE_COPY",
     "export_authorization_validity_on_invoice_date": "PASS_AS_PRINTED",
+    "export_authorization_usage_progression_from_invoice_115": "PASS_EXACT_82_843_MT_DELTA",
     "final_documentary_compliance": "NOT_DETERMINED"
   },
   "label": {
     "gold_label": false,
     "provisional_status": "document_supported_adversarial_template_integrity_case",
     "adjudication_required": [
-      "obtain the bank-issued MT700 and amendment history for both LC references",
-      "inspect the actual signed/issued truck receipt 224178",
-      "confirm the correct truck receipt/carrier/notify party/bank branch",
-      "remove or quarantine unrelated stale worksheet tabs and repair all #REF! formulas",
-      "verify authorization against original DGFT licence and usage ledger"
+      "obtain bank-issued MT700 and amendments for LC 086324012204",
+      "obtain the completed signed original truck receipt 224178 and confirm its LC/PI/consignee/bank references",
+      "correct and reissue the IBA truck-operator certificate with current parties and bank branch",
+      "obtain signed invoice and packing list",
+      "obtain independently issued CoO, phytosanitary, health, radiation and fumigation certificates for LC 012204",
+      "verify the actual measured Cs-137 result and certificate issuer",
+      "remove or quarantine the unrelated PACKING LIST tab and repair #REF formulas",
+      "verify authorization against original DGFT license and usage ledger"
     ]
   }
 }
