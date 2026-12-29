@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-058",
+  "source_class": "real_operational_2023_wheat_bran_export_license_vs_lc_pricing_dgft_permit_request_and_final_leo",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2023-09-02_to_2023-12-04",
+  "source_documents": [
+    {
+      "kind": "commercial_proforma_invoice",
+      "alias": "PI-NU-230001-1",
+      "date": "2023-09-02",
+      "review": "two-page scanned PI OCR and visual review"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-NU-11048",
+      "date": "2023-11-08",
+      "review": "six-page scan OCR and page-image review"
+    },
+    {
+      "kind": "commercial_invoice",
+      "alias": "INV-NU-016",
+      "date": "2023-12-04",
+      "review": "page-image/OCR review"
+    },
+    {
+      "kind": "packing_list",
+      "alias": "PL-NU-016",
+      "date": "2023-12-04",
+      "review": "full text extraction and table arithmetic review"
+    },
+    {
+      "kind": "shipping_bill_LEO",
+      "alias": "SB-NU-5779538-LEO",
+      "date": "2023-12-04",
+      "review": "full text extraction and field-level reconciliation"
+    },
+    {
+      "kind": "DGFT_export_license_rate_request_letter",
+      "alias": "DGFT-NU-2023-12-02",
+      "date": "2023-12-02",
+      "review": "full scan OCR and visual review"
+    },
+    {
+      "kind": "export_license_historical_shipment_statement",
+      "alias": "LICENSE-NU-HISTORY",
+      "date": "2023-12-02",
+      "review": "multi-page scan OCR; individual historical rows selectively transcribed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "USD amounts and weights scaled by 0.1 in public fixture; invoice/LC/shipping bill aliases pseudonymized. Export-license rate and rate mismatch preserved as documentary issue. Original commercial and license documents remain private.",
+  "commercial_contract": {
+    "pi_alias": "PI-NU-230001-1",
+    "date": "2023-09-02",
+    "quantity_kg": 300000,
+    "goods_rate_usd_per_kg": 0.3,
+    "freight_rate_usd_per_kg": 0.01,
+    "total_rate_usd_per_kg": 0.31,
+    "total_usd": 93000,
+    "terms": "CFR/CPT Bhomra by truck, 100% LC at sight, partial shipment allowed, +10% tolerance"
+  },
+  "credit": {
+    "lc_alias": "LC-NU-11048",
+    "issue_date": "2023-11-08",
+    "amount_usd": 93000,
+    "latest_shipment": "2024-01-15",
+    "expiry": "2024-02-05",
+    "partial_shipments_allowed": true,
+    "transhipment_allowed": true,
+    "beneficiary_alias": "EXPORTER-NU",
+    "applicant_alias": "BUYER-MA"
+  },
+  "license": {
+    "license_alias": "LICENSE-NU-0151005956",
+    "issue_date": "2022-10-03",
+    "stated_validity": "24 months",
+    "license_fob_rate_usd_per_mt": 315,
+    "license_quantity_mt": 9000,
+    "license_total_fob_usd": 2835000,
+    "letter_date": "2023-12-02",
+    "letter_claim": "Exporter states the license was issued on the basis of USD 315/MT FOB; current material market conditions require export at USD 310/MT; asks DGFT to revise the permitted export value downward. The letter says Customs was not allowing wheat bran export because the license FOB rate and LC unit rate did not match.",
+    "historical_statement_scope": "The attached historical statement lists earlier wheat-bran shipments with varying invoice FOB rates including USD 300, 305, 310, 330, 335, 340 and 360/MT; selected row values and dates remain OCR-derived and require row-by-row human confirmation."
+  },
+  "shipment": {
+    "invoice_alias": "INV-NU-016",
+    "date": "2023-12-04",
+    "shipping_bill_number": "5779538",
+    "shipping_bill_date": "2023-12-04",
+    "port_code": "INGJXB_Ghojadanga",
+    "destination_port": "BDBHM_Bhomra",
+    "consignee_alias": "BUYER-MA",
+    "quantity_kg": 149850,
+    "packages": 4050,
+    "bag_net_weight_kg": 37,
+    "bag_gross_weight_kg": 37.05,
+    "net_weight_kg": 149850,
+    "gross_weight_kg": 150053,
+    "goods_rate_usd_per_kg": 0.3,
+    "freight_rate_usd_per_kg": 0.01,
+    "total_rate_usd_per_kg": 0.31,
+    "goods_value_usd": 44955,
+    "freight_usd": 1498.5,
+    "total_invoice_usd": 46453.5,
+    "consignment_note": "JAIN-PARIVAHAN-0415"
+  },
+  "reconciliation": {
+    "quantity": "4,050 bags × 37 kg = 149,850 kg net; 4,050 × 37.05 kg = 150,052.5 kg gross, rounded/declared 150,053 kg; packing list and shipping bill report 150,053 kg gross.",
+    "value": "USD 44,955 goods + USD 1,498.50 freight = USD 46,453.50 invoice; 149,850 kg × USD 0.310/kg = USD 46,453.50.",
+    "commercial": "PI and MT700 both specify 300,000 kg/USD 93,000 at USD 0.300/kg goods plus USD 0.010/kg freight; shipment is 149,850 kg/USD 46,453.50, within contract/LC totals."
+  },
+  "findings": [
+    {
+      "id": "F-5801",
+      "severity": "high",
+      "category": "export_license_fob_rate_vs_lc_invoice_rate",
+      "status": "regulatory_rate_mismatch_documented_and_dgft_relief_requested",
+      "claim": "The exporter letter dated 02-Dec-2023 states the export license was issued at USD 315/MT FOB, while current invoice pricing was USD 300/MT goods plus USD 10/MT freight (USD 310/MT CPT/CFR). The letter explicitly reports Customs had been refusing wheat-bran export because license FOB rate and LC unit rate did not match, and requests DGFT to lower the licensed export value. This is a documented operational/regulatory blocker, not proof of a violation.",
+      "action": "VERIFY_DGFT_APPROVAL_OR_PERMIT_AMENDMENT_AND_CUSTOMS_RELEASE_BASIS_FOR_THIS_SHIPMENT"
+    },
+    {
+      "id": "F-5802",
+      "severity": "informational",
+      "category": "invoice_packing_shipping_bill_weight_value_reconciliation",
+      "status": "core_invoice_and_LEO_values_reconcile",
+      "claim": "Invoice 016 and packing list agree on 4,050 bags, 149,850 kg net and 150,053 kg gross; invoice goods USD 44,955 plus freight USD 1,498.50 equals USD 46,453.50. Shipping Bill 5779538 dated 04-Dec-2023 shows the same invoice number, package count, gross weight and export route Ghojadanga to Bhomra; LEO is present.",
+      "action": "RETAIN_AS_REAL_EXPORT_DOCUMENT_CHAIN_WITH_RATE_EXCEPTION"
+    },
+    {
+      "id": "F-5803",
+      "severity": "medium",
+      "category": "license_historical_statement_data_quality",
+      "status": "historical_table_partially_OCR_transcribed",
+      "claim": "The supporting license statement contains a long table of earlier shipment rows and mixed FOB/freight/total values. OCR suggests prior rates varied, but several rows are garbled and should not be treated as clean gold data until human row-level transcription.",
+      "action": "HUMAN_ADJUDICATE_HISTORICAL_LICENSE_STATEMENT_ROWS_BEFORE_NUMERIC_BENCHMARK_USE"
+    }
+  ],
+  "scope": "Reviewed the signed PI, bank-issued LC 087323011048, invoice 016, packing list, final LEO/shipping bill 5779538, exporter letter to DGFT and historical license statement. Invoice, packing list and LEO align on package count, net/gross weight, invoice value and export route. A license FOB rate of USD 315/MT versus current invoice goods USD 300/MT plus freight USD 10/MT is documented as a customs blocker; the exporter requested DGFT value revision. The packet contains final LEO but not DGFT approval/amendment or bank negotiation proof. No compliance or fraud conclusion is inferred.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
