@@ -43,6 +43,13 @@ class AyazInvoice069ProformaConflictTests(unittest.TestCase):
         self.assertAlmostEqual(sum(x["invoice_value_usd"] for x in prior), 65712.60)
         self.assertTrue(all(x["goods_rate_usd_per_kg"] == 0.295 for x in prior))
         self.assertAlmostEqual(pi["quantity_kg"] - pi["prior_shipments_total_quantity_kg"], 8095.8)
+        self.assertAlmostEqual(pi["all_linked_invoice_quantity_kg"], 41901.6)
+        self.assertAlmostEqual(pi["quantity_overrun_kg"], 11901.6)
+        self.assertAlmostEqual(pi["all_linked_invoice_value_usd"], 12170.532)
+        self.assertAlmostEqual(pi["value_overrun_usd"], 3170.532)
+        self.assertEqual([x["invoice_alias"] for x in prior[-3:]], ["INV-GAMMA-069", "INV-GAMMA-073A", "INV-GAMMA-073B"])
+        self.assertEqual(prior[-2]["quantity_kg"], 7100)
+        self.assertEqual(prior[-1]["quantity_kg"], 7898.7)
 
     def test_invoice_069_lc_terms_are_not_inferred(self):
         receipt = self.case["reconciliations"]["receipt_form"]
