@@ -50,3 +50,6 @@ DGFT authenticity verification is available through the official UDIN service. T
 
 
 - `rwd_exim_008_redacted.json`: November 2021 wheat-bran shipments 153D and 153E, plus a separate 153C record from the RODTEP list. Invoice 153D's five-vehicle checklist is 15 kg above the invoice gross weight; 153E's two-vehicle checklist reconciles. The email subject says 153C while its attached PDF is 153E, and the RODTEP list independently identifies 153C under another shipping bill. The RODTEP pending status is preserved as a 20-Dec-2021 snapshot only.
+
+
+- `rwd_exim_009_redacted.json`: November 2021 Indian-milling-wheat shipments 155C and 155D under a shared referenced credit. Invoice and packing-list arithmetic reconciles, and the 20-Dec-2021 RODTEP list records both shipping bills as Pending With Customs. Each attached export checklist is only page 1 of 2, and the credit copy is not present; aggregate credit utilization and full vehicle/package reconciliation remain undetermined.
