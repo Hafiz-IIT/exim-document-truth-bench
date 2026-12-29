@@ -1,0 +1,25 @@
+# Controlled real-document intake
+
+The first inspected source packet is a real export transaction retrieved from the authorized operational mailbox. Seven attached PDFs were opened and reviewed, including scanned page images: documentary credit, commercial invoice, packing list, truck receipt, health certificate, proforma invoice and DGFT export authorization. A second shipment email in the same LC series was also checked to reconcile cumulative licence usage.
+
+**No raw PDFs, party names, addresses, bank/tax identifiers, account numbers, contact details or original document numbers are committed.** The public JSON fixture uses consistently transformed values and pseudonymous identifiers. It preserves the arithmetic relationships and document-form issue without reproducing the commercial record.
+
+## First adjudication findings (provisional, not gold)
+
+1. Invoice arithmetic and packing arithmetic reconcile: two bag-weight groups sum to the stated net weight; the gross weight is consistent with per-bag tare.
+2. Goods value plus freight equals the invoice total; rates and HS code agree with the LC/proforma.
+3. Two partial-shipment emails in the same LC series report quantities whose sum equals the cumulative quantity-used figure printed on the export authorization. This is a cross-email / licence-ledger consistency check, not proof that the government licence ledger itself is authentic.
+4. The inspected truck receipt is marked **NON-NEGOTIABLE COPY**, while the LC requires a clean truck receipt drawn or endorsed to the order of the issuing bank. This is a material documentary-form discrepancy in the inspected copy. A separate compliant original may exist outside the inspected packet; that has not been established.
+5. The health certificate is signed/stamped by a surveyor/loss assessor and carries an “approved by government” statement. The LC requires a government or competent-authority health certificate. The issuer's authority must be independently verified; the image alone does not establish that status.
+6. Several other LC-required documents/certificates were not among the seven inspected attachments. Treat this as **not observed in this email packet**, not proof they are absent from the full transaction record.
+
+The source packet is therefore **not labelled gold**. The current label is a document-supported provisional review. Domain-expert adjudication and locating the original truck receipt / remaining required documents are needed before upgrading it.
+
+## What the public fixture is for
+
+- Regression tests for arithmetic, cross-document consistency and document-form mismatch.
+- Testing abstention/escalation when a critical original is not evidenced.
+- Testing that OCR extraction and field agreement do not imply documentary compliance.
+- Exercising cross-email cumulative authorization reconciliation.
+
+It is not a public release of the source transaction, a representative benchmark, or evidence of production performance.
