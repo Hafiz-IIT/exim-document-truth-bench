@@ -47,6 +47,16 @@ class AyazDuplicateInvoice021Tests(unittest.TestCase):
         self.assertAlmostEqual(auth["unexplained_delta_mt_transformed"], 19.5936)
         self.assertEqual(auth["status"], "PER_INVOICE_ARITHMETIC_PASS; CROSS_INVOICE_USAGE_AND_ISSUE_DATE_CONFLICT_UNRESOLVED")
 
+
+    def test_extended_authorization_sequence_preserves_version_conflict_and_gaps(self):
+        auth = self.case["reconciliations"]["authorization_progression"]
+        deltas = auth["observed_deltas"]
+        self.assertAlmostEqual(deltas[1]["delta_used_mt_transformed"], -8.3073, places=8)
+        self.assertAlmostEqual(deltas[2]["difference_mt_transformed"], 0.4551, places=8)
+        self.assertAlmostEqual(deltas[3]["difference_mt_transformed"], 0.0, places=8)
+        self.assertAlmostEqual(deltas[4]["difference_mt_transformed"], 0.0, places=8)
+        self.assertEqual(auth["status"], "AUTHORIZATION_VERSION_CONFLICT_AND_LEDGER_GAPS_CONFIRMED_IN_PRINTED_DOCUMENTS; CAUSE_UNRESOLVED")
+
     def test_both_receipt_forms_fail_to_establish_required_full_set(self):
         form = self.case["reconciliations"]["lc_document_form"]
         self.assertIn("non-negotiable copy", form["shipment_A"].lower())
