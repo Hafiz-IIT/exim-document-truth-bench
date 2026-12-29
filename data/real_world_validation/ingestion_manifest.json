@@ -401,11 +401,33 @@
         "obtain original truck receipt and confirm LC presentation requirements",
         "locate certificates, shipment advice and customs evidence"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-019",
+      "period": "2021-12",
+      "document_count": 8,
+      "document_types": [
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt",
+        "draft_certificate_of_origin",
+        "phytosanitary_certificate",
+        "radiation_certificate",
+        "fumigation_certificate",
+        "email_cover_note"
+      ],
+      "status": "invoice, packing list, truck receipt, phytosanitary, radiation and fumigation support GTE-005 / 59.385 MT; attached draft CoO instead refers to GTE-007 / 59.940 MT / 1,620 bags and is marked DRAFT",
+      "public_case": "cases/rwd_exim_019_redacted.json",
+      "open_items": [
+        "obtain corrected final CoO",
+        "obtain original truck receipt",
+        "obtain LC MT700 and final negotiation presentation"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 18,
-    "public_case_tests_added": 18,
+    "public_cases_created": 19,
+    "public_case_tests_added": 19,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -419,5 +441,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Eighteen source-derived packets have been reviewed across 2021–2026. This is an incremental corpus, not a claim that all Gmail attachments have been exhausted."
+  "status_note": "Nineteen source-derived cases registered. The 2021 packet demonstrates a real cross-document CoO mismatch. Mailbox-wide review remains incomplete; cases are provisional, not gold labels."
 }
