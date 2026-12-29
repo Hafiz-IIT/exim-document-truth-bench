@@ -193,7 +193,7 @@
     },
     "export_authorization": {
       "authorization_number_redacted": true,
-      "issue_relative_day": -256,
+      "issue_relative_day": -354,
       "stated_validity_period_months": 6,
       "expiry_relative_to_shipment_day": -173,
       "invoice_claimed_expiry_relative_to_shipment_day": 11,
