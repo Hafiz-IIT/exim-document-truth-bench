@@ -495,13 +495,14 @@
         "proforma_invoice",
         "truck_receipt"
       ],
-      "status": "invoice_MT700_packing_list_and_truck_receipt_visually_reviewed; invoice arithmetic and LC fields reconcile; packing-list OCR mismatches were false positives; attached truck receipt is NON-NEGOTIABLE COPY and does not establish full clean negotiable set; other LC-required certificates and shipment advice not observed in retrieved packet",
+      "status": "invoice_MT700_packing_list_and_truck_receipt_visually_reviewed; invoice arithmetic and LC fields reconcile; packing-list OCR mismatches were false positives; attached truck receipt is NON-NEGOTIABLE COPY and does not establish full clean negotiable set; other LC-required certificates and shipment advice not observed in retrieved packet; linked invoice 004 authorization usage delta reconciles exactly, while 9.9999 transformed MT earlier cumulative usage before invoices 002/003 remains unexplained",
       "public_case": "cases/rwd_exim_024_redacted.json",
       "open_items": [
         "obtain full clean truck receipt set and bank presentation evidence",
         "search related mailbox threads for insurance shipment advice and all LC-required certificates",
         "reconstruct cumulative export authorization usage across linked shipments",
-        "obtain independent domain reviewer adjudication"
+        "obtain independent domain reviewer adjudication",
+        "locate invoice 001 or other prior authorization-usage evidence explaining the 9.9999 transformed MT difference before invoice 002/003"
       ]
     }
   ],
