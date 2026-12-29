@@ -113,7 +113,17 @@
       "arithmetic": "47.5068 MT used + 52.4932 MT balance = 100.0000 MT total transformed.",
       "validity": "Shipment date 2026-09-16 is within stated validity through 2026-09-25.",
       "cumulative_usage": "The stated cumulative used quantity is not independently reconstructed from all related shipments in this case packet.",
-      "status": "ARITHMETIC_PASS_CUMULATIVE_LEDGER_NOT_INDEPENDENTLY_RECONCILED"
+      "status": "ARITHMETIC_PASS_CUMULATIVE_LEDGER_NOT_INDEPENDENTLY_RECONCILED",
+      "cross_invoice_progression": {
+        "invoice_002_shipment_mt_transformed": 15.0036,
+        "invoice_003_shipment_mt_transformed": 22.5033,
+        "cumulative_used_after_invoice_003_mt_transformed": 47.5068,
+        "invoice_004_shipment_mt_transformed": 14.99,
+        "cumulative_used_after_invoice_004_mt_transformed": 62.4968,
+        "delta_between_invoice_003_and_004_mt_transformed": 14.99,
+        "interpretation": "RWD-EXIM-014 reports 312.484 MT cumulative usage under a 0.5 transformation, equivalent to 624.968 MT source usage or 62.4968 MT under this case's 0.1 transformation. The increase from invoice 003's 47.5068 is 14.99 transformed MT, exactly matching invoice 004's 149.900 MT source shipment. Invoice 002 plus invoice 003 sum to 37.5069 transformed MT, leaving 9.9999 transformed MT of earlier cumulative usage not explained by the two retrieved shipment packets; invoice 001 or another adjustment is not observed.",
+        "status": "INVOICE_003_TO_004_CUMULATIVE_DELTA_RECONCILES; EARLIER_USAGE_GAP_UNRESOLVED"
+      }
     },
     "lc_document_completeness": {
       "mt700_and_ack": "ATTACHED_AND_REVIEWED",
@@ -187,7 +197,8 @@
       "obtain full clean truck receipt set and bank presentation evidence",
       "search related mailbox threads for insurance shipment advice and all LC-required certificates",
       "reconstruct cumulative export authorization usage across linked shipments",
-      "obtain independent domain reviewer adjudication"
+      "obtain independent domain reviewer adjudication",
+      "locate invoice 001 or other prior authorization-usage evidence explaining the 9.9999 transformed MT difference before invoice 002/003 cumulative usage"
     ]
   }
 }
