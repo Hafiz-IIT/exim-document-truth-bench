@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-057",
+  "source_class": "real_operational_2025_lc_010674_five_invoice_tolerance_and_invoice014_email_body_mismatch",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-04-22_to_2025-05-03",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-OMICRON-0674",
+      "date": "2025-04-22",
+      "review": "PDF text extraction and field-level LC review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-OMICRON-005-24-25-4",
+      "date": "2024-10-19",
+      "review": "attachment reviewed"
+    },
+    {
+      "kind": "invoice_012_email_packet",
+      "alias": "INV-OMICRON-012",
+      "date": "2025-04-23",
+      "review": "full email body and five-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_013_email_packet",
+      "alias": "INV-OMICRON-013",
+      "date": "2025-04-27",
+      "review": "full email body and nine-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_014_email_packet",
+      "alias": "INV-OMICRON-014",
+      "date": "2025-04-29",
+      "review": "full email body and nine-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_017_email_packet",
+      "alias": "INV-OMICRON-017",
+      "date": "2025-05-03",
+      "review": "full email body and nine-attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_018_email_packet",
+      "alias": "INV-OMICRON-018",
+      "date": "2025-05-03",
+      "review": "full email body and seven-attachment manifest reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD amounts scaled by 0.1; rates, dates and invoice identifiers preserved; parties and LC identifiers pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-OMICRON-0674",
+    "issue_date": "2025-04-22",
+    "network_status": "bank-issued MT700 PDF in packet",
+    "amount_usd": 162500,
+    "quantity_kg": 500000,
+    "goods_rate_usd_per_kg": 0.32,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.325,
+    "partial_shipments_allowed": true,
+    "quantity_value_tolerance_percent": 10,
+    "latest_shipment": "2025-06-29",
+    "pi_alias": "PI-OMICRON-005-24-25-4",
+    "pi_date": "2024-10-19",
+    "pi_quantity_kg": 500000,
+    "pi_goods_value_usd": 160000,
+    "pi_freight_usd": 2500,
+    "pi_total_usd": 162500
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-OMICRON-012",
+      "date": "2025-04-23",
+      "quantity_kg": 174048,
+      "value_usd": 56565.6
+    },
+    {
+      "invoice_alias": "INV-OMICRON-013",
+      "date": "2025-04-27",
+      "quantity_kg": 96052,
+      "value_usd": 31216.9
+    },
+    {
+      "invoice_alias": "INV-OMICRON-014",
+      "date": "2025-04-29",
+      "quantity_kg": 96052,
+      "value_usd": 31216.9,
+      "email_subject_invoice_number": "014",
+      "email_body_document_label": "Inv. No. 013",
+      "commercial_invoice_reference": "TOGE/014/2025-26"
+    },
+    {
+      "invoice_alias": "INV-OMICRON-017",
+      "date": "2025-05-03",
+      "quantity_kg": 75036,
+      "value_usd": 24386.7
+    },
+    {
+      "invoice_alias": "INV-OMICRON-018",
+      "date": "2025-05-03",
+      "quantity_kg": 102000,
+      "value_usd": 33150
+    }
+  ],
+  "aggregate_quantity_kg": 543188,
+  "aggregate_value_usd": 176536.1,
+  "quantity_tolerance_ceiling_kg": 550000,
+  "value_tolerance_ceiling_usd": 178750,
+  "remaining_to_tolerance_quantity_kg": 6812,
+  "remaining_to_tolerance_value_usd": 2213.9,
+  "reconciliation": {
+    "quantity": "174,048 + 96,052 + 96,052 + 75,036 + 102,000 = 543,188 kg against 500,000 kg base; +10% ceiling 550,000 kg; within tolerance by 6,812 kg.",
+    "value": "USD 56,565.60 + USD 31,216.90 + USD 31,216.90 + USD 24,386.70 + USD 33,150 = USD 176,536.10 against USD 162,500 base; +10% ceiling USD 178,750; within tolerance by USD 2,213.90.",
+    "pricing": "All invoice values reconcile at USD 0.320/kg FCA goods plus USD 0.005/kg freight = USD 0.325/kg total."
+  },
+  "findings": [
+    {
+      "id": "F-5701",
+      "severity": "high",
+      "category": "cumulative_lc_tolerance_reconciliation",
+      "status": "five_invoice_aggregate_within_10pct_tolerance",
+      "claim": "The MT700 specifies 500,000 kg/USD 162,500 and allows ±10% tolerance. Five invoices total 543,188 kg/USD 176,536.10, below +10% ceilings 550,000 kg/USD 178,750. This is within stated tolerance on reviewed terms, but aggregate headroom is limited and the complete drawing ledger must be checked.",
+      "action": "RECONCILE_ALL_DRAWINGS_AND_CONFIRM_TOLERANCE_APPLICATION"
+    },
+    {
+      "id": "F-5702",
+      "severity": "high",
+      "category": "invoice014_email_body_label_mismatch",
+      "status": "subject_and_invoice_reference_014_but_body_says_inv013",
+      "claim": "Invoice 014's email subject identifies Inv. No. 014 and the body gives commercial invoice reference TOGE/014/2025-26, but the body checklist introduction says attached documents for Inv. No. 013. Quantity and value are identical to invoice 013 (96,052 kg/USD 31,216.90) but date and invoice reference differ; this may be a copy-paste label error or a document-version concern. Do not merge or dismiss without inspecting the attached signed invoice and truck receipt.",
+      "action": "VERIFY_SIGNED_INVOICE_014_AND_TRUCK_RECEIPT_ATTACHMENTS_AND_PRESERVE_EMAIL_PROVENANCE"
+    },
+    {
+      "id": "F-5703",
+      "severity": "medium",
+      "category": "shipment_document_checklist",
+      "status": "certificate_sets_present_in_some_packets",
+      "claim": "Invoices 013, 014 and 017 email manifests include phytosanitary, radiation, health and fumigation certificates; invoice 018 also lists these certificates. Final bank presentation and customs release are not verified.",
+      "action": "MAP_CERTIFICATE_AND_ORIGINAL_TRUCK_RECEIPT_REQUIREMENTS_TO_FINAL_PRESENTATION"
+    }
+  ],
+  "scope": "Reviewed bank-issued MT700 LC 086325010674, PI /4 and invoice email packets 012, 013, 014, 017 and 018. LC specifies 500,000 kg/USD 162,500 at USD 0.320/kg goods plus USD 0.005/kg freight with ±10% tolerance. Five invoices total 543,188 kg/USD 176,536.10 within tolerance. Invoice 014 email introduction incorrectly says invoice 013 while subject and commercial invoice reference say 014; verify signed attachment. No final bank negotiation or customs release is asserted.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
