@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-024",
+  "source_class": "real_operational_2026_vama_ayaz_wheat_bran_lc_invoice_packing_pi_packet",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2026-09",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "alias": "VE-INV-003",
+      "date": "2026-09-16",
+      "review": "OCR_and_native_text_review"
+    },
+    {
+      "kind": "packing_list",
+      "alias": "VE-PL-003",
+      "date": "2026-09-16",
+      "review": "OCR_review_visual_adjudication_pending"
+    },
+    {
+      "kind": "documentary_credit_MT700_and_network_ACK",
+      "alias": "LC-2026-0517",
+      "date": "2026-09-14",
+      "review": "native_text_review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "VE-PI-003",
+      "date": "2026-09-11",
+      "review": "OCR_review"
+    },
+    {
+      "kind": "truck_receipt",
+      "alias": "TR-227409",
+      "date": "2026-09-16",
+      "review": "attachment_present_text_extraction_unavailable_visual_review_pending"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_document_identifiers_and_account_details_removed": true,
+    "weights_and_USD_amounts_scaled_consistently": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD amounts scaled by 0.1; rates scaled by 0.1. Bag counts retained. LC capacity and authorization figures scaled by 0.1. All public values are transformed and not source values.",
+  "shipment": {
+    "exporter_alias": "Exporter-V",
+    "buyer_alias": "Buyer-A",
+    "invoice_alias": "VE-INV-003",
+    "invoice_date": "2026-09-16",
+    "commodity": "Wheat bran (animal feed grade)",
+    "hs_code": "2302.30.00",
+    "packages": 4893,
+    "bag_net_weights_kg": [
+      5,
+      4.9,
+      3.7
+    ],
+    "bag_counts": [
+      1500,
+      2041,
+      1352
+    ],
+    "net_weight_kg": 22503.3,
+    "gross_weight_kg": 22552.23,
+    "goods_rate_usd_per_kg": 0.03,
+    "freight_rate_usd_per_kg": 0.0005,
+    "goods_value_usd": 6750.99,
+    "freight_usd": 112.517,
+    "invoice_total_usd": 6863.507,
+    "lc_alias": "LC-2026-0517",
+    "lc_date": "2026-09-14",
+    "lc_max_quantity_kg": 50000,
+    "lc_max_amount_usd": 15250,
+    "latest_shipment_date": "2026-11-22",
+    "transport_receipt_alias": "TR-227409",
+    "transport_receipt_date": "2026-09-16",
+    "proforma_alias": "VE-PI-003",
+    "proforma_date": "2026-09-11",
+    "export_authorization_alias": "AUTH-031868",
+    "authorization_date": "2026-03-25",
+    "authorization_valid_until": "2026-09-25",
+    "authorization_total_mt": 100,
+    "authorization_used_mt": 47.5068,
+    "authorization_balance_mt": 52.4932,
+    "import_permit_alias": "IP-2026-1107727",
+    "import_permit_date": "2026-09-13",
+    "insurance_cover_note_alias": "INS-2754",
+    "insurance_cover_note_date": "2026-09-13"
+  },
+  "reconciliations": {
+    "invoice_internal": {
+      "package_count": "1500 + 2041 + 1352 = 4893",
+      "net_weight": "1500×5.0 + 2041×4.9 + 1352×3.7 = 22503.3 kg transformed",
+      "gross_weight": "22552.23 kg transformed; gross-minus-net = 48.93 kg",
+      "goods_plus_freight": "USD 6750.99 + USD 112.517 = USD 6863.507 transformed",
+      "status": "PASS"
+    },
+    "invoice_lc": {
+      "lc_number_and_date": "Invoice and MT700 reference the same LC alias and issue date.",
+      "commodity_hs_rate": "Commodity, HS code, goods rate and freight rate align with MT700.",
+      "shipment_limit": "22503.3 kg transformed is below LC maximum 50000 kg transformed.",
+      "shipment_date": "Invoice date is after LC issue date and before latest shipment date.",
+      "status": "PASS_ON_REVIEWED_FIELDS"
+    },
+    "invoice_packing": {
+      "invoice_number_date_and_quantity": "OCR text agrees on invoice reference, date, 4893 bags and 22503.3 kg net (transformed).",
+      "lc_reference": "Invoice OCR reads LC-2026-0517; packing-list OCR appears to read a different LC digit. Image-level confirmation is pending.",
+      "buyer_tax_identifier": "Invoice and packing-list OCR differ in one buyer BIN digit group; image-level confirmation is pending.",
+      "status": "PROVISIONAL_OCR_CANDIDATE_CONFLICTS"
+    },
+    "authorization": {
+      "arithmetic": "47.5068 MT used + 52.4932 MT balance = 100.0000 MT total transformed.",
+      "validity": "Shipment date 2026-09-16 is within stated validity through 2026-09-25.",
+      "cumulative_usage": "The stated cumulative used quantity is not independently reconstructed from all related shipments in this case packet.",
+      "status": "ARITHMETIC_PASS_CUMULATIVE_LEDGER_NOT_INDEPENDENTLY_RECONCILED"
+    },
+    "lc_document_completeness": {
+      "mt700_and_ack": "ATTACHED_AND_REVIEWED",
+      "invoice_and_packing": "ATTACHED",
+      "proforma_invoice": "ATTACHED",
+      "truck_receipt": "ATTACHED_BUT_IMAGE_LEVEL_CONTENT_NOT_VERIFIED",
+      "certificate_of_origin": "NOT_OBSERVED_IN_THIS_PACKET",
+      "insurance_shipment_advice_copy": "NOT_OBSERVED_IN_THIS_PACKET",
+      "phytosanitary_radiation_health_and_fumigation_certificates": "NOT_OBSERVED_IN_THIS_PACKET",
+      "iba_approved_operator_and_package_marking_certificates": "NOT_OBSERVED_IN_THIS_PACKET",
+      "customs_endorsed_export_application_and_import_arrival_evidence": "NOT_OBSERVED_IN_THIS_PACKET",
+      "status": "INCOMPLETE_PACKET_RELATIVE_TO_REVIEWED_MT700_REQUIREMENTS"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-2401",
+      "severity": "informational",
+      "category": "invoice_arithmetic",
+      "status": "reconciled",
+      "claim": "The transformed invoice arithmetic reconciles across 4,893 packages, 22,503.3 kg net, 22,552.23 kg gross, goods value, freight and invoice total.",
+      "action": "RETAIN_AS_INTERNAL_ARITHMETIC_CHECK"
+    },
+    {
+      "id": "F-2402",
+      "severity": "medium",
+      "category": "invoice_packing_cross_reference",
+      "status": "ocr_candidate_conflict",
+      "claim": "OCR text appears to show a different LC reference digit and a different buyer BIN digit group on the packing list compared with the invoice and MT700. The scan images require visual adjudication before treating either as a document defect.",
+      "action": "VISUALLY_VERIFY_PACKING_LIST_LC_AND_BUYER_BIN"
+    },
+    {
+      "id": "F-2403",
+      "severity": "high",
+      "category": "lc_document_completeness",
+      "status": "not_observed_in_packet",
+      "claim": "The reviewed MT700 requires multiple original/certified documents and a copy of shipment advice to the insurer/applicant; those items were not present in the retrieved customs-clearance packet.",
+      "action": "SEARCH_MAILBOX_FOR_FULL_NEGOTIATION_SET_AND_SHIPMENT_ADVICE"
+    },
+    {
+      "id": "F-2404",
+      "severity": "medium",
+      "category": "transport_receipt_verification",
+      "status": "attachment_present_not_content_verified",
+      "claim": "A truck receipt attachment is present and the invoice references it, but text extraction did not expose its contents; negotiability, consignee endorsement and LC-required fields remain unverified.",
+      "action": "VISUALLY_INSPECT_TRUCK_RECEIPT_AND_COMPARE_TO_MT700"
+    }
+  ],
+  "scope": "The 16-Sep-2026 VAMA invoice 003 packet contains a one-page commercial invoice, one-page packing list, five-page SWIFT MT700 network ACK, proforma invoice and truck receipt. Invoice and MT700 agree on the principal commodity, HS code, rates, LC identity, shipment timing and declared shipment quantity. OCR raises possible LC-reference and buyer-BIN mismatches in the packing list; both remain unconfirmed pending visual review. Several MT700-required certificates and shipment advice were not observed in this packet, which does not prove they are absent elsewhere.",
+  "checks": {
+    "invoice_arithmetic": "PASS_TRANSFORMED_VALUES",
+    "invoice_MT700_reviewed_fields": "PASS",
+    "invoice_packing_OCR_consistency": "PENDING_VISUAL_ADJUDICATION",
+    "authorization_arithmetic": "PASS_CUMULATIVE_USAGE_NOT_RECONSTRUCTED",
+    "truck_receipt_terms": "NOT_VERIFIED_ATTACHMENT_PRESENT",
+    "LC_document_completeness": "INCOMPLETE_IN_RETRIEVED_PACKET",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "real_source_derived_packet_reconciliation_with_OCR_candidate_conflicts_and_missing_packet_evidence",
+    "adjudication_required": [
+      "visually inspect packing-list LC reference and buyer BIN against source scan",
+      "visually inspect truck receipt for endorsement, negotiability, consignee, LC reference and freight status",
+      "search related mailbox threads for insurance shipment advice and all LC-required certificates",
+      "reconstruct cumulative export authorization usage across linked shipments",
+      "obtain independent domain reviewer adjudication"
+    ]
+  }
+}
