@@ -84,3 +84,6 @@ DGFT authenticity verification is available through the official UDIN service. T
 
 
 - `rwd_exim_019_redacted.json`: December 2021 AYAZ wheat-bran shipment. Invoice, packing list, truck receipt, phytosanitary, radiation and fumigation certificates support GTE/005/2021-22 and 59.385 MT. The attached CoO is marked DRAFT and instead names GTE/007/2021-22 dated 02-Feb-2022, 59.940 MT and 1,620 bags. Radiation report states Cs-134 and Cs-137 below 10 Bq/kg. This is a high-value real-source-derived document-consistency failure, not a gold label.
+
+
+- `rwd_exim_020_redacted.json`: December 2022 wheat-bran invoice GTE/074/2022-23 cross-checked against LEO shipping bill 6478820. Both show 1,918 packages and 71,349.6 kg gross; invoice arithmetic also reconciles. The invoice references truck receipt 218517, but the standalone receipt was not attached to the retrieved email. The export authorization is only a printed invoice reference pending original-licence verification.
