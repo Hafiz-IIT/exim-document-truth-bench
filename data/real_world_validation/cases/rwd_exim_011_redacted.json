@@ -1,0 +1,258 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-011",
+  "source_class": "real_operational_wheat_bran_partial_LC_shipment_with_sanitary_and_radiation_certificates",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2022-11",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "filename_alias": "GTE-063",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "packing_list",
+      "filename_alias": "GTE-063",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "truck_receipt",
+      "filename_alias": "218314",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "certificate_of_origin",
+      "filename_alias": "FIEO-010667",
+      "pages": 1,
+      "review": "native_text_and_visual_review"
+    },
+    {
+      "kind": "phytosanitary_certificate",
+      "filename_alias": "115826",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "health_certificate",
+      "filename_alias": "115828",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "radiation_certificate",
+      "filename_alias": "115827",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "documentary_credit_MT700",
+      "filename_alias": "086322011248",
+      "pages": 4,
+      "review": "native_text_full_four_page_review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "filename_alias": "GTE-P-026",
+      "pages": 1,
+      "review": "visual_page_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_document_identifiers_removed": true,
+    "weights_and_currency_values_scaled_consistently": true,
+    "entities_and_transaction_identifiers_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and quantities in metric units are scaled by 0.5; USD values and LC amount are scaled by 0.1. Package counts, dates, document relationships and status discrepancies are preserved. Public values are not source values.",
+  "documentary_credit": {
+    "alias": "DC-AYAZ-1248",
+    "issue_date": "2022-11-02",
+    "expiry_date": "2023-01-30",
+    "applicant": "Bangladesh_buyer_A",
+    "beneficiary": "Indian_exporter_A",
+    "issuing_bank": "Bangladesh_bank_A",
+    "advising_or_negotiating_bank": "Indian_bank_A",
+    "amount_usd": 6200,
+    "original_amount_usd": 62000,
+    "partial_shipments_allowed": true,
+    "transshipment_allowed": true,
+    "sight_payment": true,
+    "latest_shipment_date": "2023-01-09",
+    "goods_description": "Wheat bran",
+    "LC_quantity_mt": 100,
+    "original_LC_quantity_mt": 200,
+    "LC_tolerance_percent": 10,
+    "presentation_period_days": 21,
+    "credit_document_attached": true,
+    "conditions_of_interest": {
+      "radioactivity": "Cs-137 in each kilogram must be less than 50 Bq/kg",
+      "phytosanitary": "government/approved/competent authority; country of origin and import permit; free from soil and extraneous materials",
+      "health": "government/competent authority stating no harmful constituent and fit for animal/poultry consumption",
+      "origin": "certificate from chamber of commerce/government-approved agency",
+      "truck_receipt": "original plus three non-negotiable copies; marked freight prepaid; consigned to issuing bank",
+      "beneficiary_certificates_required": [
+        "insurance advice compliance",
+        "documents dispatched to applicant within 10 working days",
+        "country of origin on each packet",
+        "importer identity printed on at least 2% of largest packages",
+        "quantity/quality/classification/description/specification/weight LC compliance",
+        "shipment advice to issuing bank within 5 working days",
+        "truck operator/driver approval by Indian Banks' Association"
+      ]
+    }
+  },
+  "shipment": {
+    "invoice_alias": "GTE-063",
+    "invoice_date": "2022-11-17",
+    "commodity": "Wheat bran",
+    "HS_code": "2302.30.00",
+    "quantity_mt": 44.95,
+    "packages": 1798,
+    "package_type": "export-standard PP bags, 50 kg net each",
+    "net_weight_mt": 44.95,
+    "gross_weight_mt": 45.1298,
+    "bag_tare_kg": 0.1,
+    "goods_value_usd": 2750.94,
+    "freight_usd": 35.96,
+    "invoice_total_usd": 2786.9,
+    "unit_rate_usd_per_mt": {
+      "goods": 30.6,
+      "freight": 0.4,
+      "total": 31
+    },
+    "place_of_loading": "Khargone, Madhya Pradesh, India",
+    "route": "Khargone to Ghojadanga LCS by road; destination Bhomra, Bangladesh",
+    "truck_receipt_alias": "TR-218314",
+    "truck_receipt_date": "2022-11-17",
+    "truck_receipt_copy_status": "NON_NEGOTIABLE_COPY",
+    "insurance_cover_note_alias": "INS-2747",
+    "insurance_cover_note_date": "2022-11-02",
+    "phytosanitary_import_permit_alias": "IP-7667",
+    "phytosanitary_import_permit_date": "2022-09-27",
+    "export_authorization_alias": "EA-0151002473",
+    "export_authorization_valid_to": "2023-12-20",
+    "export_authorization_total_mt": 250,
+    "export_authorization_used_mt": 115.034,
+    "export_authorization_balance_mt": 134.968
+  },
+  "cross_document_reconciliation": {
+    "invoice_vs_packing_list": {
+      "packages_match": true,
+      "net_weight_match": true,
+      "gross_weight_match": true,
+      "gross_weight_calculation": "44.95 MT net + 1798 bags × 0.1 kg tare = 45.1298 MT gross",
+      "goods_plus_freight_equals_invoice_total": true
+    },
+    "invoice_vs_truck_receipt": {
+      "package_count_match": true,
+      "commodity_match": true,
+      "net_and_gross_weight_match": true,
+      "receipt_number_and_date_match": true,
+      "receipt_copy_not_original": true
+    },
+    "invoice_vs_certificate_of_origin": {
+      "invoice_number_and_date_match": true,
+      "goods_quantity_match": true,
+      "net_and_gross_weight_match": true,
+      "origin": "India",
+      "COO_reference_alias": "FIEO-010667"
+    },
+    "invoice_vs_sanitary_certificates": {
+      "quantity_and_commodity_match": true,
+      "report_numbers": [
+        "115826",
+        "115827",
+        "115828"
+      ],
+      "all_three_certificates_issued_by_same_individual": true
+    },
+    "export_authorization_arithmetic": {
+      "stated_total_mt": 250,
+      "stated_used_mt": 115.034,
+      "stated_balance_mt": 134.968,
+      "calculated_balance_mt": 134.966,
+      "difference_mt": 0.002,
+      "status": "2_KG_TRANSFORMED_ARITHMETIC_DIFFERENCE"
+    }
+  },
+  "document_observations": {
+    "invoice_and_packing_list": "Both show 1,798 bags × 50 kg = 89,900 kg net; gross 90,259.60 kg; bag tare 0.20 kg each; truck receipt 218314 dated 17-Nov-2022; invoice total USD 27,869 (goods USD 27,509.40 + freight USD 359.60).",
+    "truck_receipt": "Jain Parivahan receipt 218314 dated 17-Nov-2022 is marked NON-NEGOTIABLE COPY and FREIGHT PREPAID; it shows 1,798 bags, 89.900 MT net and 90.2596 MT gross. LC calls for the original plus three non-negotiable copies.",
+    "certificate_of_origin": "FIEO non-preferential CoO FIEO/MUMBAI/CoO/010667/NOV/22; 89.900 MT wheat bran; invoice GTE/063/2022-23 dated 17-Nov-2022; HS 2302.30.00; digitally signed 18-Nov-2022.",
+    "phytosanitary": "Certificate 115826 dated 17-Nov-2022 says sample free from fungus/mould infestation, insects and rodent excreta; goods of Indian origin, cleaned from soil; import permit 2022-23-7667 dated 27-Sep-2022. Issuer is a private engineer/surveyor whose licence is printed SLA 48632, expiry 26-Sep-2025; LC asks for government/approved/competent authority.",
+    "health": "Certificate 115828 dated 17-Nov-2022 says goods inspected for quality and fit for animal/poultry consumption; same named private engineer/surveyor and licence SLA 48632.",
+    "radiation": "Certificate 115827 dated 17-Nov-2022 says Cs-137 level is 'not above 50 BQ per KG'; LC requires 'less than 50 BQ'. Exact measured result is not stated. Same named private engineer/surveyor and licence SLA 48632.",
+    "documentary_credit": "MT700 copy is four pages, network ACK, LC 086322011248 dated 02-Nov-2022, USD 62,000, wheat bran, quantity 200 MT, partial shipment allowed. Invoice 063 is one partial shipment at USD 27,869 and 89.9 MT.",
+    "export_authorization": "Invoice prints authorization 0151002473, valid through 20-Dec-2023, total quantity 500 MT, used 230.068 MT and balance 269.936 MT. Scaled consistently, total 250 MT, used 115.034 MT, balance 134.968 MT; arithmetic balance is 134.966 MT, a 2 kg difference."
+  },
+  "findings": [
+    {
+      "id": "F-1101",
+      "severity": "high",
+      "category": "radiation_threshold_semantics",
+      "status": "not_proven_compliant",
+      "claim": "The LC requires Cs-137 to be less than 50 Bq/kg, while certificate 115827 states only 'not above 50 Bq/kg' and does not state an actual measured result. Equality at 50 is not excluded by the certificate wording.",
+      "action": "OBTAIN_ACTUAL_MEASURED_Cs137_RESULT_AND_LC_ACCEPTANCE_FROM_ISSUING_BANK"
+    },
+    {
+      "id": "F-1102",
+      "severity": "high",
+      "category": "competent_authority_verification",
+      "status": "issuer_authority_not_verified",
+      "claim": "Phytosanitary, health and radiation certificates all bear the same private engineer/surveyor's name and licence number. The LC calls for government/approved/competent authority, but the packet contains no independent evidence establishing that this issuer is accepted for each certificate type.",
+      "action": "VERIFY_ISSUER_AUTHORITY_AND_ACCEPTANCE_WITH_RELEVANT_GOVERNMENT_AUTHORITY_AND_ISSUING_BANK"
+    },
+    {
+      "id": "F-1103",
+      "severity": "medium",
+      "category": "truck_receipt_presentation",
+      "status": "copy_observed_original_not_observed",
+      "claim": "The attached truck receipt is expressly marked NON-NEGOTIABLE COPY. The LC calls for the original truck receipt plus three non-negotiable copies.",
+      "action": "LOCATE_ORIGINAL_AND_CONFIRM_COMPLETE_PRESENTATION_SET"
+    },
+    {
+      "id": "F-1104",
+      "severity": "medium",
+      "category": "export_authorization_ledger_arithmetic",
+      "status": "2kg_difference",
+      "claim": "The invoice's authorization usage and balance do not sum exactly to the stated total quantity: 500.000 - 230.068 = 269.932 MT, whereas the printed balance is 269.936 MT.",
+      "action": "RECONCILE_AUTHORIZATION_LEDGER_WITH_ISSUING_AUTHORITY"
+    },
+    {
+      "id": "F-1105",
+      "severity": "medium",
+      "category": "LC_beneficiary_certificates_and_shipment_advice",
+      "status": "not_observed_in_packet",
+      "claim": "The LC requires several beneficiary certificates and evidence of shipment advice, insurance notification and dispatch to the applicant. These documents are not among the nine attachments in this email packet.",
+      "action": "LOCATE_REQUIRED_BENEFICIARY_CERTIFICATES_AND_DISPATCH_ADVICE"
+    }
+  ],
+  "checks": {
+    "invoice_goods_plus_freight": "PASS",
+    "invoice_packing_list_quantity_and_weights": "PASS",
+    "invoice_CoO_quantity_and_identity": "PASS",
+    "truck_receipt_identity_and_weights": "PASS_COPY_ONLY",
+    "documentary_credit_identity_and_partial_shipment": "PASS",
+    "radiation_strict_less_than_50_Bq": "NOT_DEMONSTRATED",
+    "sanitary_issuer_competence": "NOT_VERIFIED",
+    "original_truck_receipt_and_three_copies": "NOT_OBSERVED",
+    "export_authorization_balance": "REVIEW_2KG_DIFFERENCE",
+    "LC_beneficiary_certificates_and_advice": "NOT_OBSERVED",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "obtain actual Cs-137 measured value and clarify strict less-than condition",
+      "verify issuer's legal competence/acceptance for phytosanitary, health and radiation certificates",
+      "obtain original truck receipt and full presentation set",
+      "reconcile export authorization usage/balance against authority ledger",
+      "locate beneficiary certificates and shipment/insurance/applicant dispatch evidence"
+    ]
+  }
+}
