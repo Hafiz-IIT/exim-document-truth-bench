@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-053",
+  "source_class": "real_operational_2025_lc_010451_four_partial_wheat_bran_shipments_across_fiscal_invoice_series",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2025-03-17_to_2025-04-05",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-OMICRON-0451",
+      "date": "2025-03-17",
+      "review": "first-page image visually reviewed; field text extracted from page 2"
+    },
+    {
+      "kind": "proforma_invoice",
+      "alias": "PI-OMICRON-005-24-25",
+      "date": "2024-11-19",
+      "review": "attachment reviewed"
+    },
+    {
+      "kind": "invoice_007_email_packet",
+      "alias": "INV-OMICRON-007-24-25",
+      "date": "2025-03-20",
+      "review": "full email body reviewed"
+    },
+    {
+      "kind": "invoice_008_email_packet",
+      "alias": "INV-OMICRON-008-24-25",
+      "date": "2025-03-22",
+      "review": "full email body reviewed"
+    },
+    {
+      "kind": "invoice_009_email_packet",
+      "alias": "INV-OMICRON-009-24-25",
+      "date": "2025-03-24",
+      "review": "full email body reviewed"
+    },
+    {
+      "kind": "invoice_001_email_packet",
+      "alias": "INV-OMICRON-001-25-26",
+      "date": "2025-04-05",
+      "review": "full email body reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD amounts scaled by 0.1; dates, rates, invoice numbers and fiscal-series distinction preserved; parties and LC identifiers pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-OMICRON-0451",
+    "issue_date": "2025-03-17",
+    "network_status": "SWIFT MT700 ACK report visually reviewed",
+    "amount_usd": 150000,
+    "quantity_kg": 500000,
+    "goods_rate_usd_per_kg": 0.295,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.3,
+    "partial_shipments_allowed": true,
+    "latest_shipment": "2025-05-24",
+    "pi_alias": "PI-OMICRON-005-24-25",
+    "pi_date": "2024-11-19",
+    "pi_quantity_kg": 500000,
+    "pi_goods_value_usd": 147500,
+    "pi_freight_usd": 2500,
+    "pi_total_usd": 150000
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-OMICRON-007-24-25",
+      "date": "2025-03-20",
+      "quantity_kg": 148524,
+      "value_usd": 44557.2
+    },
+    {
+      "invoice_alias": "INV-OMICRON-008-24-25",
+      "date": "2025-03-22",
+      "quantity_kg": 50024,
+      "value_usd": 15007.2
+    },
+    {
+      "invoice_alias": "INV-OMICRON-009-24-25",
+      "date": "2025-03-24",
+      "quantity_kg": 147024,
+      "value_usd": 44107.2
+    },
+    {
+      "invoice_alias": "INV-OMICRON-001-25-26",
+      "date": "2025-04-05",
+      "quantity_kg": 50024,
+      "value_usd": 15007.2
+    }
+  ],
+  "aggregate_quantity_kg": 395596,
+  "aggregate_value_usd": 118678.8,
+  "remaining_quantity_kg": 104404,
+  "remaining_value_usd": 31321.2,
+  "reconciliation": {
+    "quantity": "148,524 + 50,024 + 147,024 + 50,024 = 395,596 kg against 500,000 kg LC/PI; 104,404 kg remains.",
+    "value": "USD 44,557.20 + USD 15,007.20 + USD 44,107.20 + USD 15,007.20 = USD 118,678.80 against USD 150,000; USD 31,321.20 remains.",
+    "pricing": "All invoice values reconcile at USD 0.295/kg goods plus USD 0.005/kg freight = USD 0.300/kg total."
+  },
+  "findings": [
+    {
+      "id": "F-5301",
+      "severity": "informational",
+      "category": "cumulative_lc_pi_partial_shipment_reconciliation",
+      "status": "reconciled_with_remaining_balance",
+      "claim": "Four invoice records across two invoice-year series total 395,596 kg/USD 118,678.80 against the bank-ACKed LC and PI for 500,000 kg/USD 150,000, leaving 104,404 kg/USD 31,321.20. All values match the LC goods and freight rate.",
+      "action": "RETAIN_AS_CUMULATIVE_CREDIT_UTILIZATION_CONTROL"
+    },
+    {
+      "id": "F-5302",
+      "severity": "medium",
+      "category": "invoice_fiscal_series_crossing",
+      "status": "same_credit_invoices_span_2024_25_and_2025_26_invoice_number_series",
+      "claim": "The LC 0451 packet contains invoice numbers 007, 008 and 009 in fiscal series 2024-25, then invoice 001 in fiscal series 2025-26. The shipment is dated 05-Apr-2025 and still references the same LC. Preserve invoice-year and credit linkage rather than resetting cumulative LC utilization at fiscal-year boundary.",
+      "action": "GROUP_DRAWINGS_BY_LC_IDENTIFIER_NOT_INVOICE_FISCAL_YEAR"
+    }
+  ],
+  "scope": "Reviewed bank-issued MT700 LC 086325010451 and PI /005 plus four invoice email bodies for 007/008/009 and 001. LC specifies 500,000 kg/USD 150,000 at USD 0.295/kg goods plus USD 0.005/kg freight and allows partial shipments. Four invoice values reconcile. One credit's invoices cross fiscal invoice series 2024-25 and 2025-26, so cumulative tracking should follow LC identifier. Final bank negotiation and customs release are not asserted.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
