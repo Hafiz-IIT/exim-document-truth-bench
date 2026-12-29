@@ -3,7 +3,7 @@
   "case_id": "RWD-EXIM-016",
   "source_class": "real_operational_wheat_bran_partial_LC_shipment_with_SWIFT_correction_and_DGFT_license",
   "dataset_split": "real_source_derived_redacted_transformed",
-  "source_period": "2025-12",
+  "source_period": "2025-12_to_2026-02",
   "source_documents": [
     {
       "kind": "commercial_invoice",
@@ -40,6 +40,30 @@
       "filename_alias": "MEC-P-005A-25-26-2",
       "pages": 1,
       "review": "visual_page_review"
+    },
+    {
+      "kind": "invoice_011_email_and_commercial_invoice",
+      "filename_alias": "MEC-011-2025-26",
+      "pages": 1,
+      "review": "email_body_and_visual_page_review"
+    },
+    {
+      "kind": "invoice_011_packing_list",
+      "filename_alias": "MEC-011-2025-26",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "invoice_011_truck_receipt",
+      "filename_alias": "TR-225136",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "documentary_credit_MT707_amendment_01",
+      "filename_alias": "DC-AYAZ-12036-AMD01",
+      "pages": 2,
+      "review": "full_native_text_review"
     }
   ],
   "redaction": {
@@ -53,7 +77,7 @@
   "documentary_credit": {
     "alias": "DC-AYAZ-12036",
     "issue_date": "2025-12-07",
-    "expiry_date": "2026-02-03",
+    "expiry_date": "2026-03-16",
     "amount_usd": 3975,
     "quantity_mt": 75,
     "goods_rate_usd_per_kg": 0.26,
@@ -62,7 +86,7 @@
     "partial_shipments_allowed": true,
     "transshipment_allowed": true,
     "sight_payment": true,
-    "latest_shipment_date": "2026-01-13",
+    "latest_shipment_date": "2026-02-23",
     "commodity": "Wheat bran (animal feed grade)",
     "HS_code_BD": "2302.30.00",
     "HS_code_IND": "2302.30.00",
@@ -89,7 +113,18 @@
       "Indian Banks' Association-approved truck operator/driver certificate"
     ],
     "network_ack_for_MT700": true,
-    "network_ack_for_FIN799_correction": true
+    "network_ack_for_FIN799_correction": true,
+    "original_expiry_date": "2026-02-03",
+    "original_latest_shipment_date": "2026-01-13",
+    "amendment_01": {
+      "date": "2026-02-09",
+      "number": "01",
+      "network_ack": true,
+      "amended_expiry_date": "2026-03-16",
+      "amended_latest_shipment_date": "2026-02-23",
+      "all_other_terms_unchanged": true,
+      "source": "SWIFT amendment to documentary credit"
+    }
   },
   "shipment": {
     "invoice_alias": "MEC-009-2025-26",
@@ -163,6 +198,28 @@
       "calculated_balance_mt": 411,
       "arithmetic_difference_mt": 0,
       "authorization_valid_on_invoice_date": true
+    },
+    "amendment_01": {
+      "original_expiry_date": "2026-02-03",
+      "original_latest_shipment_date": "2026-01-13",
+      "amendment_date": "2026-02-09",
+      "amended_expiry_date": "2026-03-16",
+      "amended_latest_shipment_date": "2026-02-23",
+      "invoice_011_date": "2026-02-15",
+      "invoice_011_is_within_amended_dates": true,
+      "all_other_terms_unchanged": true,
+      "network_ack": true,
+      "status": "AMENDMENT_01_EXTENDS_EXPIRY_AND_LATEST_SHIPMENT_BEFORE_INVOICE_011_DATE"
+    },
+    "invoice_011": {
+      "package_mix": "1,130 × 37 kg + 700 × 40 kg = 69,810 kg net",
+      "gross_weight": "69,993 kg source; 183 kg total bag tare",
+      "invoice_arithmetic": "69,810 × (USD 0.260 + USD 0.005) = USD 18,499.65",
+      "packing_list_matches_invoice": true,
+      "truck_receipt_matches_invoice": true,
+      "truck_receipt_copy_status": "NON_NEGOTIABLE_COPY",
+      "lc_requires": "Original truck receipt plus three non-negotiable copies",
+      "status": "INVOICE_AND_PACKING_LIST_RECONCILE; RECEIPT_COPY_ONLY_OBSERVED"
     }
   },
   "document_observations": {
@@ -173,7 +230,11 @@
     "correction_message": "SWIFT FIN799 correction dated 09-Dec-2025, network ACK, expressly deletes 'DATE: 22/11/2025' from field 45A of LC 086325012036. The invoice and PI are dated 09-Dec and 06-Dec respectively; the erroneous 22-Nov date must not be treated as an active LC requirement after the correction.",
     "proforma_invoice": "MEC/P/005A/25-26/2 dated 06-Dec-2025 covers 150,000 kg at USD 0.260/kg plus USD 0.005/kg freight, total USD 39,750; invoice is a 75,000 kg partial shipment at the same rates.",
     "export_authorization": "Invoice cites DGFT authorization 0151027798 dated 07-Sep-2025, valid through 07-Mar-2026, total 1,000 MT, used 178 MT and balance 822 MT. The arithmetic reconciles, and invoice date 09-Dec-2025 falls within the stated authorization validity. The same authorization later appears in 2026 invoice packets with conflicting claimed validity dates; see related cases RWD-EXIM-012 and RWD-EXIM-013.",
-    "scope": "The 09-Dec-2025 email explicitly describes a customs-clearance packet. It contains invoice, original LC, FIN799 correction, packing list, PI and truck receipt. The LC-required original truck receipt set, CoO, insurance advice/compliance certificate, phytosanitary, radiation, health, fumigation, take-back, contaminant/GMO, package marking, courier, customs and IBA truck operator certificates are not present in this packet. This does not establish that they are absent from the wider transaction."
+    "scope": "The 09-Dec-2025 email explicitly describes a customs-clearance packet. It contains invoice, original LC, FIN799 correction, packing list, PI and truck receipt. The LC-required original truck receipt set, CoO, insurance advice/compliance certificate, phytosanitary, radiation, health, fumigation, take-back, contaminant/GMO, package marking, courier, customs and IBA truck operator certificates are not present in this packet. This does not establish that they are absent from the wider transaction.",
+    "invoice_011": "Commercial invoice MEC/011/2025-26 dated 15-Feb-2026 records 1,830 bags: 1,130 × 37 kg and 700 × 40 kg, net 69,810 kg, gross 69,993 kg, tare 0.10 kg per bag, goods USD 18,150.60 at USD 0.260/kg, freight USD 349.05 at USD 0.005/kg, total USD 18,499.65. It cites LC 086325012036, the 09-Dec-2025 FIN799 correction and Amendment 01 dated 09-Feb-2026.",
+    "packing_list_011": "Visually reviewed packing list matches invoice 011 on 1,830 bags, the 1,130/700 bag mix, net 69,810 kg, gross 69,993 kg, truck receipt 225136, import permit and insurance cover-note references.",
+    "truck_receipt_011": "Visually reviewed transport receipt 225136 dated 15-Feb-2026 matches 1,830 packages, 69,810 kg net and 69,993 kg gross. It is marked NON-NEGOTIABLE COPY; the LC requires one original plus three non-negotiable copies, so the inspected copy alone does not establish the full required presentation.",
+    "amendment_01": "SWIFT Amendment 01 dated 09-Feb-2026 extends LC expiry from 03-Feb-2026 to 16-Mar-2026 and latest shipment date from 13-Jan-2026 to 23-Feb-2026; all other terms and conditions remain unchanged. The invoice 011 date 15-Feb-2026 falls within the amended dates."
   },
   "findings": [
     {
@@ -199,6 +260,22 @@
       "status": "correction_ACK_observed",
       "claim": "The original MT700 field 45A contained date 22-Nov-2025, and the issuer sent a FIN799 correction on 09-Dec-2025 deleting that date. The correction has a network ACK.",
       "action": "PRESERVE_ORIGINAL_AND_CORRECTION_TOGETHER_IN_CREDIT_AUDIT_TRAIL"
+    },
+    {
+      "id": "F-1605",
+      "severity": "informational",
+      "category": "amendment_version_aware_expiry_and_partial_shipment_reconciliation",
+      "status": "reconciled_under_acknowledged_amendment",
+      "claim": "The original LC dates would not cover invoice 011 dated 15-Feb-2026, but acknowledged Amendment 01 dated 09-Feb-2026 extends expiry to 16-Mar-2026 and latest shipment to 23-Feb-2026. Invoice 009 plus invoice 011 total 144,810 source kg and USD 38,374.65 against 150,000 kg and USD 39,750, leaving 5,190 kg and USD 1,375.35. The two located partial shipments therefore remain within the amended credit limits.",
+      "action": "RETAIN_MT707_AMENDMENT_ACK_AND_FINAL_BANK_PRESENTATION; VERIFY_NO_OTHER_PARTIAL_SHIPMENTS_OR_NEGOTIATED_BILLS"
+    },
+    {
+      "id": "F-1606",
+      "severity": "medium",
+      "category": "truck_receipt_presentation_form",
+      "status": "copy_only_observed_for_continuation",
+      "claim": "Invoice 011's inspected truck receipt 225136 is marked NON-NEGOTIABLE COPY, while the LC requires one original plus three non-negotiable copies. The retrieved copy does not establish the complete bank presentation set.",
+      "action": "OBTAIN_ORIGINAL_TRUCK_RECEIPT_AND_FULL_BANK_PRESENTATION_RECORD"
     }
   ],
   "checks": {
@@ -224,5 +301,63 @@
       "obtain all LC-required certificates and shipment advice/courier/customs/transport evidence",
       "preserve the SWIFT correction with the original MT700 and verify final corrected credit text"
     ]
-  }
+  },
+  "continuation_shipment": {
+    "invoice_alias": "MEC-011-2025-26",
+    "invoice_date": "2026-02-15",
+    "source_quantity_kg": 69810,
+    "transformed_quantity_mt": 34.905,
+    "packages": 1830,
+    "package_mix": [
+      {
+        "bags": 1130,
+        "bag_net_weight_kg": 18.5
+      },
+      {
+        "bags": 700,
+        "bag_net_weight_kg": 20
+      }
+    ],
+    "source_net_weight_kg": 69810,
+    "transformed_net_weight_mt": 34.905,
+    "source_gross_weight_kg": 69993,
+    "transformed_gross_weight_mt": 34.9965,
+    "transformed_bag_tare_kg": 0.05,
+    "source_invoice_value_usd": 18499.65,
+    "transformed_invoice_value_usd": 1849.965,
+    "source_goods_value_usd": 18150.6,
+    "transformed_goods_value_usd": 1815.06,
+    "source_freight_usd": 349.05,
+    "transformed_freight_usd": 34.905,
+    "goods_rate_usd_per_kg": 0.26,
+    "freight_rate_usd_per_kg": 0.005,
+    "total_rate_usd_per_kg": 0.265,
+    "truck_receipt_alias": "TR-225136",
+    "truck_receipt_date": "2026-02-15",
+    "truck_receipt_copy_status": "NON_NEGOTIABLE_COPY",
+    "pi_alias": "MEC-P-005A-25-26-2",
+    "pi_date": "2025-12-06",
+    "source_lc_alias": "DC-AYAZ-12036"
+  },
+  "cumulative_allocation": {
+    "invoices": [
+      "MEC-009-2025-26",
+      "MEC-011-2025-26"
+    ],
+    "source_quantity_kg": 144810,
+    "transformed_quantity_mt": 72.405,
+    "source_invoice_value_usd": 38374.65,
+    "transformed_invoice_value_usd": 3837.465,
+    "source_lc_quantity_kg": 150000,
+    "transformed_lc_quantity_mt": 75,
+    "source_lc_amount_usd": 39750,
+    "transformed_lc_amount_usd": 3975,
+    "remaining_source_quantity_kg": 5190,
+    "remaining_transformed_quantity_mt": 2.595,
+    "remaining_source_value_usd": 1375.35,
+    "remaining_transformed_value_usd": 137.535,
+    "status": "TWO_LOCATED_PARTIAL_SHIPMENTS_REMAIN_WITHIN_AMENDED_LC_QUANTITY_AND_AMOUNT",
+    "caveat": "This cumulative check covers the two located invoice records in the searched mailbox thread set. It does not establish that no other partial shipments, negotiated bills, amendments or reallocations exist."
+  },
+  "scope": "undefined A later continuation was located in Feb-2026: invoice 011, its packing list and truck receipt, and SWIFT Amendment 01 dated 09-Feb-2026. Amendment 01 extends expiry and latest shipment dates before invoice 011. Invoices 009 and 011 together total 144,810 kg / USD 38,374.65 against 150,000 kg / USD 39,750, conditional on no other partial shipments. Invoice 011 receipt is still a NON-NEGOTIABLE COPY, not the full original-plus-three-copy set."
 }
