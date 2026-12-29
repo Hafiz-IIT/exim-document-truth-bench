@@ -45,7 +45,7 @@ class RealWorldDerivedFixtureTests(unittest.TestCase):
     def test_cross_email_authorization_usage_reconciles(self):
         auth = self.case["authorization"]
         self.assertAlmostEqual(
-            auth["first_partial_shipment_mt"] + auth["second_partial_shipment_mt"],
+            auth["first_partial_shipment_invoice_019_mt"] + auth["second_partial_shipment_invoice_020_mt"],
             auth["cumulative_used_after_two_shipments_mt"],
             places=6,
         )
