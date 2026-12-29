@@ -53,3 +53,6 @@ DGFT authenticity verification is available through the official UDIN service. T
 
 
 - `rwd_exim_009_redacted.json`: November 2021 Indian-milling-wheat shipments 155C and 155D under a shared referenced credit. Invoice and packing-list arithmetic reconciles, and the 20-Dec-2021 RODTEP list records both shipping bills as Pending With Customs. Each attached export checklist is only page 1 of 2, and the credit copy is not present; aggregate credit utilization and full vehicle/package reconciliation remain undetermined.
+
+
+- `rwd_exim_010_redacted.json`: December 2023 Janata Jute food-grade bag import. Invoice, packing list, truck challan, Bangladesh export entry and Indian Bill of Entry reconcile on 84 bales, 33,600 pieces, net/gross weights and USD value. The attached SAFTA certificate shows reference 11731, while the Bill of Entry Info Type field appears to show 11734; the eSANCHIT DRN is truncated. This is a potential reference mismatch, not proof of invalid origin. Customs payment/out-of-charge remains unobserved.
