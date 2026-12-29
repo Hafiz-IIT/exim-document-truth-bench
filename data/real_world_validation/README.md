@@ -87,3 +87,6 @@ DGFT authenticity verification is available through the official UDIN service. T
 
 
 - `rwd_exim_020_redacted.json`: December 2022 wheat-bran invoice GTE/074/2022-23 cross-checked against LEO shipping bill 6478820. Both show 1,918 packages and 71,349.6 kg gross; invoice arithmetic also reconciles. The invoice references truck receipt 218517, but the standalone receipt was not attached to the retrieved email. The export authorization is only a printed invoice reference pending original-licence verification.
+
+
+- `rwd_exim_021_redacted.json`: December 2022 wheat-bran invoice GTE/075/2022-23 cross-checked against LEO shipping bill 6539102 and a five-truck export checklist. Invoice and LEO agree on 3,081 bags and 114,613.2 kg gross. The five vehicle allocations sum exactly to both totals. Individual vehicle receipts and full LC negotiation evidence were not in the retrieved email.
