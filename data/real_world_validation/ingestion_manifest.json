@@ -819,15 +819,32 @@
         "bank negotiation and customs release records",
         "independent adjudication"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-040",
+      "period": "2024-06-24_to_2024-06-30",
+      "document_count": 4,
+      "document_types": [
+        "two_invoice_email_packets",
+        "bank_ACKed_MT700",
+        "scanned_PI_subreference_5"
+      ],
+      "status": "two partial shipments total 147560kg/USD49432.60 against 150000kg/USD50250; 2440kg/USD817.40 remains",
+      "public_case": "cases/rwd_exim_040_redacted.json",
+      "open_items": [
+        "confirm no additional drawings or adjustments",
+        "final bank negotiation and customs release evidence",
+        "independent adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 38,
-    "public_case_tests_added": 38,
+    "public_cases_created": 39,
+    "public_case_tests_added": 39,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "RWD-EXIM-038 near-exact LC utilization and RWD-EXIM-039 invoice email-vs-signed-scan conflict fixtures/tests added; CI verification pending.",
-    "github_actions_for_new_commits": "RWD-EXIM-038/039 added from 2024 June invoice emails, bank-ACKed MT700, PI and scanned invoice evidence; CI verification pending.",
+    "full_repository_test_suite": "RWD-EXIM-040 near-full LC utilization fixture and tests added; CI verification pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-040 added from 2024 June invoice emails, bank-ACKed MT700 and PI evidence; CI verification pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
@@ -842,5 +859,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Thirty-eight public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-039). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 39 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Thirty-nine public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-040). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 40 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
