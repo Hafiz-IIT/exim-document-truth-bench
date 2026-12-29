@@ -9,7 +9,7 @@
 - source SHA-256 and page validation
 - field-level gold-label evaluator for exact and normalized precision/recall/F1, plus grounding coverage
 - public trade-context adapters with retry/error tests
-- 23 redacted/transformed operational case fixtures (RWD-EXIM-002–024), with packet-level manifest and per-case regression tests
+- 24 redacted/transformed operational case fixtures (RWD-EXIM-002–025), with packet-level manifest and per-case regression tests
 - tests + CI
 
 ## Current evidence
