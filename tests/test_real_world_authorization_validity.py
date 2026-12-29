@@ -26,7 +26,7 @@ class RealWorldAuthorizationValidityTests(unittest.TestCase):
 
     def test_authorization_expiry_requires_external_evidence(self):
         self.assertIn(
-            "locate a current DGFT authorization or formal extension covering the shipment date; verify the official digital signature/QR record",
+            "retrieve the official electronic DGFT document through its UDIN and compare the validity, amendment history and buyer scope",
             self.case["label"]["adjudication_required"],
         )
 
