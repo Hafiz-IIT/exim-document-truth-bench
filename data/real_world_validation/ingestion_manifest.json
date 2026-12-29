@@ -556,8 +556,8 @@
     "public_case_tests_added": 25,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "Previous CI passed 206 tests; RWD-EXIM-025 and RWD-EXIM-026 tests added, current CI pending",
-    "github_actions_for_new_commits": "RWD-EXIM-026 invoice-reissue case and tests committed; CI pending",
+    "full_repository_test_suite": "GitHub Actions passed 215 unit tests on run 52603606784",
+    "github_actions_for_new_commits": "EXIM Document Truth Bench: 215 tests passed on run 52603606784; Secure Document RAG RWD-EXIM-026 tests and flagship evidence register CI pending",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
