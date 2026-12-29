@@ -483,23 +483,45 @@
         "repair/quarantine stale workbook tabs and formula errors",
         "verify carrier and certificate issuer evidence"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-024",
+      "period": "2026-09",
+      "document_count": 5,
+      "document_types": [
+        "commercial_invoice",
+        "packing_list",
+        "SWIFT_MT700_network_ACK",
+        "proforma_invoice",
+        "truck_receipt"
+      ],
+      "status": "invoice_and_MT700_reviewed; invoice arithmetic and reviewed LC fields reconcile; packing-list OCR has two candidate identity mismatches pending visual adjudication; truck receipt attachment present but content not verified; LC-required certificates and insurance shipment advice not observed in retrieved packet",
+      "public_case": "cases/rwd_exim_024_redacted.json",
+      "open_items": [
+        "visually inspect packing-list LC reference and buyer BIN against source scan",
+        "visually inspect truck receipt endorsement, negotiability, consignee, LC reference and freight status",
+        "search related mailbox threads for insurance shipment advice and LC-required certificates",
+        "reconstruct cumulative export authorization usage across linked shipments",
+        "obtain independent domain reviewer adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 22,
-    "public_case_tests_added": 22,
+    "public_cases_created": 23,
+    "public_case_tests_added": 23,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "GitHub Actions passed 196 unit tests on latest document-bench test run",
-    "github_actions_for_new_commits": "document-bench CI and 196 tests passed; secure-doc-rag and EXIM autonomy latest runs still in progress",
+    "full_repository_test_suite": "Previous full suite passed 196 tests; new RWD-EXIM-024 tests added and CI pending",
+    "github_actions_for_new_commits": "RWD-EXIM-024 fixture and regression tests committed; CI pending",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
+    "Inspect VAMA AYAZ invoice 003 related shipment sequence (invoice 001/002/004), verify packing-list OCR candidates and truck receipt image, and search for LC-required certificates and shipment advice.",
     "Continue the sender's 2021-present business-document stream; inspect attachment contents, not just filenames.",
     "Search related and forwarded emails for originals, corrections, amendments, certificates, customs endorsements and licence renewals.",
     "Separate exporters, authorizations, LC chains and logistics entities; never merge based on shared product or consignee alone.",
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Twenty-two public redacted/transformed case fixtures exist (RWD-EXIM-002 through RWD-EXIM-023, including RWD-EXIM-004). The initial 2026-11 packet was consolidated into case 015; no dangling case 001 reference. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Twenty-three public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-024). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 24 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
