@@ -555,7 +555,7 @@
     {
       "case_id": "RWD-EXIM-027",
       "period": "2024-08_to_2024-10",
-      "document_count": 12,
+      "document_count": 16,
       "document_types": [
         "invoice_069",
         "packing_list_069",
@@ -568,15 +568,19 @@
         "prior_invoice_062",
         "prior_packing_list_062",
         "prior_invoice_063",
-        "prior_packing_list_063"
+        "prior_packing_list_063",
+        "invoice_073A",
+        "packing_list_073A",
+        "invoice_073B",
+        "packing_list_073B"
       ],
-      "status": "invoice_069 and packing list reconcile; three prior invoice/packing pairs visually reviewed and all cite same PI/LC at goods rate 0.295/kg plus freight 0.005/kg; invoice 069 cites same PI/date but goods rate 0.275/kg and a different LC; invoice-069 email body lists five document types but only three attachments are present",
+      "status": "invoice 069 and packing list reconcile; three earlier invoice/packing pairs and two later invoice/packing pairs visually reviewed; all six cite same PI identifier/date across three LC chains; 061-063 use goods rate 0.295/kg, while 069/073A/073B use 0.275/kg; if no revised PI or separate allocation exists, aggregate six-invoice quantity/value exceeds referenced 300,000kg/USD90,000 PI; governing later LCs and revised PI copies absent from inspected emails",
       "public_case": "cases/rwd_exim_027_redacted.json",
       "open_items": [
-        "obtain LC 086324011613 MT700 and amendments",
-        "obtain any revised PI or price amendment governing invoice 069",
-        "verify legitimate reuse of PI reference across separate LC chains",
-        "retrieve original truck receipt and final bank presentation",
+        "obtain LC 086324011613 and LC 086324011667 MT700/amendments",
+        "obtain revised PIs or price amendments governing invoices 069 and 073A/073B",
+        "reconcile all six invoice allocations against the PI register and separate LC chains",
+        "retrieve original truck receipts and final bank presentations",
         "obtain independent domain reviewer adjudication"
       ]
     }
