@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-015",
+  "source_class": "real_operational_chick_pea_bran_partial_LC_shipment_customs_clearance_packet",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2026-11",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "filename_alias": "TOGE-003-2026-27",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "packing_list",
+      "filename_alias": "TOGE-003-2026-27",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "truck_receipt",
+      "filename_alias": "TR-212714",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "documentary_credit_MT700",
+      "filename_alias": "DC-MUDDASSIR-0527",
+      "pages": 3,
+      "review": "full_native_text_review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "filename_alias": "TOGE-P-013-26-27",
+      "pages": 1,
+      "review": "visual_page_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_document_identifiers_removed": true,
+    "weights_and_currency_values_scaled_consistently": true,
+    "entities_and_transaction_identifiers_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and quantities are scaled by 0.5 and USD values by 0.1. Bag counts, rates, dates, document references and LC requirements are preserved. Public values are not source values.",
+  "documentary_credit": {
+    "alias": "DC-MUDDASSIR-0527",
+    "issue_date": "2026-11-23",
+    "expiry_date": "2027-02-21",
+    "amount_usd": 2610,
+    "quantity_mt": 30,
+    "goods_rate_usd_per_kg": 0.43,
+    "freight_rate_usd_per_kg": 0.005,
+    "total_rate_usd_per_kg": 0.435,
+    "partial_shipments_allowed": true,
+    "transshipment_allowed": true,
+    "sight_payment": true,
+    "latest_shipment_date": "2027-01-31",
+    "commodity": "Chick pea bran (animal feed grade)",
+    "HS_code": "2302.50.00",
+    "required_documents": [
+      "beneficiary signed invoice in octuplicate certifying Indian origin",
+      "original truck receipt drawn or endorsed to order of National Bank Limited, freight prepaid, notify opener",
+      "beneficiary shipment advice to Crystal Insurance with copy in each set",
+      "certificate of origin issued and signed by chamber of commerce or similar institution",
+      "packing list in triplicate",
+      "beneficiary certificate that quantity, quality, classification, description, specification and weight comply with LC",
+      "phytosanitary certificate from government/approved/competent authority with country of origin, import permit 2026-27-11098425 and free-from-soil/extraneous-material declaration",
+      "radiation test report showing Cs-137 below 50 Bq/kg",
+      "government/competent-authority health certificate for animal/poultry consumption",
+      "government/competent-authority fumigation certificate",
+      "draft marked as drawn under National Bank Limited LC 093126010527"
+    ],
+    "additional_conditions": [
+      "no third-party, short-form, blank-backed, charter-party or stale truck receipt",
+      "shipment-evidencing documents not dated before LC opening",
+      "one non-negotiable set couriered to applicant and courier receipt included",
+      "LC number on all documents",
+      "shipment advice email to opening bank",
+      "importer TIN/BIN/IRC and bank BIN/HS code/country of origin on all documents",
+      "importer name/address/TIN on at least 2% of PP bags with certificate",
+      "import permit repeated on phytosanitary certificate",
+      "truck operator approved by Indian Banks' Association",
+      "Indian export application passed by Indian Customs and invoice passed by Bangladesh Customs",
+      "country of origin on packages with certificate",
+      "FOB value and freight separately shown"
+    ],
+    "network_ack_observed": true
+  },
+  "shipment": {
+    "invoice_alias": "TOGE-003-2026-27",
+    "invoice_date": "2026-11-26",
+    "commodity": "Chick pea bran (animal feed grade)",
+    "HS_code": "2302.50.00",
+    "quantity_mt": 30,
+    "packages": 2400,
+    "package_type": "export-standard PP bags, 25 kg net each",
+    "net_weight_mt": 30,
+    "gross_weight_mt": 30.12,
+    "bag_tare_kg": 0.05,
+    "goods_value_usd": 2580,
+    "freight_usd": 30,
+    "invoice_total_usd": 2610,
+    "goods_rate_usd_per_kg": 0.43,
+    "freight_rate_usd_per_kg": 0.005,
+    "truck_receipt_alias": "TR-212714",
+    "truck_receipt_date": "2026-11-26",
+    "truck_receipt_copy_status": "NON_NEGOTIABLE_COPY",
+    "loading_location": "Basirhat, West Bengal, India",
+    "port_of_loading": "Ghojadanga, West Bengal, India",
+    "destination": "Bhomra, Bangladesh",
+    "import_permit_alias": "IP-2026-27-11098425",
+    "import_permit_date": "2026-11-22",
+    "insurance_cover_note_alias": "CICL-NB-MC-3542-11-2026",
+    "insurance_cover_note_date": "2026-11-22",
+    "LUT_alias": "LUT-AD1905260183029",
+    "LUT_date": "2026-05-26"
+  },
+  "cross_document_reconciliation": {
+    "invoice_packing_list": {
+      "package_count_match": true,
+      "package_weight_calculation": "2,400 × 25 kg = 60,000 kg net",
+      "net_weight_match": true,
+      "gross_weight_match": true,
+      "tare_calculation": "30.000 MT net + 2,400 bags × 0.05 kg transformed tare = 30.120 MT gross",
+      "goods_plus_freight_equals_invoice_total": true
+    },
+    "invoice_truck_receipt": {
+      "receipt_number_and_date_match": true,
+      "package_count_match": true,
+      "net_and_gross_weights_match": true,
+      "freight_prepaid_marking_present": true,
+      "consigned_to_order_of_issuing_bank": true,
+      "notifying_applicant_and_bank": true,
+      "receipt_copy_status": "NON_NEGOTIABLE_COPY"
+    },
+    "invoice_proforma_and_LC": {
+      "goods_rate_matches": true,
+      "freight_rate_matches": true,
+      "total_rate_matches": true,
+      "invoice_total_matches_LC_amount": true,
+      "invoice_quantity_matches_LC_quantity": true
+    },
+    "PI_reference_clarification": {
+      "PI_number": "TOGE/P/013/26-27",
+      "PI_date": "2026-11-19",
+      "commercial_invoice_number": "TOGE/003/2026-27",
+      "commercial_invoice_date": "2026-11-26",
+      "truck_receipt_reference": "As per Proforma Invoice TOGE/P/013/26-27 dated 19.11.2026",
+      "status": "NO_INVOICE_NUMBER_CONFLICT; TRUCK_RECEIPT_CITES_PROFORMA_INVOICE_NOT_COMMERCIAL_INVOICE"
+    }
+  },
+  "document_observations": {
+    "invoice": "TOGE/003/2026-27 dated 26-Nov-2026 records chick pea bran, HS 2302.50.00, 2,400 bags × 25 kg, net 60,000 kg, gross 60,240 kg, 0.10 kg/bag original tare; goods USD 25,800 at USD 0.430/kg, freight USD 300 at USD 0.005/kg, total USD 26,100. It references LC 093126010527 dated 23-Nov-2026 and PI TOGE/P/013/26-27 dated 19-Nov-2026.",
+    "packing_list": "Matches invoice on 2,400 bags, 60,000 kg net, 60,240 kg gross, 0.10 kg/bag tare, truck receipt 212714 dated 26-Nov-2026, import permit 2026-27-11098425 and insurance cover note CICL/NB/MC-3542/11/2026 dated 22-Nov-2026.",
+    "truck_receipt": "Jain Parivahan receipt 212714 dated 26-Nov-2026 is marked NON-NEGOTIABLE COPY and FREIGHT PREPAID, consigned to the order of National Bank Limited, Imanganj Branch, and notifies Muddassir and the bank. It references the PI TOGE/P/013/26-27 dated 19-Nov-2026, not the later commercial invoice number; this is a PI reference, not an invoice mismatch.",
+    "documentary_credit": "SWIFT MT700 for LC 093126010527 dated 23-Nov-2026, National Bank Limited, amount USD 26,100, quantity 60,000 kg, chick pea bran at USD 0.430/kg plus USD 0.005/kg freight, expiry 21-Feb-2027, latest shipment 31-Jan-2027. Network ACK observed.",
+    "proforma_invoice": "TOGE/P/013/26-27 dated 19-Nov-2026 covers 60,000 kg at USD 0.430/kg plus USD 0.005/kg freight, total USD 26,100, matching LC and commercial invoice.",
+    "scope": "The 26-Nov-2026 email explicitly describes the attachments as documents for customs clearance. The inspected set includes invoice, packing list, truck receipt, LC and PI. The LC-required original truck receipt, CoO, insurance shipment advice, phytosanitary, radiation, health and fumigation certificates, beneficiary quantity/quality certificate, courier receipt, customs-passed export/import records, truck-operator approval and package-marking certificates are not in this email packet. This does not establish that they are absent from the wider transaction."
+  },
+  "findings": [
+    {
+      "id": "F-1501",
+      "severity": "medium",
+      "category": "truck_receipt_presentation",
+      "status": "copy_observed_original_required",
+      "claim": "The attached truck receipt is marked NON-NEGOTIABLE COPY, while LC 093126010527 expressly requires the original truck receipt drawn or endorsed to National Bank Limited.",
+      "action": "LOCATE_AND_VERIFY_ORIGINAL_TRUCK_RECEIPT"
+    },
+    {
+      "id": "F-1502",
+      "severity": "medium",
+      "category": "LC_document_coverage",
+      "status": "customs_clearance_packet_only",
+      "claim": "The inspected customs-clearance packet does not include the LC-required CoO, insurance shipment advice, phytosanitary, radiation, health and fumigation certificates, beneficiary quantity/quality certificate, courier receipt, customs-passed export/import records, truck-operator approval or package-marking certificates.",
+      "action": "MATCH_FINAL_NEGOTIATION_PRESENTATION_AGAINST_ALL_MT700_CLAUSES"
+    },
+    {
+      "id": "F-1503",
+      "severity": "informational",
+      "category": "document_reference_resolution",
+      "status": "PI_reference_not_invoice_conflict",
+      "claim": "Truck receipt 212714 refers to PI TOGE/P/013/26-27 dated 19-Nov-2026, while commercial invoice is TOGE/003/2026-27 dated 26-Nov-2026. The truck receipt says 'as per proforma invoice'; these are different document types and the reference is consistent.",
+      "action": "RETAIN_DOCUMENT_TYPE_AWARE_REFERENCE_LINK"
+    }
+  ],
+  "checks": {
+    "invoice_packing_list_quantity_weights_and_arithmetic": "PASS",
+    "invoice_truck_receipt_identity_and_weights": "PASS_COPY_ONLY",
+    "invoice_proforma_and_LC_rates_amount_and_quantity": "PASS",
+    "truck_receipt_PI_reference": "PASS_DOCUMENT_TYPE_AWARE",
+    "original_truck_receipt": "NOT_OBSERVED_IN_THIS_PACKET",
+    "full_LC_negotiation_set": "NOT_OBSERVED_IN_THIS_CUSTOMS_CLEARANCE_PACKET",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "obtain original truck receipt",
+      "obtain CoO and verify issuer",
+      "obtain insurance shipment advice and courier evidence",
+      "obtain competent-authority phytosanitary, radiation, health and fumigation certificates",
+      "obtain beneficiary compliance certificates and customs/transport/package-marking evidence"
+    ]
+  }
+}
