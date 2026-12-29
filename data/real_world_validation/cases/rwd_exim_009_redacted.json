@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-009",
+  "source_class": "real_operational_wheat_import_two_invoice_DC_series",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2021-11",
+  "source_documents": [
+    {
+      "kind": "invoice_155C_with_packing_list",
+      "format": "pdf",
+      "pages": 3,
+      "review": "visual_page_review_of_invoice_endorsement_and_packing_list"
+    },
+    {
+      "kind": "invoice_155C_export_checklist",
+      "format": "pdf",
+      "pages": 1,
+      "review": "first_page_of_two_page_checklist_only"
+    },
+    {
+      "kind": "invoice_155D_with_packing_list",
+      "format": "pdf",
+      "pages": 3,
+      "review": "visual_page_review_of_invoice_endorsement_and_packing_list"
+    },
+    {
+      "kind": "invoice_155D_export_checklist",
+      "format": "pdf",
+      "pages": 1,
+      "review": "first_page_of_two_page_checklist_only"
+    },
+    {
+      "kind": "RODTEP_pending_list_email",
+      "format": "email_body",
+      "review": "full_body_review; dated_20-Dec-2021"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_document_identifiers_removed": true,
+    "weights_and_currency_values_scaled_consistently": true,
+    "entities_and_transaction_identifiers_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Shipment weights are scaled by 0.5 and currency values by 0.1. Package counts, invoice references, shipping-bill relationships and status timing are preserved. Public values are not source values.",
+  "documentary_credit": {
+    "alias": "DC-RAHMAT-0781",
+    "reference_visible_on_both_invoices": true,
+    "issue_relative_day": 0,
+    "issue_date": "2021-11-08",
+    "issuing_bank": "Bangladesh_bank_A",
+    "applicant": "Bangladesh_buyer_B",
+    "credit_document_attached": false,
+    "total_quantity_and_amount": "NOT_AVAILABLE_FROM_INSPECTED_PACKET"
+  },
+  "shipments": [
+    {
+      "invoice_alias": "155C",
+      "invoice_date_relative_day": 2,
+      "commodity": "Indian milling wheat",
+      "hs_codes_printed": [
+        "1001.19.90 (Bangladesh)",
+        "1001.99.10 (India)"
+      ],
+      "dc_alias": "DC-RAHMAT-0781",
+      "net_mt": 105.15,
+      "gross_mt": 105.357,
+      "packages": 4145,
+      "goods_value_usd": 6687.54,
+      "freight_usd": 42.06,
+      "invoice_total_usd": 6729.6,
+      "shipping_bill_alias": "SB-5985400",
+      "shipping_bill_date_relative_day": 6,
+      "export_checklist_page_observed": "1_of_2",
+      "export_checklist_package_rows_observed": [
+        720,
+        480
+      ],
+      "export_checklist_total_package_count_observed": 1200,
+      "export_checklist_complete_package_total": "NOT_AVAILABLE; PAGE_2_NOT_ATTACHED",
+      "RODTEP_status_as_of_2021_12_20": "PENDING_WITH_CUSTOMS",
+      "RODTEP_fob_usd": 6687.54,
+      "RODTEP_amount_inr": 4938.7
+    },
+    {
+      "invoice_alias": "155D",
+      "invoice_date_relative_day": 2,
+      "commodity": "Indian milling wheat",
+      "hs_codes_printed": [
+        "1001.19.90 (Bangladesh)",
+        "1001.99.10 (India)"
+      ],
+      "dc_alias": "DC-RAHMAT-0781",
+      "net_mt": 71.845,
+      "gross_mt": 71.9905,
+      "packages": 2910,
+      "goods_value_usd": 4569.342,
+      "freight_usd": 28.738,
+      "invoice_total_usd": 4598.08,
+      "shipping_bill_alias": "SB-5985424",
+      "shipping_bill_date_relative_day": 6,
+      "export_checklist_page_observed": "1_of_2",
+      "export_checklist_package_rows_observed": [
+        680,
+        650
+      ],
+      "export_checklist_total_package_count_observed": 1330,
+      "export_checklist_complete_package_total": "NOT_AVAILABLE; PAGE_2_NOT_ATTACHED",
+      "RODTEP_status_as_of_2021_12_20": "PENDING_WITH_CUSTOMS",
+      "RODTEP_fob_usd": 4569.342,
+      "RODTEP_amount_inr": 3374.5
+    }
+  ],
+  "cross_invoice_reconciliation": {
+    "total_net_mt": 176.995,
+    "total_gross_mt": 177.3475,
+    "total_packages": 7055,
+    "total_invoice_value_usd": 11327.68,
+    "invoice_amount_arithmetic": "6,729.60 + 4,598.08 = 11,327.68 transformed USD",
+    "total_DC_limit": "NOT_AVAILABLE; original credit not attached",
+    "aggregate_credit_utilization": "NOT_DETERMINED"
+  },
+  "document_observations": {
+    "invoice_155C": {
+      "net_mt_original": 210.3,
+      "gross_mt_original": 210.714,
+      "packages": 4145,
+      "goods_value_usd_original": 66875.4,
+      "freight_usd_original": 420.6,
+      "total_usd_original": 67296,
+      "packing_list_matches_invoice": true,
+      "export_checklist_page_count_present": 1,
+      "export_checklist_pages_expected": 2
+    },
+    "invoice_155D": {
+      "net_mt_original": 143.69,
+      "gross_mt_original": 143.981,
+      "packages": 2910,
+      "goods_value_usd_original": 45693.42,
+      "freight_usd_original": 287.38,
+      "total_usd_original": 45980.8,
+      "packing_list_matches_invoice": true,
+      "export_checklist_page_count_present": 1,
+      "export_checklist_pages_expected": 2
+    },
+    "RODTEP_pending_list": {
+      "email_date": "2021-12-20",
+      "invoice_155C_shipping_bill": "SB-5985400",
+      "invoice_155D_shipping_bill": "SB-5985424",
+      "both_statuses": "Pending With Customs",
+      "classification": "DATED_STATUS_SNAPSHOT_NOT_CURRENT_STATUS"
+    },
+    "customs_and_credit_coverage": {
+      "full_export_checklist_for_155C": "NOT_OBSERVED",
+      "full_export_checklist_for_155D": "NOT_OBSERVED",
+      "original_DC_0905201010781": "NOT_OBSERVED",
+      "later_EGM_and_RODTEP_credit_evidence": "NOT_OBSERVED",
+      "Indian_import_Bill_of_Entry": "NOT_OBSERVED_IN_THIS_PACKET"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-901",
+      "severity": "medium",
+      "category": "incomplete_customs_export_checklists",
+      "status": "partial_pages_only",
+      "claim": "The attached export checklists for invoices 155C and 155D are each page 1 of 2; the remaining vehicle/package rows are not present in the inspected PDFs.",
+      "action": "LOCATE_MISSING_CHECKLIST_PAGE_2_FOR_BOTH_SHIPMENTS"
+    },
+    {
+      "id": "F-902",
+      "severity": "medium",
+      "category": "documentary_credit_completeness",
+      "status": "not_observed",
+      "claim": "Both invoices cite DC 0905201010781 dated 08-Nov-2021, but the bank-issued credit and amendments were not attached.",
+      "action": "LOCATE_ORIGINAL_CREDIT_AND_AMENDMENTS"
+    },
+    {
+      "id": "F-903",
+      "severity": "informational",
+      "category": "RODTEP_status_snapshot",
+      "status": "dated_pending_snapshot",
+      "claim": "The 20-Dec-2021 RODTEP pending list marks both invoices 155C and 155D as Pending With Customs.",
+      "action": "RECONCILE_WITH_LATER_EGM_AND_RODTEP_CREDIT_RECORDS",
+      "caveat": "This is a historical status snapshot only."
+    }
+  ],
+  "checks": {
+    "invoice_155C_goods_plus_freight": "PASS",
+    "invoice_155D_goods_plus_freight": "PASS",
+    "packing_list_to_invoice": "PASS",
+    "export_checklist_completeness": "FAIL_MISSING_PAGE_2_FOR_BOTH",
+    "documentary_credit_limit": "NOT_AVAILABLE",
+    "RODTEP_status": "PENDING_WITH_CUSTOMS_AS_OF_2021_12_20",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "obtain page 2 of the two export checklists and reconcile all vehicles/packages",
+      "obtain bank-issued DC 0905201010781 and amendments",
+      "locate later EGM and RODTEP credit evidence",
+      "locate Indian import Bills of Entry and out-of-charge records"
+    ]
+  }
+}
