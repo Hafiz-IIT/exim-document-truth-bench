@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-038",
+  "source_class": "real_operational_2024_two_partial_shipment_exact_lc_pi_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-06-03_to_2024-06-06",
+  "source_documents": [
+    {
+      "kind": "invoice_025_email_packet",
+      "alias": "INV-NU-025",
+      "date": "2024-06-05",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_026_email_packet",
+      "alias": "INV-NU-026",
+      "date": "2024-06-06",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700_ACK",
+      "alias": "LC-NU-0232",
+      "date": "2024-06-03",
+      "review": "native_text_extraction_from_pdf"
+    },
+    {
+      "kind": "signed_proforma_invoice",
+      "alias": "PI-NU-023",
+      "date": "2023-10-12",
+      "review": "page_image_visually_reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD totals are scaled by 0.1; dates, rates and invoice numbers are preserved; parties and LC/PI identifiers are pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-NU-0232",
+    "issue_date": "2024-06-03",
+    "network_status": "bank SWIFT ACK",
+    "amount_usd": 50250,
+    "quantity_kg": 150000,
+    "goods_rate_usd_per_kg": 0.33,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.335,
+    "partial_shipments_allowed": true,
+    "latest_shipment": "2024-08-11",
+    "expiry": "2024-08-31",
+    "pi_alias": "PI-NU-023",
+    "pi_date": "2023-10-12",
+    "pi_quantity_kg": 150000,
+    "pi_goods_value_usd": 49500,
+    "pi_freight_usd": 750,
+    "pi_total_usd": 50250
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-NU-025",
+      "invoice_number": "MEC/025/2024-25",
+      "date": "2024-06-05",
+      "quantity_kg": 74999,
+      "value_usd": 25124.67
+    },
+    {
+      "invoice_alias": "INV-NU-026",
+      "invoice_number": "MEC/026/2024-25",
+      "date": "2024-06-06",
+      "quantity_kg": 74999,
+      "value_usd": 25124.67
+    }
+  ],
+  "aggregate_quantity_kg": 149998,
+  "aggregate_value_usd": 50249.34,
+  "remaining_quantity_kg": 2,
+  "remaining_value_usd": 0.66,
+  "reconciliation": {
+    "quantity": "74,999 + 74,999 = 149,998 kg against 150,000 kg LC/PI; residual 2 kg.",
+    "value": "USD 25,124.67 + USD 25,124.67 = USD 50,249.34 against USD 50,250; residual USD 0.66.",
+    "pricing": "Each invoice value equals quantity × USD 0.335/kg (USD 0.330 goods + USD 0.005 freight), rounded to cents."
+  },
+  "findings": [
+    {
+      "id": "F-3801",
+      "severity": "informational",
+      "category": "near_exact_lc_pi_partial_shipment_reconciliation",
+      "status": "reconciled_with_2kg_and_0_66_usd_residual",
+      "claim": "The two distinct invoice records total 149,998 kg and USD 50,249.34 against the bank-ACKed 150,000 kg/USD 50,250 LC and PI, leaving 2 kg and USD 0.66 unutilized. Each invoice value reconciles to the LC unit rate.",
+      "action": "RETAIN_AS_A_POSITIVE_NEAR_EXACT_CREDIT_UTILIZATION_CONTROL"
+    },
+    {
+      "id": "F-3802",
+      "severity": "informational",
+      "category": "unit_price_and_freight_split",
+      "status": "reconciled",
+      "claim": "The LC separates USD 0.330/kg goods from USD 0.005/kg freight; both invoices' combined amount equals USD 0.335/kg times the shipment quantity.",
+      "action": "PRESERVE_GOODS_VS_FREIGHT_SPLIT_IN_EXTRACTION_AND_RECONCILIATION"
+    }
+  ],
+  "scope": "The review covers two invoice email packets, a bank-ACKed MT700 for 150,000 kg/USD 50,250 and the scanned PI dated 12-Oct-2023. Exact LC-number search returned these two invoice threads in the inspected date range. The two shipments reconcile to within 2 kg and USD 0.66 of the credit/PI totals. No final bank negotiation or destination customs release evidence is asserted.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
