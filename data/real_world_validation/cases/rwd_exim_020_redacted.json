@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-020",
+  "source_class": "real_operational_2022_wheat_bran_invoice_shipping_bill_cross_validation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2022-12",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "alias": "GTE-074-2022-23",
+      "date": "2022-12-27",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "shipping_bill_LEO",
+      "alias": "SB-6478820",
+      "date": "2022-12-27",
+      "review": "native_text_and_visual_page_review"
+    },
+    {
+      "kind": "transport_receipt_reference",
+      "alias": "TR-218517",
+      "date": "2022-12-27",
+      "review": "invoice_visual_page_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_document_identifiers_removed": true,
+    "weights_and_currency_values_scaled_consistently": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD amounts scaled by 0.5 and 0.1; implied unit rates scaled by 0.2. Bag counts, dates and cross-document identity retained.",
+  "shipment": {
+    "invoice_alias": "GTE-074-2022-23",
+    "invoice_date": "2022-12-27",
+    "commodity": "Wheat bran",
+    "hs_code": "2302.30.00",
+    "packages": 1918,
+    "bag_net_kg": 18.5,
+    "net_weight_mt": 35.483,
+    "gross_weight_mt": 35.6748,
+    "bag_tare_kg": 0.1,
+    "goods_rate_usd_per_mt": 61.2,
+    "freight_rate_usd_per_mt": 0.8,
+    "goods_value_usd": 2171.56,
+    "freight_usd": 28.386,
+    "invoice_total_usd": 2199.946,
+    "truck_receipt_alias": "TR-218517",
+    "truck_receipt_date": "2022-12-27",
+    "shipping_bill_alias": "SB-6478820",
+    "shipping_bill_date": "2022-12-27",
+    "shipping_bill_packages": 1918,
+    "shipping_bill_gross_weight_mt": 35.6748,
+    "export_authorization_alias": "EA-0151002473",
+    "export_authorization_date": "2021-12-20",
+    "export_authorization_valid_to": "2023-12-20"
+  },
+  "reconciliations": {
+    "invoice_arithmetic": {
+      "package_net": "1,918 × 18.5 kg = 35,483 kg",
+      "gross": "35,483 kg + 1,918 × 0.1 kg = 35,674.8 kg",
+      "goods_plus_freight": "USD 2,171.56 + USD 28.386 = USD 2,199.946",
+      "status": "PASS"
+    },
+    "invoice_shipping_bill": {
+      "invoice_and_shipping_bill_number": "Invoice GTE/074/2022-23; shipping bill 6478820",
+      "date_match": true,
+      "package_count_match": true,
+      "gross_weight_match": true,
+      "net_weight_shipping_bill_observed": false,
+      "status": "PARTIAL_MATCH"
+    },
+    "invoice_truck_receipt": {
+      "receipt_number_and_date_match": true,
+      "status": "invoice references receipt 218517; standalone receipt not included in this retrieved email packet"
+    },
+    "export_authorization": {
+      "valid_on_invoice_date": true,
+      "status": "invoice printed authorization 0151002473 valid through 20-Dec-2023; underlying licence and usage ledger not independently retrieved"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-2001",
+      "severity": "informational",
+      "category": "customs_shipping_bill_cross_validation",
+      "status": "package_and_gross_weight_match",
+      "claim": "Invoice and LEO shipping bill 6478820 dated 27-Dec-2022 agree on 1,918 packages and 71,349.6 kg gross weight.",
+      "action": "RETAIN_AS_CROSS_SOURCE_MATCH"
+    },
+    {
+      "id": "F-2002",
+      "severity": "medium",
+      "category": "missing_standalone_transport_receipt",
+      "status": "reference_only",
+      "claim": "Invoice identifies truck receipt 218517 dated 27-Dec-2022, but the targeted email supplied only invoice and LEO PDF; standalone receipt was not in this packet.",
+      "action": "LOCATE_STANDALONE_TRUCK_RECEIPT"
+    },
+    {
+      "id": "F-2003",
+      "severity": "medium",
+      "category": "authorization_evidence_scope",
+      "status": "printed_reference_only",
+      "claim": "Invoice prints export authorization 0151002473 valid through 20-Dec-2023; underlying licence and cumulative usage ledger were not in this email packet.",
+      "action": "VERIFY_AGAINST_ORIGINAL_DGFT_AUTHORIZATION_AND_LEDGER"
+    }
+  ],
+  "scope": "The 28-Dec-2022 email INV-074 contains LEO INV-074.pdf and INV-074.pdf. Invoice visual review and LEO native text support package count and gross-weight agreement. No standalone truck receipt, LC, PI or underlying DGFT authorization was attached to this message.",
+  "checks": {
+    "invoice_internal_arithmetic": "PASS",
+    "invoice_vs_LEO_packages_and_gross": "PASS",
+    "truck_receipt": "REFERENCE_ONLY_NOT_ATTACHED",
+    "export_authorization": "PRINTED_REFERENCE_ONLY",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_cross_source_validation_case",
+    "adjudication_required": [
+      "obtain standalone truck receipt",
+      "obtain MT700/PI and full documentary set",
+      "verify export authorization against original licence and usage ledger"
+    ]
+  }
+}
