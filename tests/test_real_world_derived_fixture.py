@@ -50,7 +50,7 @@ class RealWorldDerivedFixtureTests(unittest.TestCase):
             places=6,
         )
         self.assertAlmostEqual(
-            auth["authorized_quantity_mt"] - auth["cumulative_used_after_two_shipments_mt"],
+            auth["authorized_quantity_mt"] - auth["cumulative_used_mt"],
             auth["balance_mt"],
             places=6,
         )
