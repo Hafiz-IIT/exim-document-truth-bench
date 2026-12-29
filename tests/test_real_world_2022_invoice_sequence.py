@@ -20,9 +20,14 @@ class RealWorld2022AuthorizationSequenceTests(unittest.TestCase):
             seq["064"]["reported_used_mt"] - a["invoice_063_reported_used_mt"],
             self.case["shipment_063"]["net_kg"] / 1000,
         )
+        ledger = a["ledger_analysis"]
         self.assertAlmostEqual(
-            seq["066"]["reported_used_mt"] - seq["065"]["reported_used_mt"],
-            seq["066"]["net_mt"],
+            seq["066"]["reported_used_mt"],
+            ledger["after_invoice_065_expected_used_mt"],
+        )
+        self.assertAlmostEqual(
+            seq["066"]["reported_used_mt"] - seq["064"]["reported_used_mt"],
+            seq["065"]["net_mt"],
         )
         self.assertAlmostEqual(
             seq["067"]["reported_used_mt"] - seq["066"]["reported_used_mt"],
