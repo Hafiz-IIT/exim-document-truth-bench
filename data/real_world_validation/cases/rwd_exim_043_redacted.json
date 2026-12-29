@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-043",
+  "source_class": "real_operational_2024_lc_three_partial_wheat_bran_shipments_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-07-09_to_2024-07-27",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-OMICRON-1194",
+      "date": "2024-07-09",
+      "review": "PDF text extraction and field-level LC terms review"
+    },
+    {
+      "kind": "signed_proforma_invoice",
+      "alias": "PI-OMICRON-009-24-25",
+      "date": "2024-05-12",
+      "review": "page image visually reviewed"
+    },
+    {
+      "kind": "invoice_039_email_packet",
+      "alias": "INV-OMICRON-039",
+      "date": "2024-07-16",
+      "review": "full email body and attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_040_email_packet",
+      "alias": "INV-OMICRON-040",
+      "date": "2024-07-17",
+      "review": "full email body and attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_044_fresh_email_packet",
+      "alias": "INV-OMICRON-044",
+      "date": "2024-07-27",
+      "review": "full email body and attachment manifest reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD totals scaled by 0.1; dates, rates, invoice numbers and credit terms preserved; parties and LC identifiers pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-OMICRON-1194",
+    "issue_date": "2024-07-09",
+    "network_status": "bank-issued MT700 PDF in packet",
+    "amount_usd": 99300,
+    "quantity_kg": 300000,
+    "goods_rate_usd_per_kg": 0.326,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.331,
+    "partial_shipments_allowed": true,
+    "latest_shipment": "2024-09-15",
+    "pi_alias": "PI-OMICRON-009-24-25",
+    "pi_date": "2024-05-12",
+    "pi_quantity_kg": 300000,
+    "pi_goods_value_usd": 97800,
+    "pi_freight_usd": 1500,
+    "pi_total_usd": 99300
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-OMICRON-039",
+      "date": "2024-07-16",
+      "quantity_kg": 61945,
+      "value_usd": 20441.85
+    },
+    {
+      "invoice_alias": "INV-OMICRON-040",
+      "date": "2024-07-17",
+      "quantity_kg": 75000,
+      "value_usd": 24750
+    },
+    {
+      "invoice_alias": "INV-OMICRON-044",
+      "date": "2024-07-27",
+      "quantity_kg": 100078,
+      "value_usd": 33125.82,
+      "version_note": "email explicitly says ignore previous invoice 042 email; only 044 packet counted"
+    }
+  ],
+  "aggregate_quantity_kg": 237023,
+  "aggregate_value_usd": 78317.67,
+  "remaining_quantity_kg": 62977,
+  "remaining_value_usd": 20982.33,
+  "reconciliation": {
+    "quantity": "61,945 + 75,000 + 100,078 = 237,023 kg against 300,000 kg LC/PI; 62,977 kg remains.",
+    "value": "USD 20,441.85 + USD 24,750 + USD 33,125.82 = USD 78,317.67 against USD 99,300; USD 20,982.33 remains.",
+    "pricing": "All three invoice values reconcile at USD 0.326/kg FCA goods plus USD 0.005/kg freight."
+  },
+  "findings": [
+    {
+      "id": "F-4301",
+      "severity": "informational",
+      "category": "lc_pi_cumulative_partial_shipment_reconciliation",
+      "status": "reconciled_with_remaining_balance",
+      "claim": "Three invoice records total 237,023 kg/USD 78,317.67 against the bank-issued LC and PI for 300,000 kg/USD 99,300, leaving 62,977 kg/USD 20,982.33. All invoice values match the stated LC/PI goods and freight rates.",
+      "action": "RETAIN_AS_POSITIVE_CUMULATIVE_LC_UTILIZATION_CONTROL"
+    },
+    {
+      "id": "F-4302",
+      "severity": "medium",
+      "category": "email_supersession_and_invoice_numbering",
+      "status": "invoice044_email_explicitly_supersedes_invoice042_packet",
+      "claim": "The 27-Jul invoice 044 email explicitly instructs the recipient to ignore the previous invoice 042 email. Invoice 044 is counted once, with the supersession relationship retained; the older 042 packet must not be added to the same drawing without confirming its final status.",
+      "action": "KEEP_SUPERSEDED_PACKET_LINK_AND_VERIFY_FINAL_PRESENTATION_SET"
+    }
+  ],
+  "scope": "Reviewed bank-issued MT700, signed PI, and customs email packets for invoices 039, 040 and fresh 044. LC terms specify 300,000 kg/USD 99,300, goods USD 0.326/kg and freight USD 0.005/kg, partial shipments allowed. Three invoice values reconcile and leave unused credit. Invoice 044 email explicitly supersedes an earlier invoice 042 mail. This is document-level cumulative reconciliation, not proof of bank negotiation or customs release.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
