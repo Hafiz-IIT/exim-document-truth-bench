@@ -423,11 +423,27 @@
         "obtain original truck receipt",
         "obtain LC MT700 and final negotiation presentation"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-020",
+      "period": "2022-12",
+      "document_count": 2,
+      "document_types": [
+        "commercial_invoice",
+        "shipping_bill_LEO"
+      ],
+      "status": "invoice arithmetic reconciles; LEO shipping bill 6478820 matches invoice on 1,918 packages and 71,349.6 kg gross; truck receipt only referenced, not attached",
+      "public_case": "cases/rwd_exim_020_redacted.json",
+      "open_items": [
+        "obtain standalone truck receipt 218517",
+        "obtain LC and PI",
+        "verify DGFT authorization against original licence and usage ledger"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 19,
-    "public_case_tests_added": 19,
+    "public_cases_created": 20,
+    "public_case_tests_added": 20,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -441,5 +457,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Nineteen source-derived cases registered. The 2021 packet demonstrates a real cross-document CoO mismatch. Mailbox-wide review remains incomplete; cases are provisional, not gold labels."
+  "status_note": "Twenty source-derived cases registered, including 2021 certificate mismatch, 2022 invoice-to-LEO match, 2024 spreadsheet template integrity and 2025/2026 LC packet reconciliation. All are provisional; mailbox-wide extraction and gold-label adjudication remain incomplete."
 }
