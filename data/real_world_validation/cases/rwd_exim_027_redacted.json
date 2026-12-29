@@ -133,9 +133,9 @@
         "invoice_alias": "INV-GAMMA-061",
         "date": "2024-08-27",
         "bags": 1866,
-        "bag_net_kg": 37,
-        "quantity_kg": 69042,
-        "invoice_value_usd": 20712.6,
+        "bag_net_kg": 3.7,
+        "quantity_kg": 6904.2,
+        "invoice_value_usd": 2071.26,
         "goods_rate_usd_per_kg": 0.295,
         "freight_rate_usd_per_kg": 0.005,
         "truck_receipt_alias": "RECEIPT-GAMMA-223705"
@@ -144,9 +144,9 @@
         "invoice_alias": "INV-GAMMA-062",
         "date": "2024-08-29",
         "bags": 1500,
-        "bag_net_kg": 50,
-        "quantity_kg": 75000,
-        "invoice_value_usd": 22500,
+        "bag_net_kg": 5,
+        "quantity_kg": 7500,
+        "invoice_value_usd": 2250,
         "goods_rate_usd_per_kg": 0.295,
         "freight_rate_usd_per_kg": 0.005,
         "truck_receipt_alias": "RECEIPT-GAMMA-223706"
@@ -155,9 +155,9 @@
         "invoice_alias": "INV-GAMMA-063",
         "date": "2024-09-05",
         "bags": 1500,
-        "bag_net_kg": 50,
-        "quantity_kg": 75000,
-        "invoice_value_usd": 22500,
+        "bag_net_kg": 5,
+        "quantity_kg": 7500,
+        "invoice_value_usd": 2250,
         "goods_rate_usd_per_kg": 0.295,
         "freight_rate_usd_per_kg": 0.005,
         "truck_receipt_alias": "RECEIPT-GAMMA-223708"
@@ -165,7 +165,12 @@
     ],
     "prior_shipments_total_quantity_kg": 21904.2,
     "prior_shipments_total_invoice_value_usd": 6571.26,
-    "remaining_pi_quantity_after_prior_shipments_kg": 8095.8
+    "remaining_pi_quantity_after_prior_shipments_kg": 8095.8,
+    "all_linked_invoice_quantity_kg": 21904.2,
+    "all_linked_invoice_value_usd": 6571.26,
+    "quantity_overrun_kg": -8095.8,
+    "value_overrun_usd": -2428.74,
+    "conditional_overrun_note": "If all six invoice records (061, 062, 063, 069, 073A and 073B) are governed by the same unrevised 30,000 kg / USD 9,000 transformed PI, their aggregate quantities total 41,901.6 transformed kg and invoice values total USD 12,170.532 transformed, exceeding the PI by 11,901.6 transformed kg and USD 3,170.532 transformed. This is a conditional reference-ledger discrepancy; revised PIs or amendments were not present in the inspected email packets."
   },
   "reconciliations": {
     "invoice_packing": {
@@ -181,8 +186,10 @@
       "rate_conflict": "The PI and prior LC specify transformed goods rate USD 0.295/kg plus freight USD 0.005/kg. Invoice 069 displays goods rate USD 0.275/kg plus freight USD 0.005/kg.",
       "difference": "For the transformed 4,998.7 kg quantity, the PI goods-rate difference is USD 99.974 transformed (USD 999.74 at source scale).",
       "prior_lc_vs_invoice_lc": "The PI is attached to prior LC-DELTA-0305 for USD 9,000 transformed (USD 90,000 source scale); invoice 069 refers to a different LC-EPSILON-1613 for USD 5,600 transformed (USD 56,000 source scale). The latter LC and any revised PI/amendment are not attached to the invoice-069 email.",
-      "status": "SAME_PI_REFERENCE_ACROSS_DIFFERENT_LC_CHAINS; GOODS_RATE_CONFLICT_UNRESOLVED_PENDING_REVISED_PI_OR_AMENDMENT",
-      "prior_chain": "The three prior invoice and packing-list pairs were visually reviewed. They all cite the same PI and LC chain, show the same USD 0.295/kg goods rate plus USD 0.005/kg freight, and reconcile to 69,042 kg / USD 20,712.60; 75,000 kg / USD 22,500; and 75,000 kg / USD 22,500 respectively. Combined use is 219,042 kg and USD 65,712.60 of the 300,000 kg / USD 90,000 PI/LC."
+      "status": "SAME_PI_REFERENCE_ACROSS_MULTIPLE_LC_CHAINS; GOODS_RATE_CONFLICT_AND_CONDITIONAL_CUMULATIVE_PI_OVERRUN_UNRESOLVED",
+      "prior_chain": "The three prior invoice and packing-list pairs were visually reviewed. They all cite the same PI and LC chain, show the same USD 0.295/kg goods rate plus USD 0.005/kg freight, and reconcile to 6,904.2 transformed kg / USD 2,071.26; 7,500 transformed kg / USD 2,250; and 7,500 transformed kg / USD 2,250 respectively. Combined use is 21,904.2 transformed kg and USD 6,571.26 of the 30,000 transformed kg / USD 9,000 PI/LC.",
+      "additional_linked_shipments": "Invoices 073A and 073B dated 16-Oct-2024, under a separate LC reference, were visually reviewed with their two packing lists. They use the same PI reference/date and show goods rate USD 0.275/kg plus freight USD 0.005/kg. Their quantities are 7,100 transformed kg and 7,898.7 transformed kg; values are USD 1,988 and USD 2,211.636 transformed. The email lists only those four invoice/packing attachments; LC and PI copies are not attached.",
+      "conditional_overrun": "Across invoices 061, 062, 063, 069, 073A and 073B, total transformed quantity is 41,901.6 kg and total transformed invoice value is USD 12,170.532. Against the referenced PI's transformed 30,000 kg and USD 9,000, conditional overrun is 11,901.6 transformed kg and USD 3,170.532 if no revised PI or separate allocation exists. The same PI reference is printed across multiple LC chains; the original/revised PI and complete contract ledger are not available to resolve it."
     },
     "email_attachment_manifest": {
       "email_body_lists": [
@@ -241,9 +248,17 @@
       "status": "copy_only_observed",
       "claim": "The attached truck receipt is marked NON-NEGOTIABLE COPY. The LC governing invoice 069 was not attached, so its required receipt form cannot be assessed from this packet.",
       "action": "RETRIEVE_INVOICE_069_LC_AND_FINAL_BANK_PRESENTATION_SET"
+    },
+    {
+      "id": "F-2704",
+      "severity": "high",
+      "category": "proforma_cumulative_quantity_and_value",
+      "status": "conditional_overrun_if_same_PI_governs_all_linked_invoices",
+      "claim": "Six invoice records (061, 062, 063, 069, 073A and 073B) cite the same PI identifier/date. Their visually reviewed quantities sum to 41,901.6 transformed kg and invoice values to USD 12,170.532 transformed, exceeding the retrieved PI's 30,000 transformed kg and USD 9,000 by 11,901.6 transformed kg and USD 3,170.532 if that unrevised PI governs all shipments. The 069 and 073A/B packets refer to separate LCs and no revised PI/extension is attached.",
+      "action": "OBTAIN_ALL_REVISED_PROFORMA_INVOICES_AND_AMENDMENTS; RECONCILE_THE_PI_REGISTER_AND_ALLOCATION_ACROSS_ALL_LINKED_LCS"
     }
   ],
-  "scope": "Invoice 069, its packing list and truck receipt were visually reviewed, as were the same-PI prior documentary credit, PI and the three earlier invoice/packing-list pairs 061, 062 and 063. The prior documents consistently use the PI goods rate USD 0.295/kg plus freight USD 0.005/kg. Invoice 069 cites that same PI identifier/date but displays USD 0.275/kg plus freight USD 0.005/kg and a different LC number. The invoice-069 email body lists an LC copy and PI but only invoice, packing list and truck receipt attachments were retrieved. The invoice-069 LC and any revised PI/amendment remain unavailable. This confirms a cross-document reference/rate conflict and message-level attachment mismatch, not fraud or final bank discrepancy.",
+  "scope": "Invoice 069, its packing list and truck receipt were visually reviewed, as were the same-PI prior documentary credit, PI and three earlier invoice/packing-list pairs 061, 062 and 063. Two further invoices 073A and 073B and their packing lists were also visually reviewed. All six invoice records cite the same PI identifier/date. The 061–063 chain uses the PI goods rate USD 0.295/kg plus freight USD 0.005/kg; invoices 069, 073A and 073B show USD 0.275/kg plus freight USD 0.005/kg and cite different LC references. The aggregate transformed quantity/value of all six records exceeds the retrieved PI's 30,000 transformed kg/USD 9,000 if no revised PI or separate allocation exists. The 069 and 073A/B emails do not attach the governing LCs or revised PI. This is a conditional PI allocation/versioning anomaly, not proof of over-shipment, fraud or a final bank discrepancy.",
   "checks": {
     "invoice_packing_bag_weight_match": "PASS",
     "invoice_total_arithmetic": "PASS_AT_UNROUNDED_TOTAL",
@@ -252,7 +267,10 @@
     "invoice_069_LC_available": "NOT_OBSERVED_IN_THIS_MESSAGE_OR_EXACT_NUMBER_SEARCH",
     "revised_PI_or_amendment": "NOT_OBSERVED_IN_RETRIEVED_PACKET",
     "email_body_vs_attachments": "FAIL_TWO_LISTED_DOCUMENTS_NOT_ATTACHED",
-    "overall_documentary_compliance": "NOT_DETERMINED"
+    "overall_documentary_compliance": "NOT_DETERMINED",
+    "prior_invoice_073A_073B_arithmetic": "PASS_VISUAL_INVOICE_PACKING_REVIEW",
+    "conditional_PI_quantity_overrun": "11901.6_TRANSFORMED_KG_IF_SAME_UNREVISED_PI_GOVERNS_ALL_SIX_INVOICES",
+    "conditional_PI_value_overrun": "USD_3170.532_TRANSFORMED_IF_SAME_UNREVISED_PI_GOVERNS_ALL_SIX_INVOICES"
   },
   "label": {
     "gold_label": false,
@@ -262,7 +280,8 @@
       "obtain any revised PI or price amendment governing invoice 069",
       "verify whether the same PI reference was legitimately reused across separate LC chains",
       "retrieve the original truck receipt and final negotiation presentation",
-      "obtain independent domain reviewer adjudication"
+      "obtain independent domain reviewer adjudication",
+      "obtain revised PIs or amendments for invoice 069 and invoices 073A/073B; reconcile all six invoice allocations against the PI register and separate LC chains"
     ]
   }
 }
