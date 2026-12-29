@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "case_id": "RWD-EXIM-025",
-  "source_class": "real_operational_2025_two_distinct_ayaz_shipments_reusing_invoice_and_truck_receipt_identifiers",
+  "source_class": "real_operational_2025_two_distinct_buyer_a_shipments_reusing_invoice_and_truck_receipt_identifiers",
   "dataset_split": "real_source_derived_redacted_transformed",
   "source_period": "2025-09",
   "source_documents": [
