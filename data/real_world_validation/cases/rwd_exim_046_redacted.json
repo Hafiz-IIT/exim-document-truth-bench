@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-046",
+  "source_class": "real_operational_2024_lc_pi_two_invoice_cumulative_quantity_and_value_overdraw",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-06-13_to_2024-06-19",
+  "source_documents": [
+    {
+      "kind": "bank_issued_SWIFT_MT700",
+      "alias": "LC-XI-0965",
+      "date": "2024-06-13",
+      "review": "PDF page image and text extraction reviewed"
+    },
+    {
+      "kind": "signed_proforma_invoice",
+      "alias": "PI-XI-023-3",
+      "date": "2023-10-12",
+      "review": "page image visually reviewed"
+    },
+    {
+      "kind": "invoice_029_email_packet",
+      "alias": "INV-XI-029",
+      "date": "2024-06-19",
+      "review": "full email body and attachment manifest reviewed"
+    },
+    {
+      "kind": "invoice_030_email_packet",
+      "alias": "INV-XI-030",
+      "date": "2024-06-19",
+      "review": "full email body and attachment manifest reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Quantities and USD totals scaled by 0.1; rates, dates and invoice numbers preserved; parties and LC identifiers pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-XI-0965",
+    "issue_date": "2024-06-13",
+    "network_status": "bank-issued MT700 PDF in packet",
+    "amount_usd": 55500,
+    "quantity_kg": 150000,
+    "goods_rate_usd_per_kg": 0.365,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.37,
+    "partial_shipments_allowed": true,
+    "pi_alias": "PI-XI-023-3",
+    "pi_date": "2023-10-12",
+    "pi_quantity_kg": 150000,
+    "pi_goods_value_usd": 54750,
+    "pi_freight_usd": 750,
+    "pi_total_usd": 55500
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-XI-029",
+      "date": "2024-06-19",
+      "quantity_kg": 105931,
+      "value_usd": 39194.47
+    },
+    {
+      "invoice_alias": "INV-XI-030",
+      "date": "2024-06-19",
+      "quantity_kg": 46000,
+      "value_usd": 17020
+    }
+  ],
+  "aggregate_quantity_kg": 151931,
+  "aggregate_value_usd": 56214.47,
+  "quantity_over_lc_kg": 1931,
+  "value_over_lc_usd": 714.47,
+  "reconciliation": {
+    "quantity": "105,931 + 46,000 = 151,931 kg against 150,000 kg LC/PI; conditional excess 1,931 kg.",
+    "value": "USD 39,194.47 + USD 17,020 = USD 56,214.47 against USD 55,500 LC/PI; conditional excess USD 714.47.",
+    "pricing": "Both invoice values reconcile at USD 0.365/kg goods plus USD 0.005/kg freight; the combined invoice total exceeds the stated LC/PI quantity and value."
+  },
+  "findings": [
+    {
+      "id": "F-4601",
+      "severity": "critical",
+      "category": "cumulative_partial_shipment_quantity_overdraw",
+      "status": "two_exact_lc_invoice_threads_exceed_pi_lc_quantity",
+      "claim": "The MT700 and PI specify 150,000 kg, but the two invoice email packets under the same LC total 151,931 kg, a conditional overrun of 1,931 kg if both invoices are drawn under the unchanged LC/PI. The inspected exact-LC search returned these two invoice packets only; a later amendment, replacement credit or adjustment may exist outside this packet.",
+      "action": "RECONCILE_ALL_DRAWINGS_AND_MT707_AMENDMENTS_BEFORE_ASSERTING_OVER_SHIPMENT"
+    },
+    {
+      "id": "F-4602",
+      "severity": "high",
+      "category": "cumulative_partial_shipment_value_overdraw",
+      "status": "invoice_total_exceeds_lc_pi_value",
+      "claim": "The two invoice values total USD 56,214.47 against USD 55,500 LC/PI, a conditional USD 714.47 excess. Both invoice values individually match the PI unit rate, so the aggregate conflict is a quantity/value utilization issue rather than an individual arithmetic error.",
+      "action": "CHECK_BANK_DRAWING_LEDGER_AND_ANY_CREDIT_AMENDMENT_OR_REPLACEMENT"
+    },
+    {
+      "id": "F-4603",
+      "severity": "informational",
+      "category": "invoice_goods_freight_split",
+      "status": "each_invoice_arithmetic_reconciles",
+      "claim": "Invoice 029 and 030 individually reconcile at USD 0.365/kg goods plus USD 0.005/kg freight; their combined total is above the LC/PI ceiling only when aggregated.",
+      "action": "PRESERVE_INDIVIDUAL_AND_CUMULATIVE_RECONCILIATION"
+    }
+  ],
+  "scope": "Reviewed bank-issued MT700 LC 0000022624010965, PI subreference /3 and two invoice email packets 029 and 030. The credit and PI specify 150,000 kg/USD 55,500 with partial shipments allowed. Both individual invoice values match the stated rate, but their combined quantity/value exceeds the original LC/PI by 1,931 kg/USD 714.47. This is conditional on no unseen amendment, replacement LC or prior credit adjustment; no over-shipment or fraud conclusion is made without bank drawing ledger and amendments.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
