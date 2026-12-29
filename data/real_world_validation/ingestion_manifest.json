@@ -108,11 +108,40 @@
         "reconcile the remaining 0.29 transformed MT discrepancy in invoice 065 against the complete authorization ledger and any omitted shipment/adjustment",
         "locate original invoice 067 transport receipt and determine whether it is present elsewhere"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-006",
+      "period": "2021-12_to_2022-02",
+      "document_count": 32,
+      "document_types": [
+        "three_commercial_invoices",
+        "three_packing_lists",
+        "three_truck_receipts",
+        "three_draft_certificates_of_origin",
+        "three_phytosanitary_certificates",
+        "three_fumigation_certificates",
+        "three_radiation_certificates",
+        "documentary_credit",
+        "proforma_invoice",
+        "four_supplier_purchase_bills_for_invoice_006",
+        "three_supplier_purchase_bills_for_invoice_007",
+        "two_customs_shipping_bill_and_LEO_records"
+      ],
+      "status": "three_partial_shipments_and_LC_reviewed; aggregate_quantity_and_value_reconcile; original_receipts_and_final_origins_not_observed",
+      "public_case": "cases/rwd_exim_006_redacted.json",
+      "open_items": [
+        "locate original clean truck receipts for all three shipments",
+        "locate final issued certificates of origin",
+        "verify phytosanitary issuer authority",
+        "locate shipment-advice and IBA operator approval evidence",
+        "locate invoice 005 shipping bill and LEO",
+        "locate Bangladesh customs-passed import invoice evidence"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 5,
-    "public_case_tests_added": 5,
+    "public_cases_created": 6,
+    "public_case_tests_added": 6,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -126,5 +155,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Five packets are deeply inspected across 2022, 2024, 2025 and 2026; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
+  "status_note": "Six packets are deeply inspected across 2021–2026; this is an incremental corpus, not a claim that all mailbox records from 2021 onward have been processed."
 }
