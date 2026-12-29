@@ -113,7 +113,15 @@
     },
     "authorization": {
       "arithmetic": "78.7175 MT used + 21.2825 MT balance = 100.0000 MT transformed.",
-      "status": "PER_INVOICE_ARITHMETIC_PASS; FULL_CROSS_INVOICE_LEDGER_NOT_RECONSTRUCTED"
+      "status": "PER_INVOICE_ARITHMETIC_PASS; CURRENT_INCREMENT_RECONCILES; EARLIER_CROSS_INVOICE_LEDGER_GAPS_REMAIN_OPEN",
+      "cross_invoice_sequence": {
+        "invoice_026_used_mt_transformed": 71.225,
+        "invoice_027_used_mt_transformed": 78.7175,
+        "invoice_027_shipment_mt_transformed": 7.4925,
+        "delta_mt_transformed": 7.4925,
+        "interpretation": "The cumulative used quantity increases from 71.2250 to 78.7175 transformed MT; the 7.4925 MT increase exactly matches this invoice 027 shipment. Earlier sequence gaps and the authorization issue-date conflict are documented in RWD-EXIM-025 and remain unresolved.",
+        "status": "CURRENT_INVOICE_INCREMENT_RECONCILES; EARLIER_SEQUENCE_REMAINS_OPEN"
+      }
     }
   },
   "findings": [
@@ -158,7 +166,8 @@
       "verify which invoice version was actually submitted to the negotiating bank",
       "obtain the original truck receipt plus three required copies and bank presentation record",
       "reconstruct the complete authorization utilization ledger across all linked partial shipments",
-      "obtain independent domain reviewer adjudication"
+      "obtain independent domain reviewer adjudication",
+      "review linked authorization progression and unresolved earlier gaps documented in RWD-EXIM-025"
     ]
   }
 }
