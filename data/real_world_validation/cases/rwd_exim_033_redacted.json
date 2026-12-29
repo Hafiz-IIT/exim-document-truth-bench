@@ -226,7 +226,7 @@
       "action": "RECONCILE_FINAL_BANK_PRESENTATION_AND_ANY_ADDITIONAL_DRAWINGS_OR_ADJUSTMENTS"
     }
   ],
-  "scope": "The review covers twelve invoice email threads across three September 2025 documentary-credit chains, the LC-0509 MT700 preparation report, bank-ACKed MT700 copies for LC-11481 and LC-11512, one bank-ACKed FIN799 correction for LC-11481, and PI references /1, /2 and /3 (PI /3 visually reviewed). Search by exact LC references returned four invoice threads for 0509, two for 11481 and four for 11512. The invoice number TOGE/021/2025-26 is reused across two LC chains with materially different data. The 0509 potential tolerance exceedance depends on resolving that collision and verifying final credit allocation. The 11512 sequence is within tolerance by a very narrow margin. No final bank negotiation/payment, customs release or fraud conclusion.",
+  "scope": "The review covers ten invoice email threads across three September 2025 documentary-credit chains, the LC-0509 MT700 preparation report, bank-ACKed MT700 copies for LC-11481 and LC-11512, one bank-ACKed FIN799 correction for LC-11481, and PI references /1, /2 and /3 (PI /3 visually reviewed). Search by exact LC references returned four invoice threads for 0509, two for 11481 and four for 11512. The invoice number TOGE/021/2025-26 is reused across two LC chains with materially different data. The 0509 potential tolerance exceedance depends on resolving that collision and verifying final credit allocation. The 11512 sequence is within tolerance by a very narrow margin. No final bank negotiation/payment, customs release or fraud conclusion.",
   "label": {
     "gold_label": false,
     "status": "provisional_not_independently_adjudicated"
