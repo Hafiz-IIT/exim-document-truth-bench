@@ -740,15 +740,35 @@
         "obtain final bank negotiation/payment statement",
         "independent adjudication"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-036",
+      "period": "2024-12-22_to_2024-12-29",
+      "document_count": 4,
+      "document_types": [
+        "invoice_115_email_and_attachment_manifest",
+        "invoice_120_email",
+        "11_sheet_invoice120_XLSX_workbook",
+        "invoice120_DOCX_truck_receipt"
+      ],
+      "status": "same workbook has LC tab 012162 vs invoice/primary packing tab 012204; third-party exporter in another packing sheet; stale truck receipt LC/PI and conflicting consignee/notify variants; 4 cached formula error cells; invoice115 body checklist has 5 docs but only 3 attachments",
+      "public_case": "cases/rwd_exim_036_redacted.json",
+      "open_items": [
+        "obtain bank-issued LC 012204 and clarify which credit governs invoice120",
+        "verify actual exporter-of-record and third-party packing arrangement",
+        "rebuild/confirm signed truck receipt and correct bank consignee",
+        "locate missing invoice115 LC/PI attachments",
+        "obtain final customs and bank presentation records"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 34,
-    "public_case_tests_added": 34,
+    "public_cases_created": 35,
+    "public_case_tests_added": 35,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "RWD-EXIM-035 two-shipment tolerance reconciliation fixture and tests added; CI verification pending.",
-    "github_actions_for_new_commits": "RWD-EXIM-035 added from two invoice email packets, bank-ACKed MT700 and scanned PI evidence; CI verification pending.",
+    "full_repository_test_suite": "RWD-EXIM-036 11-sheet workbook cross-document consistency fixture and regression tests added; CI verification pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-036 added from full XLSX sheet-by-sheet review and DOCX truck receipt; four formula error cells located; CI verification pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
@@ -763,5 +783,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Thirty-four public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-035). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 35 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Thirty-five public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-036). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 36 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
