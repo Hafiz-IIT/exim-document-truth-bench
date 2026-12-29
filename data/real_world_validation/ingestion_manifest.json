@@ -366,11 +366,46 @@
         "remove/quarantine stale tabs and repair broken formulas",
         "verify original export authorization and usage ledger"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-017",
+      "period": "2024-12",
+      "document_count": 2,
+      "document_types": [
+        "multi_sheet_export_workbook_with_11_tabs",
+        "truck_receipt_DOCX_with_blank_non_negotiable_form"
+      ],
+      "status": "invoice120 and current packing sheet arithmetic pass; workbook cross-sheet LC references conflict (012204 vs 012162), truck-receipt tab carries older LC 010632/PI, T.R.1 has stale parties/branch, certificate tabs unsigned and reference old LC, duplicate unrelated packing sheet contains #REF; invoice/packing unsigned duplicate copies",
+      "public_case": "cases/rwd_exim_017_redacted.json",
+      "open_items": [
+        "obtain bank MT700 for LC 012204",
+        "obtain completed signed truck receipt 224178",
+        "correct/reissue IBA carrier certificate and all certificate tabs",
+        "obtain signed invoice/packing and issued certificates",
+        "quarantine unrelated packing sheet and repair formulas"
+      ]
+    },
+    {
+      "case_id": "RWD-EXIM-018",
+      "period": "2024-12",
+      "document_count": 3,
+      "document_types": [
+        "commercial_invoice",
+        "packing_list",
+        "truck_receipt"
+      ],
+      "status": "invoice115 and packing/truck documents reconcile; email body lists LC and PI but neither attached; export authorization progression to invoice120 increases used quantity by exactly 82.843MT matching this shipment",
+      "public_case": "cases/rwd_exim_018_redacted.json",
+      "open_items": [
+        "locate MT700 and PI",
+        "obtain original truck receipt and confirm LC presentation requirements",
+        "locate certificates, shipment advice and customs evidence"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 17,
-    "public_case_tests_added": 17,
+    "public_cases_created": 18,
+    "public_case_tests_added": 18,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
     "full_repository_test_suite": "NOT_RUN_IN_THIS_ENVIRONMENT",
@@ -384,5 +419,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Seventeen source-derived cases have been reviewed. This is not yet a complete Gmail attachment inventory; case 017 is an adversarial workbook-template integrity case, not a gold label."
+  "status_note": "Eighteen source-derived packets have been reviewed across 2021–2026. This is an incremental corpus, not a claim that all Gmail attachments have been exhausted."
 }
