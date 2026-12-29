@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-032",
+  "source_class": "real_operational_2026_swift_mt700_pi_and_partial_shipment_arithmetic",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2026-05",
+  "source_documents": [
+    {
+      "kind": "invoice_003_email_and_scanned_invoice_packing_truck_receipt",
+      "alias": "INV-ZETA-003",
+      "date": "2026-05-21",
+      "review": "email_body_and_three_scanned_document_images_visually_reviewed"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700_message",
+      "alias": "LC-ZETA-0301",
+      "date": "2026-05-21",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "scanned_proforma_invoice",
+      "alias": "PI-ZETA-013",
+      "date": "2026-05-14",
+      "review": "page_image_visually_reviewed"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD totals are scaled by 0.1; identifiers and parties are pseudonymized. Unit rates, dates and package counts are preserved.",
+  "credit": {
+    "lc_alias": "LC-ZETA-0301",
+    "issue_date": "2026-05-21",
+    "amount_usd": 71250,
+    "quantity_kg": 250000,
+    "goods_rate_usd_per_kg": 0.28,
+    "freight_rate_usd_per_kg": 0.005,
+    "partial_shipments_allowed": true,
+    "expiry": "2026-08-19",
+    "latest_shipment": "2026-07-29",
+    "pi_alias": "PI-ZETA-013",
+    "pi_date": "2026-05-14",
+    "master_pi_date": "2025-09-09",
+    "pi_quantity_kg": 250000,
+    "pi_goods_value_usd": 70000,
+    "pi_freight_usd": 1250,
+    "pi_total_usd": 71250
+  },
+  "shipment": {
+    "invoice_alias": "INV-ZETA-003",
+    "date": "2026-05-21",
+    "quantity_kg": 82000,
+    "bags": 1640,
+    "bag_weight_kg": 50,
+    "net_weight_kg": 82000,
+    "gross_weight_kg": 82164,
+    "goods_rate_usd_per_kg": 0.28,
+    "freight_rate_usd_per_kg": 0.005,
+    "goods_value_usd": 22960,
+    "freight_usd": 410,
+    "total_usd": 23370,
+    "truck_receipt_alias": "TR-ZETA-003",
+    "truck_receipt_date": "2026-05-21",
+    "truck_receipt_copy_marked_non_negotiable": true,
+    "insurance_cover_note": "CIPLC/NB/MC-1647/05/2026"
+  },
+  "reconciliation": {
+    "quantity_remaining_kg": 168000,
+    "value_remaining_usd": 47880,
+    "quantity_ratio_of_pi": 0.328,
+    "value_ratio_of_pi": 0.328,
+    "bag_arithmetic": "1640 × 50 kg = 82,000 kg",
+    "invoice_arithmetic": "82,000 × 0.280 = USD 22,960; 82,000 × 0.005 = USD 410; total USD 23,370"
+  },
+  "findings": [
+    {
+      "id": "F-3201",
+      "severity": "informational",
+      "category": "partial_shipment_lc_pi_reconciliation",
+      "status": "invoice_arithmetic_reconciles",
+      "claim": "Invoice 003's 82,000 kg and USD 23,370 reconcile to the PI and MT700 at USD 0.280/kg goods plus USD 0.005/kg freight. The shipment represents 32.8% of the 250,000 kg / USD 71,250 credit, leaving 168,000 kg / USD 47,880 before other presentations or reversals.",
+      "action": "RECONCILE_FUTURE_PARTIAL_SHIPMENTS_AGAINST_THIS_CREDIT"
+    },
+    {
+      "id": "F-3202",
+      "severity": "medium",
+      "category": "truck_receipt_copy_vs_full_set",
+      "status": "nonnegotiable_copy_in_customs_packet_bank_original_presentation_unverified",
+      "claim": "The scanned truck receipt attached to the customs-clearance email is marked NON-NEGOTIABLE COPY. The MT700 requires a full set of clean truck receipts drawn or endorsed to the issuing bank, marked FREIGHT PREPAID, and notifying the issuing bank and applicant. The email packet does not establish whether a compliant original/full set was later presented.",
+      "action": "VERIFY_FINAL_BANK_PRESENTATION_SET"
+    },
+    {
+      "id": "F-3203",
+      "severity": "informational",
+      "category": "document_identity_and_cross_reference",
+      "status": "invoice_packing_truck_references_align",
+      "claim": "Invoice, packing list and truck receipt all identify 82,000 kg, 1,640 bags of 50 kg, invoice MEC/003/2026-27 and truck receipt 225145 dated 21-May-2026; gross weight is 82,164 kg, consistent with 1,640 bags at 0.1 kg tare each.",
+      "action": "RETAIN_AS_A_POSITIVE_CROSS_DOCUMENT_CONSISTENCY_CASE"
+    }
+  ],
+  "scope": "One 21-May-2026 customs-clearance email packet, scanned commercial invoice, packing list, truck receipt, bank MT700 message and scanned PI were reviewed. The invoice and packing list reconcile to the credit and PI arithmetic. The attached truck receipt is marked NON-NEGOTIABLE COPY; the final bank presentation set is not available in the inspected packet. This is not proof of final bank negotiation, payment or customs release.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
