@@ -80,17 +80,21 @@
   "related_prior_partial_shipment": {
     "net_kg": 65400,
     "invoice_value_usd": 18966,
-    "relationship": "same transformed LC / authorization chain"
+    "relationship": "same transformed LC / authorization chain",
+    "source_document_review": "Invoice page visually inspected; its transformed quantity and value are included in the cross-email authorization reconciliation."
   },
   "authorization": {
     "authorized_quantity_mt": 500,
-    "cumulative_used_after_two_shipments_mt": 104.2,
+    "valid_from_relative_to_current_invoice_day": -2,
+    "valid_until_relative_to_current_invoice_day": 179,
+    "first_partial_shipment_invoice_019_mt": 65.4,
+    "second_partial_shipment_invoice_020_mt": 38.8,
+    "cumulative_used_mt": 104.2,
     "balance_mt": 395.8,
-    "first_partial_shipment_mt": 65.4,
-    "second_partial_shipment_mt": 38.8,
+    "digital_signature_panel": "VALID_INDICATOR_VISIBLE",
+    "buyer_and_route_scope_match": true,
     "arithmetic": "65.4 + 38.8 = 104.2; 500 - 104.2 = 395.8",
-    "digital_signature_panel_observed": "valid signature indicator shown on inspected authorization",
-    "caution": "Visual signature indicator is not a cryptographic verification by this benchmark."
+    "caution": "Values are transformed; the signature panel was visually inspected, not independently verified against DGFT's official UDIN record."
   },
   "lc_terms": {
     "partial_shipments": "allowed",
@@ -154,11 +158,11 @@
       "authority_status": "REQUIRES_INDEPENDENT_VERIFICATION"
     },
     "export_authorization": {
-      "hs_code": "2302.30.00",
-      "permitted_buyer_and_destination_match": true,
-      "loading_and_discharge_route_match": true,
-      "signature_status_panel": "VALID_INDICATOR_VISIBLE",
-      "cumulative_usage_reconciles_with_two_email_shipments": true
+      "issue_date_relative_to_current_invoice_day": -2,
+      "expiry_date_relative_to_current_invoice_day": 179,
+      "valid_for_current_shipment_date": true,
+      "authorization_usage_matches_two_invoice_records": true,
+      "signature_panel": "VALID_INDICATOR_VISIBLE"
     },
     "proforma_invoice": {
       "commodity_hs_code_rate_and_freight_align_with_lc": true,
