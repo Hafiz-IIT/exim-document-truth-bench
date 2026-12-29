@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-029",
+  "source_class": "real_operational_2024_swift_mt700_pi_and_four_partial_shipment_sequence_reconciliation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-08",
+  "source_documents": [
+    {
+      "kind": "invoice_050_email_and_attachment_manifest",
+      "alias": "INV-GAMMA-050",
+      "date": "2024-08-03",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_051_and_052_email_and_attachment_manifest",
+      "alias": "INV-GAMMA-051-052",
+      "date": "2024-08-06",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_059_email_and_attachment_manifest",
+      "alias": "INV-GAMMA-059",
+      "date": "2024-08-21",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700_ACK",
+      "alias": "LC-GAMMA-0272",
+      "date": "2024-08-01",
+      "review": "native_text_extraction"
+    },
+    {
+      "kind": "proforma_invoice_009_4",
+      "alias": "PI-GAMMA-009-4",
+      "date": "2024-05-12",
+      "review": "page_image_OCR_and_field_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "All weights and USD amounts are scaled by 0.1; parties, LC, PI and invoice identifiers are pseudonymized. Unit rates, dates and package counts are preserved. Public values are not source values.",
+  "credit": {
+    "lc_alias": "LC-GAMMA-0272",
+    "issue_date": "2024-08-01",
+    "currency": "USD",
+    "source_lc_amount_usd": 90000,
+    "transformed_lc_amount_usd": 9000,
+    "source_quantity_kg": 300000,
+    "transformed_quantity_kg": 30000,
+    "goods_rate_usd_per_kg": 0.295,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.3,
+    "partial_shipments_allowed": true,
+    "latest_shipment_date": "2024-10-09",
+    "pi_alias": "PI-GAMMA-009-4",
+    "pi_date": "2024-05-12",
+    "pi_source_quantity_kg": 300000,
+    "pi_transformed_quantity_kg": 30000,
+    "pi_goods_value_source_usd": 88500,
+    "pi_freight_source_usd": 1500,
+    "pi_total_source_usd": 90000,
+    "pi_transformed_total_usd": 9000
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-GAMMA-050",
+      "date": "2024-08-03",
+      "source_quantity_kg": 92056,
+      "transformed_quantity_kg": 9205.6,
+      "source_invoice_value_usd": 27616.8,
+      "transformed_invoice_value_usd": 2761.68
+    },
+    {
+      "invoice_alias": "INV-GAMMA-051",
+      "date": "2024-08-06",
+      "source_quantity_kg": 94042,
+      "transformed_quantity_kg": 9404.2,
+      "source_invoice_value_usd": 28212.6,
+      "transformed_invoice_value_usd": 2821.26
+    },
+    {
+      "invoice_alias": "INV-GAMMA-052",
+      "date": "2024-08-06",
+      "source_quantity_kg": 68124,
+      "transformed_quantity_kg": 6812.4,
+      "source_invoice_value_usd": 20437.2,
+      "transformed_invoice_value_usd": 2043.72
+    },
+    {
+      "invoice_alias": "INV-GAMMA-059",
+      "date": "2024-08-21",
+      "source_quantity_kg": 45750,
+      "transformed_quantity_kg": 4575,
+      "source_invoice_value_usd": 13725,
+      "transformed_invoice_value_usd": 1372.5
+    }
+  ],
+  "aggregate_source_quantity_kg": 299972,
+  "aggregate_transformed_quantity_kg": 29997.2,
+  "aggregate_source_invoice_value_usd": 89991.6,
+  "aggregate_transformed_invoice_value_usd": 8999.16,
+  "remaining_source_quantity_kg": 28,
+  "remaining_transformed_quantity_kg": 2.8,
+  "remaining_source_value_usd": 8.4,
+  "remaining_transformed_value_usd": 0.84,
+  "reconciliations": {
+    "quantity": "92,056 + 94,042 + 68,124 + 45,750 = 299,972 kg against 300,000 kg LC/PI quantity; 28 kg remains.",
+    "value": "USD 27,616.80 + 28,212.60 + 20,437.20 + 13,725.00 = USD 89,991.60 against USD 90,000 PI/LC total; USD 8.40 remains.",
+    "pricing": "Each invoice email's stated value matches the source quantity × (USD 0.295/kg goods + USD 0.005/kg freight), rounded to cents.",
+    "pi_reference": "The retrieved bank MT700 references PI MEC/P/009/24-25/4 dated 12-May-2024. The attached scanned PI copy carries the same identifier/date and states 300,000 kg at USD 0.295/kg plus USD 0.005/kg freight, total USD 90,000.",
+    "status": "FOUR_PARTIAL_SHIPMENTS_RECONCILE_TO_RETRIEVED_MT700_AND_PI_WITHIN_28_KG_AND_USD_8_40_REMAINDER"
+  },
+  "findings": [
+    {
+      "id": "F-2901",
+      "severity": "informational",
+      "category": "multi_shipment_lc_pi_reconciliation",
+      "status": "reconciled_with_small_residual",
+      "claim": "Four distinct invoice records located under LC-GAMMA-0272 total 299,972 source kg and USD 89,991.60 against the retrieved 300,000 kg / USD 90,000 MT700 and PI. The residual is 28 kg and USD 8.40, consistent with a near-full partial-shipment allocation; no unexplained overrun is observed in the located sequence.",
+      "action": "RETAIN_FINAL_BANK_PRESENTATION_AND_CUSTOMS_RELEASE_RECORDS_TO_CONFIRM_COMPLETE_SHIPMENT_AND_NEGOTIATION_HISTORY"
+    },
+    {
+      "id": "F-2902",
+      "severity": "informational",
+      "category": "invoice_value_arithmetic",
+      "status": "reconciled",
+      "claim": "All four invoice email records' stated values reconcile to their stated quantities at USD 0.295/kg goods plus USD 0.005/kg freight, rounded to cents.",
+      "action": "PRESERVE_AS_A_POSITIVE_CROSS_SOURCE_REGRESSION_CASE"
+    }
+  ],
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  },
+  "scope": "The review covers three email threads representing four distinct partial-shipment invoice records, one bank-issued SWIFT MT700 network-ACK copy and one scanned PI copy. The exact LC-number mailbox search returned the three invoice threads reviewed. The MT700 and PI agree on 300,000 kg and USD 90,000 at USD 0.295/kg plus USD 0.005/kg freight. The four invoices aggregate to 299,972 kg and USD 89,991.60. This is a positive, document-supported reconciliation in the inspected mailbox scope, not proof of final bank payment, customs completion or independent gold-label adjudication."
+}
