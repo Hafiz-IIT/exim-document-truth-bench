@@ -952,15 +952,50 @@
         "confirm whether both invoices were negotiated under this credit",
         "independent adjudication"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-047",
+      "period": "2024-06-10_to_2024-06-19",
+      "document_count": 3,
+      "document_types": [
+        "bank_issued_MT700_LC0238",
+        "PI_subreference_2",
+        "invoice028_email_packet"
+      ],
+      "status": "invoice028 147002kg/USD49245.67 against 150000kg/USD50250; 2998kg/USD1004.33 remains; value matches LC rate",
+      "public_case": "cases/rwd_exim_047_redacted.json",
+      "open_items": [
+        "final original truck receipt and bank presentation",
+        "bank negotiation and customs release",
+        "independent adjudication"
+      ]
+    },
+    {
+      "case_id": "RWD-EXIM-048",
+      "period": "2024-06-06_to_2024-06-22",
+      "document_count": 4,
+      "document_types": [
+        "bank_issued_MT700_LC0236",
+        "PI_subreference_1",
+        "invoice027_email_packet",
+        "invoice031_email_packet"
+      ],
+      "status": "two invoices total 147002kg/USD49245.67 against 150000kg/USD50250; 2998kg/USD1004.33 remains; both values reconcile",
+      "public_case": "cases/rwd_exim_048_redacted.json",
+      "open_items": [
+        "final bank presentation and drawing ledger",
+        "bank negotiation and customs release",
+        "independent adjudication"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 45,
-    "public_case_tests_added": 45,
+    "public_cases_created": 47,
+    "public_case_tests_added": 47,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "RWD-EXIM-046 conditional cumulative LC/PI overdraw fixture and tests added; CI verification pending.",
-    "github_actions_for_new_commits": "RWD-EXIM-046 added from bank-issued MT700, PI and two invoice packets; CI verification pending.",
+    "full_repository_test_suite": "RWD-EXIM-047/048 near-full LC utilization cases and tests added; CI verification pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-047/048 added from bank-issued MT700s, PIs and invoice email packets; CI verification pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
@@ -975,5 +1010,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Forty-five public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-046). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 46 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Forty-seven public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-048). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 48 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
