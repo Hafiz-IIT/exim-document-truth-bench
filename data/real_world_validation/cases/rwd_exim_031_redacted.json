@@ -34,6 +34,12 @@
       "alias": "COO-EPSILON-002",
       "date": "2026-05-18",
       "review": "email_body_review_attachment_content_not_yet_adjudicated"
+    },
+    {
+      "kind": "FIEO_certificate_of_origin_original_duplicate_electronic",
+      "alias": "COO-EPSILON-002",
+      "date": "2026-05-18",
+      "review": "all_three_pages_visually_reviewed"
     }
   ],
   "redaction": {
@@ -69,7 +75,25 @@
     "pi_revised_quantity_kg": 100000,
     "pi_revised_goods_value_usd": 25100,
     "pi_revised_freight_usd": 500,
-    "pi_revised_total_usd": 25600
+    "pi_revised_total_usd": 25600,
+    "certificate_of_origin": {
+      "issuer": "Federation of Indian Export Organisations",
+      "reference": "FIEO/2026/016/0317177A/00024523",
+      "date": "2026-05-18",
+      "invoice_alias": "INV-EPSILON-002",
+      "quantity_kg": 86240,
+      "gross_weight_kg": 86416,
+      "bag_count": 1760,
+      "bag_weight_kg": 49,
+      "LC_alias": "LC-EPSILON-0289",
+      "amendment_date": "2026-05-18",
+      "import_permit_reference": "2025-26-11098425",
+      "insurance_cover_note": "CIPLC/NB/MC-1587/05/2026",
+      "insurance_addendum": "CIPLC/NB/MC/ADDN-0116/05/2026",
+      "qr_code_present": true,
+      "digital_signature_status_text": "Signature Not Verified",
+      "independent_qr_or_certificate_verification": "not_performed"
+    }
   },
   "shipment": {
     "invoice_alias": "INV-EPSILON-002",
@@ -130,9 +154,17 @@
       "status": "referenced_in_invoice_and_amendment_message",
       "claim": "The FIN707 adds a marine insurance addendum number, and the invoice cites the addendum as well as the original cover note. The separate insurer-issued addendum document was not among the attachments reviewed.",
       "action": "OBTAIN_INSURER_ISSUED_ADDENDUM_AND_MATCH_IT_TO_COVER_NOTE"
+    },
+    {
+      "id": "F-3105",
+      "severity": "medium",
+      "category": "certificate_of_origin_digital_signature_verification",
+      "status": "signature_not_verified_in_pdf_viewer_verification_not_performed",
+      "claim": "A three-page FIEO certificate of origin was received on 18-May-2026. It identifies invoice MEC/002/2026-27, 86,240 kg net, 86,416 kg gross, 1,760 bags, the LC and amendment, and the import-permit/insurance references. The PDF displays 'Signature Not Verified' alongside a QR code and certifying-authority stamp. This viewer status is not proof of an invalid certificate; the QR/digital signature was not independently validated.",
+      "action": "VERIFY_QR_CODE_AND_DIGITAL_SIGNATURE_WITH_FIEO_OR_ISSUING_AUTHORITY_AND_RETAIN_VALIDATION_RESULT"
     }
   ],
-  "scope": "One 18-May-2026 customs-clearance packet for invoice 002, the bank-issued MT700 ACK, an MT707 amendment preparation report, original and revised PI scans, and a follow-up certificate-of-origin email were reviewed. The amendment changes the rate and credit amount; the revised PI and invoice reconcile. The MT707 attachment is a message-preparation report; its final network delivery/ACK was not included in the inspected packet. The truck receipt in the email packet is a non-negotiable copy; final bank presentation and the insurer-issued addendum remain unverified. No final payment or customs-release conclusion.",
+  "scope": "One 18-May-2026 customs-clearance packet for invoice 002, the bank-issued MT700 ACK, an MT707 amendment preparation report, original and revised PI scans, and a follow-up certificate-of-origin email were reviewed. The amendment changes the rate and credit amount; the revised PI and invoice reconcile. The MT707 attachment is a message-preparation report; its final network delivery/ACK was not included in the inspected packet. The truck receipt in the email packet is a non-negotiable copy; final bank presentation and the insurer-issued addendum remain unverified. No final payment or customs-release conclusion. The CoO matches invoice quantity, gross weight, bag count, LC/amendment and insurance references. The PDF viewer reports 'Signature Not Verified'; QR/digital signature validation remains outstanding and no invalidity conclusion is made.",
   "label": {
     "gold_label": false,
     "status": "provisional_document_supported_not_independently_adjudicated"
