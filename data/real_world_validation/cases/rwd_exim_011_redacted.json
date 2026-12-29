@@ -254,5 +254,9 @@
       "reconcile export authorization usage/balance against authority ledger",
       "locate beneficiary certificates and shipment/insurance/applicant dispatch evidence"
     ]
-  }
+  },
+  "related_case_ids": [
+    "RWD-EXIM-005"
+  ],
+  "related_case_note": "This is a document-level review of invoice 063 from the same November–December 2022 AYAZ wheat-bran invoice sequence represented more broadly in RWD-EXIM-005. Do not count it as an independent customer or shipment population when calculating dataset diversity."
 }
