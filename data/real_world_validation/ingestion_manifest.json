@@ -80,7 +80,7 @@
     {
       "case_id": "RWD-EXIM-005",
       "period": "2022-11",
-      "document_count": 13,
+      "document_count": 15,
       "document_types": [
         "commercial_invoice",
         "packing_list",
@@ -94,16 +94,19 @@
         "customs_LEO_record",
         "related_invoice_064",
         "related_invoice_065",
-        "related_invoice_066"
+        "related_invoice_066",
+        "related_invoice_067",
+        "related_invoice_067_customs_checklist_and_LEO"
       ],
-      "status": "full_LC_and_certificate_packet_reviewed_with_cross_invoice_ledger_outlier",
+      "status": "2022_invoice_sequence_extended_through_067; one_intermediate_authorization_usage_outlier_remains",
       "public_case": "cases/rwd_exim_005_redacted.json",
       "open_items": [
         "obtain actual radiation measurement below the strict LC threshold",
         "verify shared certificate issuer authority",
         "locate original truck receipt",
         "find shipment-advice and customs/IBA supporting evidence",
-        "reconcile 0.29 MT authorization usage outlier against all shipments"
+        "reconcile the remaining 0.29 transformed MT discrepancy in invoice 065 against the complete authorization ledger and any omitted shipment/adjustment",
+        "locate original invoice 067 transport receipt and determine whether it is present elsewhere"
       ]
     }
   ],
