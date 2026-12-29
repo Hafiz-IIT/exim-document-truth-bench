@@ -15,7 +15,8 @@ class October2025FreshInvoiceTests(unittest.TestCase):
         versions = self.case["invoice_versions"]
         self.assertEqual(len(versions), 2)
         self.assertEqual(versions[0]["invoice_total_usd"], versions[1]["invoice_total_usd"])
-        self.assertAlmostEqual(versions[0]["source_freight_usd"] - versions[1]["source_freight_usd"], 0.001)
+        self.assertAlmostEqual(versions[0]["source_freight_usd"] - versions[1]["source_freight_usd"], 0.01)
+        self.assertAlmostEqual(versions[0]["freight_usd"] - versions[1]["freight_usd"], 0.001)
         self.assertAlmostEqual(versions[0]["arithmetic_difference_usd"], 0.001)
         self.assertEqual(versions[1]["arithmetic_difference_usd"], 0)
 
