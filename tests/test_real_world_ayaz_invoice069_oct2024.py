@@ -38,9 +38,9 @@ class AyazInvoice069ProformaConflictTests(unittest.TestCase):
         pi = self.case["referenced_pi"]
         prior = pi["prior_shipments"]
         self.assertEqual([x["bags"] for x in prior], [1866, 1500, 1500])
-        self.assertEqual([x["quantity_kg"] for x in prior], [69042, 75000, 75000])
-        self.assertAlmostEqual(sum(x["quantity_kg"] for x in prior), 219042)
-        self.assertAlmostEqual(sum(x["invoice_value_usd"] for x in prior), 65712.60)
+        self.assertEqual([x["quantity_kg"] for x in prior], [6904.2, 7500, 7500])
+        self.assertAlmostEqual(sum(x["quantity_kg"] for x in prior[:3]), 21904.2)
+        self.assertAlmostEqual(sum(x["invoice_value_usd"] for x in prior[:3]), 6571.26)
         self.assertTrue(all(x["goods_rate_usd_per_kg"] == 0.295 for x in prior))
         self.assertAlmostEqual(pi["quantity_kg"] - pi["prior_shipments_total_quantity_kg"], 8095.8)
         self.assertAlmostEqual(pi["all_linked_invoice_quantity_kg"], 41901.6)
