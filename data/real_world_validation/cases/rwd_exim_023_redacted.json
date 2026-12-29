@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-023",
+  "source_class": "real_operational_2023_wheat_bran_invoice_LEO_and_six_vehicle_transport_allocation",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2023-12",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "alias": "EXP-23-16",
+      "date": "2023-12-04",
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "shipping_bill_LEO",
+      "alias": "SB-5779538",
+      "date": "2023-12-04",
+      "review": "native_text_review"
+    },
+    {
+      "kind": "six_vehicle_transport_checklist",
+      "alias": "TR-0415",
+      "date": "2023-12-04",
+      "review": "visual_page_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_vehicle_identifiers_and_document_identifiers_removed": true,
+    "weights_and_USD_amounts_scaled_consistently": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD amounts scaled by 0.5 and 0.1; implied unit rates scaled by 0.2. Package counts and per-vehicle allocation structure retained.",
+  "shipment": {
+    "invoice_alias": "EXP-23-16",
+    "invoice_date": "2023-12-04",
+    "commodity": "Wheat bran",
+    "hs_code": "2302.30.00",
+    "packages": 4050,
+    "bag_net_kg": 18.5,
+    "net_weight_mt": 74.925,
+    "gross_weight_mt": 75.0265,
+    "goods_rate_usd_per_kg": 0.06,
+    "freight_rate_usd_per_kg": 0.002,
+    "goods_value_usd": 4495.5,
+    "freight_usd": 149.85,
+    "invoice_total_usd": 4645.35,
+    "lc_alias": "LC-087323011048",
+    "lc_date": "2023-11-08",
+    "lc_amendment_number": 1,
+    "lc_amendment_date": "2023-11-16",
+    "transport_receipt_alias": "TR-0415",
+    "transport_receipt_date": "2023-12-04",
+    "shipping_bill_alias": "SB-5779538",
+    "shipping_bill_date": "2023-12-04",
+    "shipping_bill_packages": 4050,
+    "shipping_bill_gross_weight_mt": 75.0265,
+    "import_permit_alias": "IP-2023-24-8479",
+    "import_permit_date": "2023-09-13"
+  },
+  "reconciliations": {
+    "invoice_internal": {
+      "package_count_match": true,
+      "net_weight": "4,050 × 18.5 kg = 74,925 kg",
+      "gross_weight": "75,026.5 kg; gross-minus-net difference 101.5 kg transformed",
+      "goods_plus_freight": "USD 4,495.50 + USD 149.85 = USD 4,645.35",
+      "status": "PASS"
+    },
+    "invoice_LEO": {
+      "shipping_bill_number_and_date_match": true,
+      "package_count_match": true,
+      "gross_weight_match": true,
+      "status": "PASS"
+    },
+    "invoice_transport_checklist": {
+      "vehicle_count": 6,
+      "packages_per_vehicle": [
+        675,
+        675,
+        675,
+        675,
+        675,
+        675
+      ],
+      "gross_weights_original_kg": [
+        25008,
+        25008,
+        25008,
+        25008,
+        25008,
+        25013
+      ],
+      "package_sum": 4050,
+      "gross_weight_sum_original_kg": 150053,
+      "status": "PASS"
+    },
+    "LC_reference": {
+      "invoice_reference": "LC 087323011048 dated 08-Nov-2023; amendment 1 dated 16-Nov-2023",
+      "LC_SWIFT_not_attached": true,
+      "status": "REFERENCE_ONLY"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-2301",
+      "severity": "informational",
+      "category": "invoice_LEO_cross_validation",
+      "status": "match",
+      "claim": "Invoice EXP/23/16 and LEO shipping bill 5779538 dated 04-Dec-2023 agree on 4,050 bags and 150,053 kg gross weight.",
+      "action": "RETAIN_AS_CROSS_SOURCE_MATCH"
+    },
+    {
+      "id": "F-2302",
+      "severity": "informational",
+      "category": "six_vehicle_allocation",
+      "status": "match",
+      "claim": "Six vehicle entries each carry 675 bags; their gross weights sum to 150,053 kg, matching invoice and LEO.",
+      "action": "RETAIN_AS_MULTI_VEHICLE_RECONCILIATION"
+    },
+    {
+      "id": "F-2303",
+      "severity": "medium",
+      "category": "LC_evidence_scope",
+      "status": "LC_reference_only",
+      "claim": "Invoice references LC 087323011048 and amendment 1, but the LC SWIFT and amendment were not attached to the retrieved INV-16 email.",
+      "action": "LOCATE_MT700_AND_MT707"
+    }
+  ],
+  "scope": "The 05-Dec-2023 INV-16 email contains invoice EXP/23/16 and LEO SB 5779538. The invoice PDF includes a six-vehicle checklist. Invoice and LEO match on 4,050 bags and 150,053 kg gross. The LC and amendment are referenced on invoice but not attached to this email.",
+  "checks": {
+    "invoice_arithmetic": "PASS",
+    "invoice_LEO_packages_and_gross": "PASS",
+    "six_vehicle_allocation": "PASS",
+    "LC_terms": "NOT_VERIFIED_LC_NOT_ATTACHED",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_multi_vehicle_cross_source_reconciliation_case",
+    "adjudication_required": [
+      "obtain LC MT700 and MT707 amendment",
+      "obtain full transport receipts if separately required",
+      "obtain final negotiation and customs evidence"
+    ]
+  }
+}
