@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-013",
+  "source_class": "real_operational_wheat_bran_partial_LC_shipment_and_authorization_sequence",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2026-05",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "filename_alias": "MEC-003-2026-27",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "packing_list",
+      "filename_alias": "MEC-003-2026-27",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "truck_receipt",
+      "filename_alias": "TR-225145",
+      "pages": 1,
+      "review": "visual_page_review"
+    },
+    {
+      "kind": "documentary_credit_MT700",
+      "filename_alias": "DC-AYAZ-0301",
+      "pages": 5,
+      "review": "full_extracted_text_review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "filename_alias": "VE-P-001-013-26-27",
+      "pages": 1,
+      "review": "visual_page_review"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_document_identifiers_removed": true,
+    "weights_and_currency_values_scaled_consistently": true,
+    "entities_and_transaction_identifiers_pseudonymized": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights are scaled by 0.5 and USD values by 0.1. Package counts, rates, dates, authorization identifiers and cross-invoice relationships are preserved. Public values are not source values.",
+  "documentary_credit": {
+    "alias": "DC-AYAZ-0301",
+    "issue_date": "2026-05-21",
+    "expiry_date": "2026-08-19",
+    "amount_usd": 7125,
+    "quantity_mt": 125,
+    "tolerance_percent": 10,
+    "partial_shipments_allowed": true,
+    "transshipment_allowed": true,
+    "sight_payment": true,
+    "latest_shipment_date": "2026-07-29",
+    "commodity": "Wheat bran (animal feed grade)",
+    "goods_rate_usd_per_kg": 0.28,
+    "freight_rate_usd_per_kg": 0.005,
+    "total_rate_usd_per_kg": 0.285,
+    "HS_code_BD": "2302.30.00",
+    "HS_code_IND": "2302.30.00",
+    "required_documents": [
+      "signed commercial invoice in six copies with authenticity and sole-invoice certification",
+      "full set of clean truck receipts drawn or endorsed to order of issuing bank, freight prepaid",
+      "certificate of origin from exporting-country chamber in duplicate",
+      "shipment insurance advice to insurer and applicant",
+      "packing list in triplicate",
+      "competent-authority phytosanitary certificate",
+      "radiation certificate from competent authority showing less than 50 Bq/kg and fitness for animal/poultry consumption",
+      "government or competent-authority health certificate",
+      "import permit 2025-26-1046739 dated 2026-05-17 referenced in phytosanitary certificate"
+    ],
+    "additional_conditions": [
+      "documents and shipment not dated before LC issue",
+      "export-standard roadworthy packing certificate",
+      "Indian Banks' Association-approved truck operator certificate",
+      "Indian export application and invoice passed by Indian Customs and countersigned by Bangladesh Customs",
+      "certificate that applicant identity and TIN appear on at least 2% of master bags",
+      "certificate that goods name and country of origin appear on all bags",
+      "goods value and freight separately stated"
+    ],
+    "network_ack_observed": true
+  },
+  "shipment": {
+    "invoice_alias": "MEC-003-2026-27",
+    "invoice_date": "2026-05-21",
+    "commodity": "Wheat bran (animal feed grade)",
+    "HS_code_BD": "2302.30.00",
+    "HS_code_IND": "2302.30.00",
+    "quantity_mt": 41,
+    "packages": 1640,
+    "package_type": "export-standard PP bags, 50 kg net each",
+    "net_weight_mt": 41,
+    "gross_weight_mt": 41.082,
+    "bag_tare_kg": 0.05,
+    "goods_value_usd": 2296,
+    "freight_usd": 41,
+    "invoice_total_usd": 2337,
+    "goods_rate_usd_per_kg": 0.28,
+    "freight_rate_usd_per_kg": 0.005,
+    "truck_receipt_alias": "TR-225145",
+    "truck_receipt_date": "2026-05-21",
+    "truck_receipt_copy_status": "NON_NEGOTIABLE_COPY",
+    "loading_location": "Asansol, West Bengal, India",
+    "port_of_loading": "Ghojadanga, West Bengal, India",
+    "destination": "Bhomra, Bangladesh",
+    "import_permit_alias": "IP-2025-26-1046739",
+    "import_permit_date": "2026-05-17",
+    "insurance_cover_note_alias": "CIPLC-NB-MC-1647-05-2026",
+    "export_authorization_alias": "EA-0151027798",
+    "invoice_claimed_authorization_validity_to": "2026-09-07",
+    "export_authorization_total_mt": 500,
+    "export_authorization_used_mt": 208.025,
+    "export_authorization_balance_mt": 291.975
+  },
+  "cross_document_reconciliation": {
+    "invoice_packing_list": {
+      "packages_match": true,
+      "net_weight_match": true,
+      "gross_weight_match": true,
+      "tare_calculation": "41.000 MT net + 1,640 bags × 0.05 kg transformed tare = 41.082 MT gross",
+      "goods_plus_freight_equals_invoice_total": true
+    },
+    "invoice_truck_receipt": {
+      "receipt_number_and_date_match": true,
+      "packages_match": true,
+      "net_and_gross_weights_match": true,
+      "freight_prepaid_marking_present": true,
+      "consigned_to_order_of_issuing_bank": true,
+      "receipt_copy_status": "NON_NEGOTIABLE_COPY"
+    },
+    "invoice_proforma_and_LC": {
+      "goods_rate_matches": true,
+      "freight_rate_matches": true,
+      "total_rate_matches": true,
+      "invoice_goods_value_and_freight_arithmetic_matches": true,
+      "quantity_is_within_LC_limit": true
+    },
+    "export_authorization_arithmetic": {
+      "total_mt": 500,
+      "used_mt": 208.025,
+      "stated_balance_mt": 291.975,
+      "calculated_balance_mt": 291.975,
+      "arithmetic_difference_mt": 0,
+      "prior_invoice_002_reported_used_mt": 167.075,
+      "invoice_003_reported_used_mt": 208.025,
+      "increase_since_invoice_002_mt": 40.95,
+      "invoice_003_shipment_mt": 41,
+      "delta_vs_shipment_mt": -0.05,
+      "related_invoice_002_quantity_mt": 43.12,
+      "invoice_002_reported_balance_mt": 282.995,
+      "invoice_002_arithmetic_balance_mt": 332.925,
+      "invoice_002_balance_gap_mt": 49.93,
+      "status": "current_invoice_arithmetic_balances_but_cross_invoice_sequence_needs_official_ledger_reconciliation"
+    }
+  },
+  "document_observations": {
+    "invoice": "MEC/003/2026-27 dated 21-May-2026 records 82,000 kg in 1,640 bags × 50 kg, net 82,000 kg, gross 82,164 kg, tare 0.10 kg/bag; goods USD 22,960 at USD 0.280/kg, freight USD 410 at USD 0.005/kg, total USD 23,370.",
+    "packing_list": "Matches invoice on 1,640 bags, 82,000 kg net, 82,164 kg gross, 0.10 kg/bag tare, truck receipt 225145 dated 21-May-2026, import permit 2025-26-1046739 and insurance cover note CIPLC/NB/MC-1647/05/2026.",
+    "truck_receipt": "Jain Parivahan receipt 225145 dated 21-May-2026 is marked NON-NEGOTIABLE COPY and FREIGHT PREPAID, consigned to the order of Standard Islami Bank PLC. It shows 1,640 bags, 82,000 kg net and 82,164 kg gross.",
+    "documentary_credit": "SWIFT MT700 for USD 71,250, dated 21-May-2026, covers 250,000 kg wheat bran at USD 0.280/kg plus USD 0.005/kg freight, with partial shipments allowed. Network ACK observed.",
+    "proforma_invoice": "VE/P/001/013/26-27 dated 14-May-2026 covers 250,000 kg at USD 0.280/kg plus USD 0.005/kg freight, total USD 71,250.",
+    "export_authorization": "Invoice states authorization 0151027798 dated 07-Sep-2025 valid to 07-Sep-2026, total 1,000 MT, used 416.050 MT and balance 583.950 MT. The attached DGFT authorization and its amendment reviewed in related case RWD-EXIM-012 show validity only through 07-Mar-2026; the amendment dated 24-Sep-2025 adds AYAZ as an approved buyer but does not extend validity. The current invoice's used/balance arithmetic is internally consistent. Compared with invoice 002 dated 18-May-2026, the used quantity rises from 334.150 MT to 416.050 MT, an increase of 81.900 MT versus invoice 003 quantity 82.000 MT; the prior invoice 002 itself also contains an unexplained balance arithmetic gap. No intervening authorization-ledger record was found in the targeted mailbox search, so the sequence is open rather than adjudicated.",
+    "scope": "The 21-May-2026 email explicitly describes the set as documents for taking customs clearance. The inspected set includes invoice, packing list, truck receipt, MT700 and proforma invoice only. The LC-required CoO, insurance advice, phytosanitary, radiation and health certificates, customs-passed export/import evidence and bag/packing/truck-operator certificates are not in this email packet; this does not prove they are absent from the wider transaction."
+  },
+  "findings": [
+    {
+      "id": "F-1301",
+      "severity": "high",
+      "category": "export_authorization_validity",
+      "status": "invoice_claim_not_supported_by_related_attached_authorization",
+      "claim": "Invoice MEC/003/2026-27 dated 21-May-2026 claims authorization 0151027798 is valid through 07-Sep-2026. The original authorization and amendment supplied with related invoice 002 show validity through 07-Mar-2026; the amendment adds buyers but does not extend validity.",
+      "action": "OBTAIN_CURRENT_DGFT_ELECTRONIC_AUTHORIZATION_OR_EXTENSION_AND_VERIFY_UDIN"
+    },
+    {
+      "id": "F-1302",
+      "severity": "medium",
+      "category": "authorization_sequence_reconciliation",
+      "status": "0.10_MT_delta_between_adjacent_invoice_records",
+      "claim": "The authorization used quantity rises from 334.150 MT on invoice 002 (18-May-2026) to 416.050 MT on invoice 003 (21-May-2026), an 81.900 MT increase versus invoice 003's 82.000 MT shipment. The invoice 002 balance itself does not arithmetically reconcile. No intervening authorization ledger entry was found in the targeted search.",
+      "action": "OBTAIN_COMPLETE_DGFT_LEDGER_AND_ALL_INTERVENING_SHIPMENT_ENTRIES"
+    },
+    {
+      "id": "F-1303",
+      "severity": "medium",
+      "category": "truck_receipt_presentation",
+      "status": "copy_observed_full_clean_set_not_proven",
+      "claim": "The attached truck receipt is marked NON-NEGOTIABLE COPY, while the LC requires the full set of clean truck receipts drawn or endorsed to the order of the issuing bank.",
+      "action": "LOCATE_AND_VERIFY_FULL_ORIGINAL_CLEAN_TRUCK_RECEIPT_SET"
+    },
+    {
+      "id": "F-1304",
+      "severity": "medium",
+      "category": "LC_document_coverage",
+      "status": "customs_clearance_packet_only",
+      "claim": "The email identifies this as a customs-clearance packet. LC-required CoO, insurance advice, phytosanitary, radiation and health certificates, customs-passed export/import evidence, and bag/packing/truck-operator certificates are not among the inspected attachments.",
+      "action": "MATCH_FINAL_NEGOTIATION_PRESENTATION_AGAINST_MT700_REQUIREMENTS"
+    }
+  ],
+  "checks": {
+    "invoice_packing_list_quantity_weights_and_arithmetic": "PASS",
+    "invoice_truck_receipt_identity_and_weights": "PASS_COPY_ONLY",
+    "invoice_proforma_and_LC_rates_and_total": "PASS",
+    "current_invoice_authorization_balance_arithmetic": "PASS",
+    "authorization_validity_on_related_attached_copy": "REVIEW_REQUIRED",
+    "cross_invoice_authorization_sequence": "REVIEW_REQUIRED",
+    "full_LC_negotiation_set": "NOT_OBSERVED_IN_THIS_CUSTOMS_CLEARANCE_PACKET",
+    "overall_documentary_compliance": "NOT_DETERMINED"
+  },
+  "related_case_ids": [
+    "RWD-EXIM-003",
+    "RWD-EXIM-012"
+  ],
+  "label": {
+    "gold_label": false,
+    "provisional_status": "document_supported_provisional_review",
+    "adjudication_required": [
+      "obtain current DGFT authorization/extension effective 21-May-2026 and verify UDIN",
+      "obtain complete DGFT utilization ledger and all intervening shipment entries",
+      "obtain full clean truck receipt set",
+      "inspect CoO, insurance advice, phytosanitary, radiation and health certificates and remaining negotiation documents"
+    ]
+  }
+}
