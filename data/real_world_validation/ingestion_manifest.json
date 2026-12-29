@@ -583,18 +583,38 @@
         "retrieve original truck receipts and final bank presentations",
         "obtain independent domain reviewer adjudication"
       ]
+    },
+    {
+      "case_id": "RWD-EXIM-028",
+      "period": "2025-04_to_2025-05",
+      "document_count": 18,
+      "document_types": [
+        "14_distinct_invoice_email_records",
+        "three_bank_issued_SWIFT_MT700_copies",
+        "one_SWIFT_FIN799_correction"
+      ],
+      "status": "three_LC_PI_subchains_reconciled_from_email_bodies_and_bank_SWIFT_records; each distinct invoice sequence conditionally exceeds the retrieved original LC amount_and_quantity; invoice_004_and_005_email_amount_mismatch_with_MT700; duplicate_invoice_007_email_counted_once",
+      "public_case": "cases/rwd_exim_028_redacted.json",
+      "open_items": [
+        "obtain complete MT707 amendment history for all three credits",
+        "obtain bank negotiation/presentation statements and final invoice allocations",
+        "confirm whether any invoices were reallocated or reversed",
+        "inspect the three scanned PI sub-invoice copies and complete packing/invoice/truck attachments",
+        "independent domain adjudication after external model evaluation"
+      ]
     }
   ],
   "verified_work_so_far": {
-    "public_cases_created": 26,
-    "public_case_tests_added": 26,
+    "public_cases_created": 27,
+    "public_case_tests_added": 27,
     "cross_repository_register_added": true,
     "transformed_fixture_arithmetic_sanity_checks": "PASS",
-    "full_repository_test_suite": "225 unit tests passed in GitHub Actions run 52607599521 after normalizing RWD-EXIM-027 transformed values and adding the six-invoice PI allocation analysis.",
-    "github_actions_for_new_commits": "RWD-EXIM-027 now covers 16 visually reviewed documents across six linked invoices; fixture, arithmetic/PI-allocation regression tests and companion retrieval coverage pass CI.",
+    "full_repository_test_suite": "RWD-EXIM-028 fixture and regression tests added; CI verification pending.",
+    "github_actions_for_new_commits": "RWD-EXIM-028 added from 14 distinct invoice email records, three bank-issued MT700 copies and one FIN799 correction; CI verification pending.",
     "official_dgft_udin_verification": "QR decoded to official DGFT endpoint; electronic original not yet retrieved and compared"
   },
   "next_queue": [
+    "Resolve RWD-EXIM-028 conditional LC quantity/value exceedances against complete MT707 amendments, bank negotiation statements and any invoice reallocations; inspect full attachment packets.",
     "Obtain the missing invoice-069 LC and any revised PI/amendment; resolve the USD0.020/kg source-scale PI goods-rate difference.",
     "Verify October 2025 invoice 027 reissue version submitted to the bank and obtain the original truck-receipt presentation set.",
     "Resolve September 2025 duplicate TOGE/021 invoice and truck receipt identifiers using original invoice register, transport operator register, official authorization and final bank presentation records.",
@@ -605,5 +625,5 @@
     "Add a redacted, transformed case record and regression tests for each independently inspected packet.",
     "After the offline corpus and deterministic tests are complete, perform official API/portal verification and only then request user API keys for external model tests."
   ],
-  "status_note": "Twenty-five public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-026). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 26 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
+  "status_note": "Twenty-seven public redacted/transformed fixtures exist in this repository (RWD-EXIM-002 through RWD-EXIM-028). RWD-EXIM-001 is maintained separately in EXIM-AI-Evidence-Gated-Autonomy, for 28 cross-referenced case records total. All cases remain provisional, not gold-labelled. Mailbox-wide review is not complete."
 }
