@@ -122,12 +122,30 @@
         "#DIV/0!",
         "#REF!"
       ],
-      "sheets": [
-        "LC",
-        "PACKING LIST.",
-        "T.R.1"
+      "cells": [
+        {
+          "sheet": "LC",
+          "cell": "BC11",
+          "error": "#DIV/0!"
+        },
+        {
+          "sheet": "PACKING LIST",
+          "cell": "E39",
+          "error": "#REF!"
+        },
+        {
+          "sheet": "T.R.1",
+          "cell": "BL29",
+          "error": "#REF!"
+        },
+        {
+          "sheet": "T.R.1",
+          "cell": "BL30",
+          "error": "#REF!"
+        }
       ],
-      "exact_cell_addresses_not_exported": "Cell-level error count/address mapping should be rerun from original workbook before automated formula-quality scoring."
+      "error_cell_count": 4,
+      "method": "openpyxl_load_workbook_data_only_true_scan"
     }
   },
   "findings": [
@@ -160,7 +178,7 @@
       "severity": "high",
       "category": "formula_integrity",
       "status": "spreadsheet_error_tokens_observed",
-      "claim": "The workbook contains #DIV/0! and #REF! formula error tokens in calculation/template sheets. Exact cell addresses and counts have not yet been exported, so no numeric formula-error rate is asserted.",
+      "claim": "Four spreadsheet error cells were verified by reading cached values: LC!BC11 is #DIV/0!, PACKING LIST!E39 is #REF!, and T.R.1!BL29 and BL30 are #REF!. These errors occur in calculation/template sheets and are not cosmetic formatting.",
       "action": "RECALCULATE_WORKBOOK_AND_MAP_ALL_FORMULA_ERRORS_BEFORE_USE"
     },
     {
