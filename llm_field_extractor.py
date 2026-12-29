@@ -108,7 +108,7 @@ def _derive_line_span(field_name: str, value: str, ocr_text: str) -> tuple[str, 
             except InvalidOperation:
                 expected = None
             if expected is not None:
-                for token in re.findall(r"(?<!\w)[+-]?\d[\d,]*(?:\\.\d+)?(?!\w)", line):
+                for token in re.findall(r"(?<!\w)[+-]?\d[\d,]*(?:\.\d+)?(?!\w)", line):
                     try:
                         observed = Decimal(token.replace(",", ""))
                     except InvalidOperation:
