@@ -646,7 +646,7 @@
     {
       "case_id": "RWD-EXIM-031",
       "period": "2026-05-17_to_2026-05-18",
-      "document_count": 9,
+      "document_count": 10,
       "document_types": [
         "invoice_email",
         "commercial_invoice",
@@ -656,15 +656,17 @@
         "MT707_message_preparation_report",
         "original_PI",
         "revised_PI",
-        "certificate_of_origin_followup_email"
+        "certificate_of_origin_followup_email",
+        "three_page_FIEO_certificate_of_origin_original_duplicate"
       ],
-      "status": "MT700_original_ACK_plus_MT707_preparation_report_and_revised_PI; invoice reconciles at amended_goods_rate_0.251_plus_freight_0.005; truck receipt copy in customs packet; amendment network ACK and insurer addendum remain unverified",
+      "status": "MT700_original_ACK_plus_MT707_preparation_report_and_revised_PI; invoice reconciles at amended_goods_rate_0.251_plus_freight_0.005; truck receipt copy in customs packet; amendment network ACK and insurer addendum remain unverified; follow-up FIEO CoO matches invoice weights/bags/LC/amendment/insurance refs but PDF viewer reports Signature Not Verified; QR/digital signature validation not yet performed",
       "public_case": "cases/rwd_exim_031_redacted.json",
       "open_items": [
         "verify MT707 network ACK and final bank amendment copy",
         "obtain insurer-issued marine insurance addendum",
         "verify original/full truck receipt presentation and bank negotiation",
-        "inspect CoO attachment and independent adjudication"
+        "inspect CoO attachment and independent adjudication",
+        "verify FIEO QR code and digital signature with issuing authority"
       ]
     },
     {
