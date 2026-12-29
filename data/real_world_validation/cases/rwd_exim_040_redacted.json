@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-040",
+  "source_class": "real_operational_2024_two_partial_shipments_lc_pi_near_full_utilization",
+  "dataset_split": "real_source_derived_redacted_transformed",
+  "source_period": "2024-06-24_to_2024-06-30",
+  "source_documents": [
+    {
+      "kind": "invoice_034_email_packet",
+      "alias": "INV-OMICRON-034",
+      "date": "2024-06-24",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "invoice_038_email_packet",
+      "alias": "INV-OMICRON-038",
+      "date": "2024-06-30",
+      "review": "email_body_and_attachment_manifest_review"
+    },
+    {
+      "kind": "bank_issued_SWIFT_MT700_ACK",
+      "alias": "LC-OMICRON-0252",
+      "date": "2024-06-24",
+      "review": "native_text_extraction_from_pdf"
+    },
+    {
+      "kind": "scanned_proforma_invoice",
+      "alias": "PI-OMICRON-023-5",
+      "date": "2023-10-12",
+      "review": "page_image_review_via_attachment"
+    }
+  ],
+  "redaction": {
+    "source_files_committed": false,
+    "party_names_addresses_bank_identifiers_tax_ids_and_account_details_removed": true,
+    "document_identifiers_pseudonymized": true,
+    "weights_and_USD_amounts_scaled_by_0_1": true,
+    "package_counts_and_dates_preserved": true,
+    "public_values_are_not_source_values": true
+  },
+  "transformation_note": "Weights and USD totals are scaled by 0.1; dates, rates and invoice numbers preserved. Parties and references are pseudonymized.",
+  "credit": {
+    "lc_alias": "LC-OMICRON-0252",
+    "issue_date": "2024-06-24",
+    "network_status": "bank SWIFT ACK",
+    "amount_usd": 50250,
+    "quantity_kg": 150000,
+    "goods_rate_usd_per_kg": 0.33,
+    "freight_rate_usd_per_kg": 0.005,
+    "combined_rate_usd_per_kg": 0.335,
+    "partial_shipments_allowed": true,
+    "latest_shipment": "2024-09-01",
+    "pi_alias": "PI-OMICRON-023-5",
+    "pi_date": "2023-10-12",
+    "pi_quantity_kg": 150000,
+    "pi_goods_value_usd": 49500,
+    "pi_freight_usd": 750,
+    "pi_total_usd": 50250
+  },
+  "shipments": [
+    {
+      "invoice_alias": "INV-OMICRON-034",
+      "date": "2024-06-24",
+      "quantity_kg": 99960,
+      "value_usd": 33486.6
+    },
+    {
+      "invoice_alias": "INV-OMICRON-038",
+      "date": "2024-06-30",
+      "quantity_kg": 47600,
+      "value_usd": 15946
+    }
+  ],
+  "aggregate_quantity_kg": 147560,
+  "aggregate_value_usd": 49432.6,
+  "remaining_quantity_kg": 2440,
+  "remaining_value_usd": 817.4,
+  "reconciliation": {
+    "quantity": "99,960 + 47,600 = 147,560 kg against 150,000 kg LC/PI; 2,440 kg remains.",
+    "value": "USD 33,486.60 + USD 15,946.00 = USD 49,432.60 against USD 50,250; USD 817.40 remains.",
+    "pricing": "Both invoice values reconcile at USD 0.330/kg goods plus USD 0.005/kg freight."
+  },
+  "findings": [
+    {
+      "id": "F-4001",
+      "severity": "informational",
+      "category": "near_full_lc_pi_utilization",
+      "status": "reconciled_with_remaining_balance",
+      "claim": "Two distinct invoice records total 147,560 kg/USD 49,432.60 against the bank-ACKed 150,000 kg/USD 50,250 LC and PI, leaving 2,440 kg/USD 817.40. Both invoice values reconcile to the PI unit rate.",
+      "action": "RETAIN_AS_POSITIVE_PARTIAL_SHIPMENT_RECONCILIATION_CONTROL"
+    },
+    {
+      "id": "F-4002",
+      "severity": "informational",
+      "category": "goods_and_freight_split",
+      "status": "reconciled",
+      "claim": "Both invoices use USD 0.330/kg goods and USD 0.005/kg freight, with totals matching quantity × USD 0.335/kg.",
+      "action": "PRESERVE_SEPARATE_GOODS_AND_FREIGHT_FIELDS"
+    }
+  ],
+  "scope": "The review covers two invoice email packets, a bank-ACKed MT700 for 150,000 kg/USD 50,250 and the PI subreference /5. Exact LC-number search returned the two distinct invoice threads in the inspected date range. Their aggregate quantity/value is within the credit/PI and leaves a modest balance. No final bank negotiation/payment or customs release is asserted.",
+  "label": {
+    "gold_label": false,
+    "status": "provisional_document_supported_not_independently_adjudicated"
+  }
+}
