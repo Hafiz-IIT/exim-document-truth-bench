@@ -2,9 +2,10 @@
 
 ## Current corpus status
 
-- 22 public redacted/transformed case fixtures are registered in `ingestion_manifest.json`, covering source packets from November 2021 through November 2026.
-- The corpus includes positive reconciliations, missing-document cases, cross-reference conflicts, template contamination, stale spreadsheet tabs, and certificate/LC discrepancies.
-- The latest GitHub Actions run passed 196 document-benchmark unit tests and CI. The linked secure-RAG repository passed 84 tests; its current fixture set includes the newer cases.
+- 60 public redacted/transformed case fixtures (RWD-EXIM-002 through RWD-EXIM-061) are registered in `ingestion_manifest.json`, covering source packets from November 2021 through November 2026.
+- Together with RWD-EXIM-001 in the flagship repository, the cross-repository intake register tracks 61 provisional case records.
+- The corpus includes positive reconciliations, missing-document cases, cross-reference conflicts, template contamination, stale spreadsheet tabs, cumulative authorization/LC utilization checks, and certificate/LC discrepancies.
+- Automated test counts and pass/fail status are not treated as fixed corpus facts; consult the repositories' current GitHub Actions runs for the latest CI evidence.
 - These are document-supported provisional cases, not expert-adjudicated gold labels. A customs-clearance packet is not presumed to be the complete bank-negotiation set. Missing from one email means not observed in that packet, not absent from the wider transaction.
 - Public case values are transformed and pseudonymized; raw source documents and sensitive party/bank identifiers are not committed.
 
