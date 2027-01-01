@@ -42,3 +42,16 @@ python -m unittest discover -s tests -p 'test_private_pdf_corpus.py' -v
 Seven artificial-data tests check resumable MBOX intake, stable deduplication, malformed PDF rejection, Git-worktree isolation, rare-group suppression, packet support, and leakage of identifiers/values.
 
 Additional bulk-ingestion tests: `python -m unittest discover -s tests -p 'test_process_takeout.py' -v`. Tests create artificial PDF attachments and confirm actual page content extraction, byte deduplication, private text retention, ZIP path isolation, and resume behavior.
+
+## Cross-email candidate reconciliation and human review
+
+After bulk auditing, build a private review queue:
+
+```bash
+python scripts/private_reference_review.py --private-root /private/exim-corpus build
+python scripts/private_reference_review.py --private-root /private/exim-corpus export-pending --limit 100
+```
+
+An inverted index of explicitly labelled strict references links byte-distinct candidate PDFs even if they came from different emails. Common references above the configured frequency limit are suppressed to avoid unbounded pair generation and obvious ambiguity. A shared reference does not establish shipment identity. The private queue stores candidate field agreement/disagreement and the original PDF paths for review. Candidate IDs, exact references, and values are private; the exported JSONL is owner-only, must remain outside Git, and must not be uploaded.
+
+A qualified human can open both source PDFs and record a same-transaction, different-transaction, or uncertain determination with a reviewer identifier and evidence note using `record-human-review`. This is a local record, not proof of independent review or gold field labels. Changed candidate details invalidate prior review status. Do not add reviewers or decisions automatically. Use a separate field-level annotation protocol before reporting extraction or reconciliation accuracy.
