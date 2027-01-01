@@ -1,0 +1,118 @@
+{
+  "schema": "operational-structural-profiles-v1-approved-subset",
+  "minimum_group_size": 5,
+  "provenance": "Source-derived automated candidate profiles, not ground truth.",
+  "document_profiles": [
+    {
+      "document_category": "finance",
+      "reference_present": true,
+      "shipment_measure_present": true,
+      "classification_present": true,
+      "date_present": true,
+      "distinct_pdf_count": 5
+    },
+    {
+      "document_category": "invoice",
+      "reference_present": true,
+      "shipment_measure_present": true,
+      "classification_present": true,
+      "date_present": true,
+      "distinct_pdf_count": 10
+    },
+    {
+      "document_category": "other_or_unknown",
+      "reference_present": false,
+      "shipment_measure_present": false,
+      "classification_present": false,
+      "date_present": false,
+      "distinct_pdf_count": 7
+    }
+  ],
+  "pair_profiles": [
+    {
+      "document_categories": [
+        "customs_or_certificate",
+        "customs_or_certificate"
+      ],
+      "linkage_candidate": "no_supported_reference_candidate",
+      "distinct_pdf_pair_count": 5
+    },
+    {
+      "document_categories": [
+        "customs_or_certificate",
+        "other_or_unknown"
+      ],
+      "linkage_candidate": "no_supported_reference_candidate",
+      "distinct_pdf_pair_count": 14
+    },
+    {
+      "document_categories": [
+        "customs_or_certificate",
+        "transport"
+      ],
+      "linkage_candidate": "no_supported_reference_candidate",
+      "distinct_pdf_pair_count": 10
+    },
+    {
+      "document_categories": [
+        "finance",
+        "invoice"
+      ],
+      "linkage_candidate": "no_supported_reference_candidate",
+      "distinct_pdf_pair_count": 20
+    },
+    {
+      "document_categories": [
+        "finance",
+        "mixed_or_unknown"
+      ],
+      "linkage_candidate": "no_supported_reference_candidate",
+      "distinct_pdf_pair_count": 8
+    },
+    {
+      "document_categories": [
+        "invoice",
+        "invoice"
+      ],
+      "linkage_candidate": "no_supported_reference_candidate",
+      "distinct_pdf_pair_count": 13
+    },
+    {
+      "document_categories": [
+        "invoice",
+        "mixed_or_unknown"
+      ],
+      "linkage_candidate": "no_supported_reference_candidate",
+      "distinct_pdf_pair_count": 17
+    },
+    {
+      "document_categories": [
+        "mixed_or_unknown",
+        "other_or_unknown"
+      ],
+      "linkage_candidate": "no_supported_reference_candidate",
+      "distinct_pdf_pair_count": 9
+    },
+    {
+      "document_categories": [
+        "mixed_or_unknown",
+        "packing"
+      ],
+      "linkage_candidate": "no_supported_reference_candidate",
+      "distinct_pdf_pair_count": 6
+    },
+    {
+      "document_categories": [
+        "other_or_unknown",
+        "transport"
+      ],
+      "linkage_candidate": "no_supported_reference_candidate",
+      "distinct_pdf_pair_count": 8
+    }
+  ],
+  "limitations": [
+    "Counts represent byte-distinct files or pairs, not unique shipments.",
+    "Each group meets the minimum distinct file or pair count and distinct provisional packet support.",
+    "No source values or identity fields are included. Rare groups are omitted."
+  ]
+}
