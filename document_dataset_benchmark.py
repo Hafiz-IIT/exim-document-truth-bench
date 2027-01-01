@@ -7,7 +7,7 @@ import re
 import random
 import statistics
 import subprocess
-from collections import Counter
+from collections import Counter, deque
 from pathlib import Path
 from typing import Any
 
@@ -129,6 +129,55 @@ def _validate_word_records(records: list[dict[str, Any]], field: str) -> None:
         _validate_box(record.get("box"), f"{field}[{index}].box")
 
 
+def _maximum_threshold_matches(
+    candidates: list[tuple[float, int, int]], threshold: float
+) -> int:
+    """Maximum-cardinality exact-token matching over IoU-eligible edges.
+
+    Unlike greedy highest-IoU matching, augmenting paths preserve the largest
+    feasible number of one-to-one matches at the stated threshold. This is a
+    recognition-and-localization metric, not text-agnostic detection mAP.
+    """
+    adjacency: dict[int, list[int]] = {}
+    for iou, ri, pi in candidates:
+        if iou >= threshold:
+            adjacency.setdefault(ri, []).append(pi)
+
+    ref_to_pred: dict[int, int] = {}
+    pred_to_ref: dict[int, int] = {}
+    for root in sorted(adjacency):
+        if root in ref_to_pred:
+            continue
+        queue = deque([root])
+        visited_refs = {root}
+        parent_pred: dict[int, int] = {}
+        free_pred = None
+
+        while queue and free_pred is None:
+            ri = queue.popleft()
+            for pi in adjacency[ri]:
+                if pi in parent_pred:
+                    continue
+                parent_pred[pi] = ri
+                owner = pred_to_ref.get(pi)
+                if owner is None:
+                    free_pred = pi
+                    break
+                if owner not in visited_refs:
+                    visited_refs.add(owner)
+                    queue.append(owner)
+
+        # Flip the alternating path from the free predicted word to the root.
+        while free_pred is not None:
+            ri = parent_pred[free_pred]
+            previous_pred = ref_to_pred.get(ri)
+            ref_to_pred[ri] = free_pred
+            pred_to_ref[free_pred] = ri
+            free_pred = previous_pred
+
+    return len(ref_to_pred)
+
+
 def score_document(reference: list[dict[str, Any]], predicted: list[dict[str, Any]]) -> dict[str, Any]:
     _validate_word_records(reference, "reference")
     _validate_word_records(predicted, "predicted")
@@ -156,6 +205,10 @@ def score_document(reference: list[dict[str, Any]], predicted: list[dict[str, An
             used_pred.add(pi)
             matched_ious.append(iou)
 
+    # Preserve the historical conditional greedy metric; separately measure
+    # maximum feasible text-and-box matches at IoU >= 0.5 over all words.
+    spatial_matches = _maximum_threshold_matches(candidates, 0.5)
+
     return {
         "reference_words": len(ref_tokens),
         "predicted_words": len(pred_tokens),
@@ -167,6 +220,10 @@ def score_document(reference: list[dict[str, Any]], predicted: list[dict[str, An
         "exact_token_matched_box_count": len(matched_ious),
         "mean_iou_for_exact_token_matches": statistics.mean(matched_ious) if matched_ious else 0.0,
         "exact_token_box_iou_at_0_5": sum(x >= 0.5 for x in matched_ious) / max(1, len(matched_ious)),
+        "word_box_matches_at_0_5": spatial_matches,
+        "word_box_precision_at_0_5": spatial_matches / max(1, len(pred_tokens)),
+        "word_box_recall_at_0_5": spatial_matches / max(1, len(ref_tokens)),
+        "box_iou_threshold": 0.5,
     }
 
 
@@ -240,6 +297,7 @@ def run_funsd(root: Path, split: str, limit: int | None = None, language: str = 
     metric_names = [
         "word_precision", "word_recall", "character_error_rate", "word_error_rate",
         "mean_iou_for_exact_token_matches", "exact_token_box_iou_at_0_5",
+        "word_box_precision_at_0_5", "word_box_recall_at_0_5",
     ]
     return {
         "dataset": "FUNSD",
@@ -258,7 +316,8 @@ def run_funsd(root: Path, split: str, limit: int | None = None, language: str = 
         "limitations": [
             "This evaluates Tesseract OCR against FUNSD word annotations; it is not a learned KIE model.",
             "Text normalization removes punctuation and case; report this when comparing results.",
-            "The exact-token box metric is conditional on exact normalized token matches and is not end-to-end detection mAP.",
+            "The historical exact-token box metric is conditional on greedy exact-token matches.",
+            "Word-box precision and recall use maximum-cardinality one-to-one matches requiring exact nonempty normalized text and IoU >= 0.5, penalizing missed and extra normalized words. They are not text-agnostic detection mAP.",
             "FUNSD is a small English noisy-form benchmark and does not establish general business-document or EXIM performance.",
         ],
     }
