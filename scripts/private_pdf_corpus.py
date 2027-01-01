@@ -29,7 +29,7 @@ except ImportError:
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
  sha TEXT PRIMARY KEY, size INTEGER NOT NULL, audit_status TEXT NOT NULL DEFAULT 'pending',
- audit_json TEXT, failure_type TEXT
+ audit_json TEXT, failure_type TEXT, text_retained INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS occurrences (
  packet TEXT NOT NULL, part TEXT NOT NULL, sha TEXT NOT NULL REFERENCES documents(sha),
@@ -89,6 +89,8 @@ def connect(root: Path):
     db = sqlite3.connect(root/"manifest.sqlite")
     db.execute("PRAGMA foreign_keys=ON")
     db.executescript(SCHEMA)
+    if "text_retained" not in {row[1] for row in db.execute("PRAGMA table_info(documents)")}:
+        with db: db.execute("ALTER TABLE documents ADD COLUMN text_retained INTEGER NOT NULL DEFAULT 0")
     if os.name == "posix":
         os.chmod(root/"manifest.sqlite",0o600)
     return db
@@ -180,15 +182,15 @@ def ingest_mbox(db,root,path,start_year,end_year,max_messages,max_bytes=MAX_BYTE
         box.close()
     return processed
 
-def audit_pending(db,root,limit,workers,dpi,retry_failed=False):
+def audit_pending(db,root,limit,workers,dpi,retry_failed=False,retain_text=False):
     statuses=("pending","failed","partial") if retry_failed else ("pending",)
     placeholders=",".join("?" for _ in statuses)
-    records=db.execute(f"SELECT sha FROM documents WHERE audit_status IN ({placeholders}) ORDER BY sha LIMIT ?",(*statuses,limit)).fetchall()
+    records=db.execute(f"SELECT sha FROM documents WHERE audit_status IN ({placeholders}) OR (? AND audit_status='complete' AND text_retained=0) ORDER BY sha LIMIT ?",(*statuses,int(retain_text),limit)).fetchall()
     def run(row):
         sha=row[0]; path=root/"blobs"/(sha+".pdf")
         try:
             if path.is_symlink() or digest_file(path)!=sha: raise ValueError("blob_integrity")
-            result=process_pdf(path,"private","private",dpi)
+            result=process_pdf(path,"private","private",dpi,retain_text=retain_text)
             if result["sha256"]!=sha: raise ValueError("audit_integrity")
             status="partial" if not result["pages"] or any(p["mode"]=="failed" for p in result["pages"]) else "complete"
             return sha,status,json.dumps(result,separators=(",",":")),None
@@ -197,7 +199,7 @@ def audit_pending(db,root,limit,workers,dpi,retry_failed=False):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for sha,status,payload,error in pool.map(run,records):
             with db:
-                db.execute("UPDATE documents SET audit_status=?, audit_json=?,failure_type=? WHERE sha=?",(status,payload,error,sha))
+                db.execute("UPDATE documents SET audit_status=?, audit_json=?,failure_type=?,text_retained=? WHERE sha=?",(status,payload,error,int(retain_text and status=="complete"),sha))
     return len(records)
 
 def status(db):
@@ -206,6 +208,7 @@ def status(db):
         "unique_pdf_bytes":db.execute("SELECT COUNT(*) FROM documents").fetchone()[0],
         "unique_pdf_storage_bytes":db.execute("SELECT COALESCE(SUM(size),0) FROM documents").fetchone()[0],
         "audit_status":dict(db.execute("SELECT audit_status,COUNT(*) FROM documents GROUP BY audit_status")),
+        "complete_pdfs_with_retained_text":db.execute("SELECT COUNT(*) FROM documents WHERE audit_status='complete' AND text_retained=1").fetchone()[0],
         "rejected":dict(db.execute("SELECT reason,COUNT(*) FROM rejected GROUP BY reason")),
         "archive_progress": {"archives":db.execute("SELECT COUNT(*) FROM archives").fetchone()[0],
                              "completed":db.execute("SELECT COUNT(*) FROM archives WHERE complete=1").fetchone()[0]},

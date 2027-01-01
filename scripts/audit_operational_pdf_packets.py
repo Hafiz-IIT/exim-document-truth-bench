@@ -172,7 +172,7 @@ def ocr_page(page, dpi: int) -> tuple[str, list[float]]:
             pass
     return "\n".join(" ".join(tokens) for tokens in lines.values()), scores
 
-def process_pdf(path: Path, packet: str, ordinal: str, dpi: int) -> dict:
+def process_pdf(path: Path, packet: str, ordinal: str, dpi: int, retain_text: bool = False) -> dict:
     import fitz
     output = {"id": ordinal, "packet": packet, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "pages": []}
     with fitz.open(path) as pdf:
@@ -188,6 +188,7 @@ def process_pdf(path: Path, packet: str, ordinal: str, dpi: int) -> dict:
                     "page": i, "mode": mode, "word_count": len(text.split()),
                     "mean_ocr_confidence": round(sum(scores)/len(scores), 4) if scores else None,
                     "type": classify_document(text), "fields": candidate_fields(text, i),
+                    **({"private_page_text": text} if retain_text else {}),
                 })
             except Exception as exc:
                 output["pages"].append({"page": i, "mode": "failed", "error_type": type(exc).__name__})

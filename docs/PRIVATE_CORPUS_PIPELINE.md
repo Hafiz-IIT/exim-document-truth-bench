@@ -2,6 +2,21 @@
 
 The operational PDF archive must remain outside Git, in owner-controlled local storage. This pipeline uses only local MBOX/PDF files and local Tesseract/PyMuPDF; no Google credentials, model API keys, cloud calls, or source content are committed. Files are content-addressed by SHA-256 **privately** and exact-byte duplicates are retained as occurrence references, not counted as separate unique PDFs. Byte identity is not shipment identity.
 
+## Full Gmail Takeout archive (recommended for large corpora)
+
+The account owner exports an authorized, research-relevant Mail label through Google Takeout. Supply the resulting MBOX or ZIP file(s) on an access-controlled local disk. An MBOX contains the actual attachment bytes; filenames are not used as evidence. Do not commit the archive.
+
+Install PyMuPDF and Pillow, and install Tesseract with English and orientation language data. The following one command streams MBOX members from ZIP(s), decodes every eligible PDF attachment, byte-deduplicates them, and runs native extraction or OCR and field classification in resumable batches:
+
+```bash
+python -m pip install PyMuPDF Pillow
+python scripts/process_takeout.py --private-root /private/exim-corpus --start-year 2021 --end-year 2026 --workers 4 --retain-pdf-text /private/takeout-001.zip /private/takeout-002.zip
+```
+
+Use `--retain-pdf-text` only when authorized to retain full extracted page text in the private SQLite database; omit it for field candidates only. No message body text is saved. Output is aggregate progress only. All archives, originals, complete page text, values, private hashes, and manifest stay private. The script accepts a direct MBOX instead of ZIP; it does not extract unrelated ZIP members or trust member paths. It consumes all matching messages in the supplied archive, not an arbitrary sample. If interrupted, re-run with exactly the same original archive and year range; byte duplicates are not stored twice. To resume only pending PDF audits without re-reading the archives, omit the archive arguments. A nonzero exit after OCR indicates partial/failed documents still require review. Files above the input size cap are separately recorded as rejected. Set `--end-year 2027` if a new archive intentionally covers 2027; use a fresh corpus or the same original policy for resume. A privately exported label is preferable to exporting unrelated mailbox contents. Multiple labels/archives can contain the same messages; only byte-distinct PDF counts are globally deduplicated.
+
+Use a private disk with sufficient free space for archive, staged MBOX, original PDF blobs and private extraction database; do not place them in Git. For ZIP files too large for upload, run the command on the machine holding the export. Do not guess the number of unique shipments, treat OCR candidates as ground truth, or publish additional aggregates without explicit release authorization.
+
 ## Intake
 For an authorized local MBOX export, or downloaded packet directories:
 ```bash
@@ -25,3 +40,5 @@ The source-derived profiles are **candidate observations**, not a gold-standard 
 python -m unittest discover -s tests -p 'test_private_pdf_corpus.py' -v
 ```
 Seven artificial-data tests check resumable MBOX intake, stable deduplication, malformed PDF rejection, Git-worktree isolation, rare-group suppression, packet support, and leakage of identifiers/values.
+
+Additional bulk-ingestion tests: `python -m unittest discover -s tests -p 'test_process_takeout.py' -v`. Tests create artificial PDF attachments and confirm actual page content extraction, byte deduplication, private text retention, ZIP path isolation, and resume behavior.
