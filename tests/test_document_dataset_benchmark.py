@@ -43,6 +43,97 @@ class DocumentBenchmarkMetricTests(unittest.TestCase):
         self.assertEqual(result["exact_token_box_iou_at_0_5"], 1.0)
 
 
+    def test_spatial_precision_and_recall_penalize_missed_and_spurious_words(self):
+        reference = [
+            {"text": "Invoice", "box": [0, 0, 10, 10]},
+            {"text": "Total", "box": [20, 0, 30, 10]},
+        ]
+        predicted = [
+            {"text": "Invoice", "box": [0, 0, 10, 10]},
+            {"text": "Total", "box": [200, 200, 210, 210]},
+            {"text": "Extra", "box": [40, 0, 50, 10]},
+        ]
+        result = score_document(reference, predicted)
+        self.assertEqual(result["exact_token_box_iou_at_0_5"], 0.5)
+        self.assertEqual(result["word_box_matches_at_0_5"], 1)
+        self.assertAlmostEqual(result["word_box_precision_at_0_5"], 1 / 3)
+        self.assertEqual(result["word_box_recall_at_0_5"], 0.5)
+        self.assertEqual(result["box_iou_threshold"], 0.5)
+
+    def test_spatial_matching_uses_augmenting_paths_not_greedy_iou(self):
+        # Highest-IoU assignment leaves only one threshold match, but swapping
+        # the repeated token assignment yields two valid one-to-one matches.
+        reference = [
+            {"text": "A", "box": [0, 0, 10, 10]},
+            {"text": "A", "box": [4, 0, 14, 10]},
+        ]
+        predicted = [
+            {"text": "A", "box": [1, 0, 11, 10]},
+            {"text": "A", "box": [-3, 0, 7, 10]},
+        ]
+        result = score_document(reference, predicted)
+        self.assertEqual(result["exact_token_box_iou_at_0_5"], 0.5)
+        self.assertEqual(result["word_box_matches_at_0_5"], 2)
+        self.assertEqual(result["word_box_precision_at_0_5"], 1.0)
+        self.assertEqual(result["word_box_recall_at_0_5"], 1.0)
+
+    def test_threshold_matching_matches_brute_force_for_all_three_by_three_graphs(self):
+        from itertools import combinations, permutations
+        from document_dataset_benchmark import _maximum_threshold_matches
+
+        possible_edges = [(i, j) for i in range(3) for j in range(3)]
+        for mask in range(1 << len(possible_edges)):
+            edges = {edge for bit, edge in enumerate(possible_edges) if mask & (1 << bit)}
+            expected = 0
+            for size in range(1, 4):
+                if any(
+                    all((i, j) in edges for i, j in zip(left, right))
+                    for left in combinations(range(3), size)
+                    for right in permutations(range(3), size)
+                ):
+                    expected = size
+            observed = _maximum_threshold_matches([(0.5, i, j) for i, j in sorted(edges)], 0.5)
+            self.assertEqual(observed, expected, f"edge mask {mask}")
+
+    def test_spatial_matching_requires_correct_normalized_text(self):
+        reference = [{"text": "Invoice", "box": [0, 0, 10, 10]}]
+        predicted = [{"text": "Wrong", "box": [0, 0, 10, 10]}]
+        result = score_document(reference, predicted)
+        self.assertEqual(result["word_box_precision_at_0_5"], 0.0)
+        self.assertEqual(result["word_box_recall_at_0_5"], 0.0)
+
+    def test_spatial_metrics_empty_inputs(self):
+        word = {"text": "Invoice", "box": [0, 0, 10, 10]}
+        for reference, predicted in (([word], []), ([], [word]), ([], [])):
+            with self.subTest(reference=reference, predicted=predicted):
+                result = score_document(reference, predicted)
+                self.assertEqual(result["word_box_matches_at_0_5"], 0)
+                self.assertEqual(result["word_box_precision_at_0_5"], 0.0)
+                self.assertEqual(result["word_box_recall_at_0_5"], 0.0)
+
+    def test_spatial_metrics_in_aggregates_and_intervals(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            images = root / "test_data" / "images"
+            annotations = root / "test_data" / "annotations"
+            images.mkdir(parents=True)
+            annotations.mkdir(parents=True)
+            (annotations / "doc-1.json").write_text(
+                json.dumps({"form": [{"words": [{"text": "Invoice", "box": [0, 0, 10, 10]}]}]}),
+                encoding="utf-8",
+            )
+            (images / "doc-1.png").write_bytes(b"fixture")
+            with patch("document_dataset_benchmark.ocr_image", return_value=[
+                {"text": "Invoice", "box": [0, 0, 10, 10]},
+                {"text": "Extra", "box": [20, 0, 30, 10]},
+            ]):
+                result = run_funsd(root, "test")
+            self.assertEqual(result["metrics"]["word_box_precision_at_0_5"], 0.5)
+            self.assertEqual(result["metrics"]["word_box_recall_at_0_5"], 1.0)
+            self.assertEqual(result["confidence_intervals_95"]["word_box_precision_at_0_5"], [0.5, 0.5])
+            self.assertEqual(result["confidence_intervals_95"]["word_box_recall_at_0_5"], [1.0, 1.0])
+
     def test_invalid_geometry_is_rejected(self):
         invalid_boxes = (
             [0, 0, float("nan"), 10],
